@@ -1,0 +1,95 @@
+
+============================================================
+[BiEncoder Cosine] 开始 -> lcqmc
+============================================================
+设备: cuda
+Loss 类型: cosine  池化策略: mean  BERT 层数: 4  Epochs: 3
+
+DataLoader 构建中...
+  train :  30,000 条,   938 batch
+  val   :   8,802 条,   276 batch
+  test  :  12,500 条,   391 batch  (AFQMC test 无正样本，仅供参考)
+
+构建模型...
+模型: BiEncoder (pool=mean, layers=4)
+参数量: 45.6M  (BERT 骨干: 45.6M)
+总训练步数: 2814  Warmup 步数: 281
+Epoch 1/3 | train_loss=0.2450 | val_acc=0.7299 val_f1=0.7297 val_f1_pos=0.7383 threshold=0.89 | 65s
+  ✓ 新最优模型已保存 → D:\AILearn\AI课程\作业\week08\outputs\lcqmc\checkpoints\biencoder_cosine_best.pt  (val_f1=0.7297)
+Epoch 2/3 | train_loss=0.1919 | val_acc=0.7311 val_f1=0.7307 val_f1_pos=0.7411 threshold=0.87 | 57s
+  ✓ 新最优模型已保存 → D:\AILearn\AI课程\作业\week08\outputs\lcqmc\checkpoints\biencoder_cosine_best.pt  (val_f1=0.7307)
+Epoch 3/3 | train_loss=0.1754 | val_acc=0.7351 val_f1=0.7339 val_f1_pos=0.7517 threshold=0.84 | 57s
+  ✓ 新最优模型已保存 → D:\AILearn\AI课程\作业\week08\outputs\lcqmc\checkpoints\biencoder_cosine_best.pt  (val_f1=0.7339)
+[log] 训练总结 → outputs\logs\biencoder_cosine_train.json
+[log] 逐步曲线 → outputs\logs\biencoder_cosine_steps.jsonl
+[log] 控制台日志 → outputs\logs\biencoder_cosine_console.log
+
+训练完成。最优 val_f1=0.7339（epoch 3）
+最优 checkpoint → D:\AILearn\AI课程\作业\week08\outputs\lcqmc\checkpoints\biencoder_cosine_best.pt
+
+运行评估：python biencoder/evaluate.py --ckpt D:\AILearn\AI课程\作业\week08\outputs\lcqmc\checkpoints\biencoder_cosine_best.pt
+[BiEncoder Cosine] 完成，耗时 186s
+
+============================================================
+[BiEncoder Triplet] 开始 -> lcqmc
+============================================================
+设备: cuda
+Loss 类型: triplet  池化策略: mean  BERT 层数: 4  Epochs: 3
+
+DataLoader 构建中...
+  TripletDataset: 构建 17,525 个三元组
+  triplet train :  17,525 三元组,   548 batch
+  val (pair)    :   8,802 对,       276 batch
+
+构建模型...
+模型: BiEncoder (pool=mean, layers=4)
+参数量: 45.6M  (BERT 骨干: 45.6M)
+总训练步数: 1644  Warmup 步数: 164
+Epoch 1/3 | train_loss=0.0211 | val_acc=0.7013 val_f1=0.7006 val_f1_pos=0.6862 threshold=0.90 | 49s
+  ✓ 新最优模型已保存 → D:\AILearn\AI课程\作业\week08\outputs\lcqmc\checkpoints\biencoder_triplet_best.pt  (val_f1=0.7006)
+Epoch 2/3 | train_loss=0.0051 | val_acc=0.7139 val_f1=0.7130 val_f1_pos=0.6966 threshold=0.89 | 47s
+  ✓ 新最优模型已保存 → D:\AILearn\AI课程\作业\week08\outputs\lcqmc\checkpoints\biencoder_triplet_best.pt  (val_f1=0.7130)
+Epoch 3/3 | train_loss=0.0039 | val_acc=0.7136 val_f1=0.7136 val_f1_pos=0.7121 threshold=0.87 | 47s
+  ✓ 新最优模型已保存 → D:\AILearn\AI课程\作业\week08\outputs\lcqmc\checkpoints\biencoder_triplet_best.pt  (val_f1=0.7136)
+[log] 训练总结 → outputs\logs\biencoder_triplet_train.json
+[log] 逐步曲线 → outputs\logs\biencoder_triplet_steps.jsonl
+[log] 控制台日志 → outputs\logs\biencoder_triplet_console.log
+
+训练完成。最优 val_f1=0.7136（epoch 3）
+最优 checkpoint → D:\AILearn\AI课程\作业\week08\outputs\lcqmc\checkpoints\biencoder_triplet_best.pt
+
+运行评估：python biencoder/evaluate.py --ckpt D:\AILearn\AI课程\作业\week08\outputs\lcqmc\checkpoints\biencoder_triplet_best.pt
+[BiEncoder Triplet] 完成，耗时 145s
+
+============================================================
+[CrossEncoder] 开始 -> lcqmc
+============================================================
+设备: cuda
+BERT 层数: 4  Epochs: 3  Batch size: 32
+
+DataLoader 构建中...
+  train :  30,000 条,   938 batch
+  val   :   8,802 条,   276 batch
+  test  :  12,500 条,   391 batch
+
+构建模型...
+模型: CrossEncoder (layers=4)
+参数量: 45.6M  (BERT 骨干: 45.6M)
+总训练步数: 2814  Warmup 步数: 281
+Epoch 1/3 | train_loss=0.3866 train_acc=0.8160 | val_acc=0.7765 val_f1=0.7755 val_f1_pos=0.7904 | 44s
+  ✓ 新最优模型已保存 → D:\AILearn\AI课程\作业\week08\outputs\lcqmc\checkpoints\crossencoder_best.pt  (weighted_f1=0.7755)
+Epoch 2/3 | train_loss=0.2419 train_acc=0.9005 | val_acc=0.7912 val_f1=0.7902 val_f1_pos=0.8044 | 45s
+  ✓ 新最优模型已保存 → D:\AILearn\AI课程\作业\week08\outputs\lcqmc\checkpoints\crossencoder_best.pt  (weighted_f1=0.7902)
+Epoch 3/3 | train_loss=0.1870 train_acc=0.9287 | val_acc=0.7968 val_f1=0.7963 val_f1_pos=0.8062 | 44s
+  ✓ 新最优模型已保存 → D:\AILearn\AI课程\作业\week08\outputs\lcqmc\checkpoints\crossencoder_best.pt  (weighted_f1=0.7963)
+[log] 训练总结 → outputs\logs\crossencoder_train.json
+[log] 逐步曲线 → outputs\logs\crossencoder_steps.jsonl
+[log] 控制台日志 → outputs\logs\crossencoder_console.log
+
+训练完成。最优 weighted_f1=0.7963（epoch 3）
+最优 checkpoint → D:\AILearn\AI课程\作业\week08\outputs\lcqmc\checkpoints\crossencoder_best.pt
+
+运行评估：python crossencoder/evaluate.py --ckpt D:\AILearn\AI课程\作业\week08\outputs\lcqmc\checkpoints\crossencoder_best.pt
+[CrossEncoder] 完成，耗时 136s
+
+全部完成，总耗时 467s
