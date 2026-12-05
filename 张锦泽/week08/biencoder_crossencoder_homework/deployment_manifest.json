@@ -1,0 +1,23 @@
+{
+  "files": {
+    ".gitignore": "fa5891be1d4efe25a86644f7f95045d7099d575ac8a49042fc17a51ba7f6ab2f",
+    "biencoder_model.py": "9a4135a94c540689b6af928767bd26433331659f95369c77d6875a92660f3566",
+    "common.py": "aa520fe793f8fa54d9d0bd2ebb9a48efe1025f35f174d6f7448d0d0262f7664c",
+    "experiment_report.md": "6b0173f91b25682bad22daaf4aea3c3c5350434d43e94327cd3499e2618e1f46",
+    "prepare_data.py": "c7355c7c7d09377afe91c0889a2bde54f8de0f482b17e6e7260367a3967764fa",
+    "README.md": "df00e9e55f2be6ece072b4b6a66c0d1424a8dc13e647a9e04f4c20f72deddd78",
+    "requirements.txt": "2d5e73cd83792ec5d66f7a2491cf8541547e4cbb6e5894748726eadda3ccc02e",
+    "run_comparison.py": "1bbbb9fa0925ae475cc9767f10a88e92be90c8d03edb90aa836d6ce80fe389ee",
+    "train_biencoder.py": "0b9a58d4d1e48185c0dd67f6ea5215b5b1bf301c6d4cbda5a5787f370e12caa9",
+    "train_crossencoder.py": "cfc4debc1b8c890cb23006c3c44d4e78841c56b2e56d9f857351b7b4fea7193b",
+    "data\\README.md": "789d698f9438b420a53999d1995090ec77098f8155b8704a8b999b052874817a",
+    "data\\test.tsv": "bc3a2eee35a592680d68e7e7913210ce81e12aebaa3636707ceb39827fe09432",
+    "data\\train.tsv": "9bd46e830b7ebdec27e63312a54f360f5cb046c28b4ebc2f783594f5b7b10a5d",
+    "data\\validation.tsv": "186ed0f35223a85d4993d7b483851817a4d9e1bcbc66d50f405ab0774c93b099",
+    "tests\\test_common.py": "1468b565f2d1d29cb788b6e5ff67878ad8edb8039921ef8fa02fd3b0e55cc12d",
+    "tests\\test_models.py": "e05f1f74e84d15163928cb65b5e6ac65b375b536632ea5a36b00133fd1a1ad02"
+  },
+  "original_installer_preserved": true,
+  "verified_on": "2026-12-05",
+  "verification_summary": "runs/verification/validation_summary.json"
+}

@@ -1,0 +1,4 @@
+torch>=2.6
+transformers>=4.44,<5
+datasets>=2.20,<5
+safetensors>=0.4
