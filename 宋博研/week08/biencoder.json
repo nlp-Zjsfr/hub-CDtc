@@ -1,0 +1,65 @@
+{
+  "method": "biencoder",
+  "device": "mps",
+  "args": {
+    "train_size": 60000,
+    "fraction": null,
+    "epochs": 2,
+    "batch_size": 32,
+    "eval_batch_size": 128,
+    "max_length": 32,
+    "lr": 2e-05,
+    "warmup_ratio": 0.1,
+    "margin": 0.3,
+    "time_budget_h": 4.5,
+    "log_every": 100,
+    "device": "auto",
+    "seed": 42,
+    "tag": ""
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.20331324917872748,
+      "epoch_time_s": 713.0,
+      "val_accuracy": 0.7869802317655078,
+      "val_f1_weighted": 0.7869007433319763,
+      "val_f1_pos": 0.7910397860247409,
+      "val_precision_pos": 0.776416539050536,
+      "val_recall_pos": 0.8062244434348024,
+      "val_threshold": 0.86,
+      "val_auc": 0.8589001641815704,
+      "val_sim_mean_pos": 0.8996353529508766,
+      "val_sim_mean_neg": 0.5071597741279666
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.165250532023112,
+      "epoch_time_s": 723.3,
+      "val_accuracy": 0.795046580322654,
+      "val_f1_weighted": 0.7950360827940878,
+      "val_f1_pos": 0.7965260545905707,
+      "val_precision_pos": 0.790994623655914,
+      "val_recall_pos": 0.8021353930031804,
+      "val_threshold": 0.86,
+      "val_auc": 0.8649092354714799,
+      "val_sim_mean_pos": 0.895156646569237,
+      "val_sim_mean_neg": 0.47958309862085363
+    }
+  ],
+  "best_epoch": 2,
+  "threshold": 0.86,
+  "test": {
+    "accuracy": 0.81792,
+    "f1_weighted": 0.8164357719024837,
+    "f1_pos": 0.8329418672930123,
+    "precision_pos": 0.7694602657987524,
+    "recall_pos": 0.90784,
+    "threshold": 0.86,
+    "auc": 0.9142175616000001,
+    "sim_mean_pos": 0.9488525431218743,
+    "sim_mean_neg": 0.537848037179783
+  },
+  "stopped_early": false,
+  "total_time_s": 1472.5
+}
