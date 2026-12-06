@@ -1,0 +1,1343 @@
+{"id": "dev-00876", "entities": []}
+{"id": "dev-01323", "entities": [[14, 16, "position"], [33, 36, "organization"]]}
+{"id": "dev-00231", "entities": [[3, 5, "game"], [16, 19, "game"], [20, 23, "game"], [30, 34, "game"]]}
+{"id": "dev-00489", "entities": [[19, 21, "address"], [39, 41, "address"], [41, 44, "government"]]}
+{"id": "dev-01153", "entities": []}
+{"id": "dev-00090", "entities": [[7, 8, "company"], [10, 13, "position"], [15, 17, "position"], [23, 24, "company"]]}
+{"id": "dev-01109", "entities": [[19, 21, "position"], [25, 27, "position"], [32, 37, "name"]]}
+{"id": "dev-01163", "entities": [[5, 7, "address"], [12, 14, "position"]]}
+{"id": "dev-00485", "entities": [[7, 9, "address"], [23, 24, "company"]]}
+{"id": "dev-00214", "entities": [[0, 1, "company"], [20, 22, "address"], [25, 28, "address"], [28, 32, "organization"], [34, 35, "company"]]}
+{"id": "dev-00192", "entities": [[7, 8, "company"], [10, 16, "organization"], [33, 36, "organization"], [36, 38, "position"]]}
+{"id": "dev-00396", "entities": []}
+{"id": "dev-00008", "entities": [[34, 36, "position"]]}
+{"id": "dev-00143", "entities": [[9, 12, "scene"], [18, 21, "scene"], [31, 34, "scene"], [45, 48, "scene"]]}
+{"id": "dev-01123", "entities": [[4, 8, "name"]]}
+{"id": "dev-00068", "entities": [[7, 11, "government"], [35, 37, "company"]]}
+{"id": "dev-00015", "entities": [[0, 4, "movie"], [16, 20, "movie"], [38, 42, "movie"]]}
+{"id": "dev-00328", "entities": [[2, 6, "address"], [8, 9, "company"], [18, 19, "address"]]}
+{"id": "dev-00480", "entities": [[0, 2, "company"], [13, 15, "company"]]}
+{"id": "dev-00578", "entities": [[3, 7, "game"], [10, 12, "address"], [18, 20, "address"], [23, 25, "address"], [25, 29, "game"]]}
+{"id": "dev-00667", "entities": [[6, 11, "government"], [21, 26, "government"]]}
+{"id": "dev-00400", "entities": [[5, 9, "company"], [9, 12, "position"], [16, 18, "address"], [20, 22, "position"], [22, 25, "name"], [30, 33, "address"]]}
+{"id": "dev-01200", "entities": [[5, 9, "organization"]]}
+{"id": "dev-00816", "entities": [[6, 8, "government"]]}
+{"id": "dev-00314", "entities": [[6, 7, "company"], [9, 11, "address"], [11, 12, "company"], [22, 23, "address"], [31, 33, "address"], [33, 38, "scene"]]}
+{"id": "dev-00917", "entities": [[0, 6, "game"], [25, 27, "address"]]}
+{"id": "dev-00632", "entities": [[6, 8, "position"], [16, 18, "position"]]}
+{"id": "dev-01337", "entities": [[20, 23, "name"]]}
+{"id": "dev-01300", "entities": []}
+{"id": "dev-01074", "entities": [[14, 20, "name"]]}
+{"id": "dev-00842", "entities": [[3, 5, "position"], [10, 12, "position"]]}
+{"id": "dev-01042", "entities": [[7, 9, "address"], [9, 11, "address"], [21, 22, "company"], [28, 30, "position"], [37, 40, "address"]]}
+{"id": "dev-00944", "entities": [[34, 35, "company"], [38, 39, "name"]]}
+{"id": "dev-01317", "entities": [[14, 16, "address"]]}
+{"id": "dev-00459", "entities": [[20, 22, "scene"]]}
+{"id": "dev-00057", "entities": [[7, 12, "game"], [30, 35, "game"]]}
+{"id": "dev-00272", "entities": [[3, 5, "organization"], [7, 10, "organization"]]}
+{"id": "dev-00787", "entities": [[3, 21, "government"], [21, 24, "position"], [24, 26, "position"], [27, 30, "position"]]}
+{"id": "dev-00107", "entities": [[1, 4, "scene"], [31, 32, "company"]]}
+{"id": "dev-01044", "entities": [[1, 4, "name"], [8, 11, "game"], [33, 37, "game"]]}
+{"id": "dev-01100", "entities": [[0, 6, "government"], [6, 8, "address"], [22, 24, "position"]]}
+{"id": "dev-00049", "entities": [[0, 3, "name"], [4, 7, "organization"], [11, 14, "organization"], [22, 25, "name"], [28, 30, "address"], [35, 37, "position"]]}
+{"id": "dev-01078", "entities": [[3, 5, "address"], [6, 8, "address"], [19, 21, "position"], [22, 23, "company"], [25, 31, "position"], [36, 39, "position"]]}
+{"id": "dev-01339", "entities": [[2, 3, "company"], [13, 18, "movie"], [19, 26, "movie"]]}
+{"id": "dev-01218", "entities": [[12, 15, "position"]]}
+{"id": "dev-00793", "entities": [[28, 31, "address"]]}
+{"id": "dev-00455", "entities": [[0, 3, "organization"], [14, 16, "organization"], [16, 18, "organization"]]}
+{"id": "dev-00492", "entities": [[0, 3, "address"], [15, 17, "address"]]}
+{"id": "dev-01284", "entities": []}
+{"id": "dev-00711", "entities": [[4, 6, "organization"], [32, 34, "organization"]]}
+{"id": "dev-01212", "entities": [[23, 26, "position"]]}
+{"id": "dev-00653", "entities": [[20, 21, "company"]]}
+{"id": "dev-01065", "entities": []}
+{"id": "dev-00659", "entities": [[0, 4, "government"], [5, 7, "address"], [23, 27, "government"]]}
+{"id": "dev-00908", "entities": [[3, 5, "company"], [12, 15, "address"]]}
+{"id": "dev-00595", "entities": [[0, 5, "game"]]}
+{"id": "dev-00055", "entities": [[2, 4, "organization"], [4, 6, "position"], [9, 11, "position"]]}
+{"id": "dev-00510", "entities": [[10, 13, "scene"], [24, 27, "address"]]}
+{"id": "dev-00048", "entities": [[16, 20, "address"]]}
+{"id": "dev-01111", "entities": [[0, 2, "book"], [2, 4, "position"], [11, 13, "address"], [13, 15, "address"]]}
+{"id": "dev-00503", "entities": [[10, 16, "game"]]}
+{"id": "dev-00066", "entities": [[0, 3, "address"], [5, 8, "address"], [8, 10, "company"], [11, 14, "address"]]}
+{"id": "dev-00376", "entities": [[27, 29, "address"], [32, 37, "movie"]]}
+{"id": "dev-01002", "entities": [[9, 12, "organization"], [12, 15, "organization"], [19, 22, "organization"], [22, 25, "organization"], [33, 35, "organization"], [36, 40, "organization"]]}
+{"id": "dev-00187", "entities": [[16, 22, "game"]]}
+{"id": "dev-00989", "entities": [[15, 17, "position"], [33, 35, "address"], [35, 39, "game"]]}
+{"id": "dev-00243", "entities": []}
+{"id": "dev-00508", "entities": [[0, 2, "book"], [4, 6, "position"], [8, 11, "position"], [15, 17, "government"], [17, 22, "position"]]}
+{"id": "dev-00021", "entities": [[14, 15, "company"]]}
+{"id": "dev-00034", "entities": [[0, 2, "position"], [17, 18, "company"], [29, 31, "position"]]}
+{"id": "dev-00562", "entities": [[4, 5, "company"], [20, 25, "game"]]}
+{"id": "dev-00413", "entities": [[0, 6, "organization"], [10, 11, "company"], [20, 21, "company"]]}
+{"id": "dev-01240", "entities": [[1, 8, "company"], [11, 15, "position"], [21, 23, "company"]]}
+{"id": "dev-00576", "entities": [[19, 20, "company"], [28, 31, "address"]]}
+{"id": "dev-00100", "entities": [[0, 2, "position"], [2, 4, "name"], [9, 11, "position"], [22, 23, "company"]]}
+{"id": "dev-00179", "entities": [[28, 30, "address"]]}
+{"id": "dev-00022", "entities": []}
+{"id": "dev-01089", "entities": []}
+{"id": "dev-00844", "entities": [[6, 9, "company"], [22, 23, "company"]]}
+{"id": "dev-00125", "entities": [[0, 2, "name"], [7, 10, "organization"], [15, 18, "organization"]]}
+{"id": "dev-01006", "entities": [[2, 4, "address"], [11, 15, "position"], [16, 18, "address"], [25, 27, "position"], [28, 29, "company"], [35, 38, "position"], [39, 42, "position"]]}
+{"id": "dev-00550", "entities": [[3, 12, "organization"], [12, 14, "position"], [29, 30, "company"]]}
+{"id": "dev-00834", "entities": [[0, 3, "address"], [5, 7, "position"], [16, 19, "address"]]}
+{"id": "dev-00672", "entities": []}
+{"id": "dev-01087", "entities": [[32, 34, "scene"]]}
+{"id": "dev-00056", "entities": [[2, 4, "address"], [20, 32, "government"]]}
+{"id": "dev-00874", "entities": [[2, 4, "address"], [8, 11, "position"], [37, 38, "address"]]}
+{"id": "dev-01032", "entities": [[1, 5, "game"], [18, 22, "game"]]}
+{"id": "dev-00912", "entities": [[0, 2, "address"], [3, 5, "company"], [8, 13, "position"], [22, 24, "position"]]}
+{"id": "dev-01108", "entities": [[14, 15, "address"], [25, 32, "movie"]]}
+{"id": "dev-01026", "entities": []}
+{"id": "dev-00702", "entities": [[12, 15, "name"], [24, 32, "company"]]}
+{"id": "dev-00522", "entities": [[2, 3, "company"], [16, 22, "government"], [42, 43, "company"]]}
+{"id": "dev-00818", "entities": [[6, 9, "organization"]]}
+{"id": "dev-00853", "entities": [[1, 4, "position"], [16, 19, "government"], [36, 38, "address"]]}
+{"id": "dev-00971", "entities": []}
+{"id": "dev-00382", "entities": [[26, 28, "address"], [34, 35, "name"]]}
+{"id": "dev-00941", "entities": [[5, 7, "position"], [20, 22, "position"], [34, 37, "name"], [37, 39, "position"], [44, 48, "movie"]]}
+{"id": "dev-00717", "entities": [[0, 2, "address"], [7, 9, "company"]]}
+{"id": "dev-01070", "entities": [[1, 4, "name"], [5, 11, "movie"], [25, 28, "name"]]}
+{"id": "dev-00525", "entities": [[3, 6, "address"], [39, 43, "movie"]]}
+{"id": "dev-00910", "entities": [[0, 3, "name"], [34, 36, "company"], [40, 42, "address"], [43, 45, "address"]]}
+{"id": "dev-00751", "entities": [[1, 7, "organization"], [24, 28, "company"]]}
+{"id": "dev-00755", "entities": [[7, 9, "position"]]}
+{"id": "dev-00512", "entities": [[0, 5, "game"], [14, 19, "company"]]}
+{"id": "dev-01018", "entities": [[25, 29, "company"], [37, 41, "government"], [41, 43, "position"]]}
+{"id": "dev-01012", "entities": [[0, 11, "movie"]]}
+{"id": "dev-00716", "entities": [[1, 3, "game"]]}
+{"id": "dev-00153", "entities": [[0, 4, "organization"], [7, 10, "organization"], [14, 18, "organization"], [24, 25, "company"], [26, 27, "company"], [32, 36, "organization"]]}
+{"id": "dev-00132", "entities": [[19, 24, "book"], [29, 30, "company"]]}
+{"id": "dev-00387", "entities": [[4, 11, "game"]]}
+{"id": "dev-00978", "entities": [[0, 2, "address"], [2, 5, "position"], [7, 18, "company"], [30, 35, "government"]]}
+{"id": "dev-00835", "entities": [[3, 4, "company"], [25, 27, "company"], [32, 34, "government"]]}
+{"id": "dev-01290", "entities": [[0, 2, "company"]]}
+{"id": "dev-00790", "entities": [[5, 7, "name"], [14, 16, "position"], [27, 30, "organization"], [30, 32, "position"]]}
+{"id": "dev-00099", "entities": [[0, 10, "government"], [10, 13, "position"], [13, 15, "name"], [24, 26, "position"]]}
+{"id": "dev-00839", "entities": [[2, 6, "position"], [28, 32, "company"]]}
+{"id": "dev-00650", "entities": [[5, 7, "organization"], [17, 19, "company"], [19, 20, "company"], [23, 32, "government"], [35, 37, "position"], [42, 44, "position"]]}
+{"id": "dev-00763", "entities": [[3, 4, "company"], [7, 8, "company"], [30, 34, "address"]]}
+{"id": "dev-01148", "entities": [[0, 5, "game"]]}
+{"id": "dev-01155", "entities": [[8, 11, "name"], [12, 15, "name"], [25, 27, "address"], [27, 34, "book"]]}
+{"id": "dev-01215", "entities": [[0, 7, "government"], [24, 25, "company"]]}
+{"id": "dev-00845", "entities": [[13, 14, "address"], [28, 31, "organization"], [31, 32, "company"]]}
+{"id": "dev-00957", "entities": [[0, 2, "address"], [3, 7, "government"]]}
+{"id": "dev-00731", "entities": []}
+{"id": "dev-01152", "entities": []}
+{"id": "dev-00354", "entities": [[20, 26, "government"], [32, 38, "organization"]]}
+{"id": "dev-00618", "entities": [[0, 6, "game"]]}
+{"id": "dev-00269", "entities": [[15, 17, "company"], [32, 39, "game"]]}
+{"id": "dev-01307", "entities": [[22, 24, "address"], [24, 25, "address"], [28, 29, "address"]]}
+{"id": "dev-00188", "entities": [[3, 5, "name"], [5, 7, "position"], [8, 10, "company"], [11, 13, "organization"], [15, 16, "company"], [20, 21, "company"]]}
+{"id": "dev-00454", "entities": [[10, 15, "movie"], [23, 28, "movie"]]}
+{"id": "dev-00526", "entities": [[6, 10, "address"], [11, 13, "organization"], [24, 27, "game"], [27, 29, "position"]]}
+{"id": "dev-00237", "entities": [[17, 21, "government"], [34, 35, "company"]]}
+{"id": "dev-00981", "entities": [[5, 7, "position"]]}
+{"id": "dev-01144", "entities": [[1, 3, "position"], [6, 8, "address"]]}
+{"id": "dev-00797", "entities": [[1, 3, "address"], [13, 17, "address"], [24, 33, "government"]]}
+{"id": "dev-00792", "entities": [[0, 3, "address"], [3, 8, "scene"], [17, 22, "scene"], [28, 31, "company"], [36, 39, "company"], [39, 42, "address"]]}
+{"id": "dev-01081", "entities": [[4, 6, "company"]]}
+{"id": "dev-01024", "entities": [[0, 4, "government"], [9, 11, "address"], [11, 16, "government"], [23, 25, "position"]]}
+{"id": "dev-00427", "entities": [[8, 10, "position"], [10, 12, "name"]]}
+{"id": "dev-00894", "entities": [[0, 2, "address"], [4, 6, "address"], [15, 16, "company"], [35, 37, "company"]]}
+{"id": "dev-00802", "entities": [[3, 9, "book"], [9, 11, "address"]]}
+{"id": "dev-01217", "entities": [[22, 25, "organization"]]}
+{"id": "dev-00768", "entities": [[32, 34, "address"]]}
+{"id": "dev-00554", "entities": [[28, 29, "company"]]}
+{"id": "dev-01234", "entities": [[27, 29, "company"], [30, 32, "company"]]}
+{"id": "dev-00002", "entities": [[8, 9, "company"]]}
+{"id": "dev-01262", "entities": [[4, 5, "company"], [9, 10, "company"], [26, 28, "scene"], [33, 36, "scene"]]}
+{"id": "dev-00560", "entities": [[33, 35, "address"]]}
+{"id": "dev-00850", "entities": [[4, 7, "name"], [23, 28, "book"], [28, 29, "company"]]}
+{"id": "dev-00770", "entities": []}
+{"id": "dev-01202", "entities": [[3, 10, "address"]]}
+{"id": "dev-00808", "entities": [[13, 17, "scene"]]}
+{"id": "dev-00557", "entities": [[4, 6, "position"], [13, 21, "government"], [26, 28, "address"], [31, 33, "government"]]}
+{"id": "dev-00462", "entities": [[0, 2, "book"], [6, 8, "company"], [9, 10, "company"], [10, 12, "name"]]}
+{"id": "dev-00374", "entities": [[22, 32, "game"]]}
+{"id": "dev-00261", "entities": [[0, 2, "government"]]}
+{"id": "dev-00588", "entities": []}
+{"id": "dev-00235", "entities": [[33, 35, "government"]]}
+{"id": "dev-00044", "entities": [[3, 6, "organization"], [21, 23, "position"], [33, 35, "organization"]]}
+{"id": "dev-00463", "entities": [[25, 27, "company"]]}
+{"id": "dev-01160", "entities": [[1, 3, "company"], [20, 22, "organization"]]}
+{"id": "dev-00856", "entities": [[16, 21, "company"], [38, 39, "company"]]}
+{"id": "dev-01252", "entities": [[1, 5, "game"]]}
+{"id": "dev-00608", "entities": [[1, 5, "game"], [24, 28, "game"]]}
+{"id": "dev-01061", "entities": [[12, 13, "company"], [22, 26, "organization"]]}
+{"id": "dev-00473", "entities": [[21, 27, "movie"], [28, 33, "name"]]}
+{"id": "dev-01047", "entities": []}
+{"id": "dev-01288", "entities": [[8, 11, "address"], [22, 26, "organization"], [41, 42, "company"]]}
+{"id": "dev-00091", "entities": [[27, 28, "company"]]}
+{"id": "dev-00075", "entities": []}
+{"id": "dev-00405", "entities": [[21, 25, "game"]]}
+{"id": "dev-00721", "entities": [[4, 7, "position"], [7, 9, "name"], [11, 15, "company"], [35, 39, "company"], [41, 50, "company"]]}
+{"id": "dev-00729", "entities": [[0, 2, "address"], [12, 14, "position"], [21, 23, "address"], [31, 32, "company"]]}
+{"id": "dev-00296", "entities": [[0, 2, "position"], [3, 6, "government"], [22, 25, "government"], [36, 40, "government"]]}
+{"id": "dev-00838", "entities": [[0, 4, "company"], [4, 6, "address"], [15, 19, "company"]]}
+{"id": "dev-01291", "entities": [[14, 18, "game"], [19, 23, "game"], [36, 40, "game"]]}
+{"id": "dev-00113", "entities": [[7, 11, "company"]]}
+{"id": "dev-00933", "entities": [[0, 2, "company"], [10, 17, "game"], [18, 33, "game"]]}
+{"id": "dev-00730", "entities": [[10, 20, "company"]]}
+{"id": "dev-00220", "entities": [[0, 2, "company"], [6, 8, "company"]]}
+{"id": "dev-00872", "entities": [[15, 17, "organization"], [22, 23, "company"]]}
+{"id": "dev-01158", "entities": [[0, 3, "scene"], [11, 14, "position"], [19, 21, "position"]]}
+{"id": "dev-00386", "entities": [[19, 20, "name"]]}
+{"id": "dev-00073", "entities": [[1, 4, "company"]]}
+{"id": "dev-01177", "entities": [[12, 13, "address"]]}
+{"id": "dev-00982", "entities": [[0, 4, "company"], [32, 34, "company"]]}
+{"id": "dev-01005", "entities": [[3, 4, "company"], [5, 7, "organization"], [17, 19, "organization"], [23, 24, "company"]]}
+{"id": "dev-00544", "entities": [[7, 9, "position"], [21, 28, "game"]]}
+{"id": "dev-01244", "entities": [[2, 5, "organization"], [7, 10, "scene"]]}
+{"id": "dev-01171", "entities": [[0, 3, "company"], [3, 5, "address"], [11, 13, "position"], [19, 21, "address"]]}
+{"id": "dev-00886", "entities": [[3, 6, "organization"], [12, 13, "company"], [18, 21, "organization"], [36, 37, "company"]]}
+{"id": "dev-00280", "entities": [[5, 7, "scene"]]}
+{"id": "dev-00915", "entities": [[15, 17, "position"], [40, 42, "position"], [44, 46, "position"]]}
+{"id": "dev-01150", "entities": [[0, 6, "government"], [21, 25, "government"]]}
+{"id": "dev-00160", "entities": [[21, 27, "game"]]}
+{"id": "dev-00479", "entities": [[0, 2, "company"], [3, 5, "company"], [6, 7, "company"], [9, 11, "company"], [12, 14, "company"], [15, 17, "company"], [18, 20, "company"], [24, 26, "company"], [33, 35, "company"], [36, 38, "company"]]}
+{"id": "dev-00238", "entities": [[5, 7, "company"]]}
+{"id": "dev-00987", "entities": []}
+{"id": "dev-00172", "entities": [[5, 7, "address"]]}
+{"id": "dev-01049", "entities": [[0, 3, "scene"], [8, 9, "company"], [33, 35, "scene"]]}
+{"id": "dev-00599", "entities": [[4, 5, "company"], [30, 31, "company"]]}
+{"id": "dev-00342", "entities": []}
+{"id": "dev-00401", "entities": [[11, 13, "organization"], [20, 22, "organization"], [27, 31, "company"]]}
+{"id": "dev-00177", "entities": [[19, 27, "book"]]}
+{"id": "dev-00298", "entities": [[0, 3, "company"]]}
+{"id": "dev-00889", "entities": [[0, 2, "address"], [5, 7, "address"], [11, 13, "address"]]}
+{"id": "dev-00371", "entities": [[3, 8, "game"]]}
+{"id": "dev-01101", "entities": [[7, 10, "address"], [15, 18, "address"]]}
+{"id": "dev-01174", "entities": [[40, 44, "movie"]]}
+{"id": "dev-00639", "entities": [[0, 4, "government"], [13, 17, "address"]]}
+{"id": "dev-01007", "entities": [[4, 6, "position"], [6, 8, "name"], [12, 13, "company"], [24, 27, "position"]]}
+{"id": "dev-00616", "entities": [[4, 9, "company"], [15, 16, "address"], [20, 21, "company"], [34, 35, "company"]]}
+{"id": "dev-00367", "entities": [[3, 8, "government"], [17, 19, "address"]]}
+{"id": "dev-00706", "entities": [[2, 4, "organization"], [6, 8, "organization"], [23, 25, "organization"]]}
+{"id": "dev-00184", "entities": [[0, 4, "book"], [12, 13, "company"]]}
+{"id": "dev-00992", "entities": [[13, 18, "game"]]}
+{"id": "dev-01068", "entities": [[22, 24, "position"]]}
+{"id": "dev-00134", "entities": [[12, 14, "address"]]}
+{"id": "dev-00568", "entities": [[3, 4, "company"], [6, 9, "position"], [9, 10, "company"], [30, 36, "government"]]}
+{"id": "dev-00112", "entities": [[1, 3, "name"], [17, 19, "company"], [28, 30, "name"], [32, 34, "government"]]}
+{"id": "dev-00997", "entities": [[9, 11, "scene"]]}
+{"id": "dev-00346", "entities": [[17, 21, "scene"], [22, 24, "address"]]}
+{"id": "dev-01088", "entities": [[5, 7, "government"], [28, 30, "position"]]}
+{"id": "dev-00222", "entities": [[0, 3, "position"], [7, 8, "company"]]}
+{"id": "dev-00733", "entities": [[0, 6, "government"], [15, 17, "company"]]}
+{"id": "dev-00848", "entities": [[0, 3, "address"], [33, 35, "address"]]}
+{"id": "dev-00953", "entities": [[0, 5, "government"], [13, 17, "company"], [18, 20, "address"], [30, 35, "government"]]}
+{"id": "dev-00032", "entities": [[11, 13, "address"], [13, 17, "government"], [30, 31, "company"]]}
+{"id": "dev-00979", "entities": [[3, 6, "name"], [11, 12, "company"]]}
+{"id": "dev-00126", "entities": [[1, 5, "game"], [28, 32, "game"]]}
+{"id": "dev-00697", "entities": [[13, 15, "address"]]}
+{"id": "dev-01046", "entities": [[17, 21, "position"], [21, 24, "name"], [28, 30, "position"], [36, 40, "position"]]}
+{"id": "dev-01045", "entities": []}
+{"id": "dev-00202", "entities": [[5, 6, "company"], [17, 22, "game"], [26, 27, "company"]]}
+{"id": "dev-00669", "entities": [[6, 7, "company"], [24, 25, "company"], [26, 27, "company"]]}
+{"id": "dev-00681", "entities": [[2, 4, "address"], [7, 10, "name"], [40, 42, "position"]]}
+{"id": "dev-01107", "entities": [[0, 8, "organization"], [14, 16, "address"], [29, 33, "company"]]}
+{"id": "dev-00207", "entities": [[0, 2, "company"], [9, 12, "position"], [41, 43, "position"]]}
+{"id": "dev-00528", "entities": [[0, 8, "government"], [8, 10, "position"], [18, 19, "company"]]}
+{"id": "dev-01031", "entities": [[0, 2, "company"], [16, 20, "company"]]}
+{"id": "dev-00121", "entities": []}
+{"id": "dev-00190", "entities": [[22, 24, "company"], [41, 43, "organization"]]}
+{"id": "dev-00347", "entities": [[2, 4, "address"], [11, 13, "game"], [35, 37, "address"]]}
+{"id": "dev-00011", "entities": [[4, 6, "position"], [40, 41, "company"], [42, 43, "company"]]}
+{"id": "dev-00948", "entities": []}
+{"id": "dev-00515", "entities": [[22, 25, "address"]]}
+{"id": "dev-01129", "entities": [[0, 3, "government"], [4, 5, "company"], [8, 11, "organization"]]}
+{"id": "dev-00524", "entities": [[19, 25, "government"], [25, 27, "position"]]}
+{"id": "dev-00098", "entities": [[0, 6, "book"], [6, 7, "company"]]}
+{"id": "dev-01269", "entities": [[0, 8, "government"], [17, 18, "company"], [22, 27, "position"], [35, 39, "government"], [40, 43, "organization"]]}
+{"id": "dev-01329", "entities": [[2, 5, "government"], [16, 19, "position"], [37, 38, "company"]]}
+{"id": "dev-00991", "entities": [[6, 10, "scene"]]}
+{"id": "dev-01071", "entities": []}
+{"id": "dev-00961", "entities": [[0, 11, "government"], [14, 15, "company"]]}
+{"id": "dev-00402", "entities": [[0, 2, "company"]]}
+{"id": "dev-01141", "entities": [[5, 6, "address"], [23, 24, "address"]]}
+{"id": "dev-01127", "entities": [[0, 4, "organization"], [40, 41, "company"], [45, 46, "company"]]}
+{"id": "dev-00880", "entities": [[0, 2, "company"], [14, 16, "position"]]}
+{"id": "dev-00176", "entities": [[8, 10, "organization"], [14, 17, "organization"], [17, 18, "company"]]}
+{"id": "dev-00356", "entities": [[0, 7, "government"]]}
+{"id": "dev-00898", "entities": [[9, 11, "position"], [12, 14, "position"]]}
+{"id": "dev-00395", "entities": [[15, 18, "scene"]]}
+{"id": "dev-00774", "entities": [[19, 21, "position"]]}
+{"id": "dev-01327", "entities": [[4, 6, "position"], [11, 13, "position"], [18, 20, "company"]]}
+{"id": "dev-00828", "entities": [[6, 8, "organization"]]}
+{"id": "dev-00423", "entities": [[33, 35, "position"]]}
+{"id": "dev-00603", "entities": [[8, 12, "position"], [37, 38, "company"]]}
+{"id": "dev-00259", "entities": []}
+{"id": "dev-00536", "entities": [[3, 5, "company"], [19, 23, "company"], [25, 27, "government"]]}
+{"id": "dev-00860", "entities": [[24, 26, "name"], [28, 30, "position"], [36, 39, "organization"]]}
+{"id": "dev-00709", "entities": [[7, 9, "organization"], [14, 16, "organization"], [16, 18, "organization"]]}
+{"id": "dev-00035", "entities": [[0, 2, "company"], [6, 8, "name"], [29, 33, "game"], [42, 44, "company"], [44, 46, "company"]]}
+{"id": "dev-00069", "entities": [[8, 10, "company"], [10, 12, "company"], [34, 36, "company"], [36, 38, "company"], [40, 42, "organization"]]}
+{"id": "dev-00728", "entities": [[3, 5, "government"]]}
+{"id": "dev-00097", "entities": []}
+{"id": "dev-00891", "entities": [[9, 11, "address"], [18, 22, "government"]]}
+{"id": "dev-00771", "entities": [[0, 4, "government"], [4, 7, "position"], [27, 28, "company"]]}
+{"id": "dev-00899", "entities": [[29, 32, "position"], [33, 35, "position"], [39, 42, "position"]]}
+{"id": "dev-00745", "entities": [[3, 4, "company"], [6, 8, "address"], [24, 25, "company"]]}
+{"id": "dev-00241", "entities": [[8, 15, "government"]]}
+{"id": "dev-00580", "entities": [[4, 9, "game"]]}
+{"id": "dev-01201", "entities": [[0, 2, "address"], [6, 8, "government"], [14, 16, "government"]]}
+{"id": "dev-00537", "entities": [[45, 49, "company"]]}
+{"id": "dev-01056", "entities": [[40, 41, "company"]]}
+{"id": "dev-00701", "entities": [[3, 5, "organization"], [9, 16, "organization"], [25, 28, "organization"]]}
+{"id": "dev-00439", "entities": [[4, 6, "company"], [6, 7, "company"], [9, 13, "company"], [24, 26, "company"], [35, 39, "company"]]}
+{"id": "dev-00078", "entities": [[19, 23, "game"]]}
+{"id": "dev-00571", "entities": [[9, 11, "address"], [27, 30, "address"]]}
+{"id": "dev-00615", "entities": [[6, 9, "address"], [10, 13, "government"], [32, 34, "government"]]}
+{"id": "dev-00684", "entities": [[35, 38, "organization"]]}
+{"id": "dev-01190", "entities": [[0, 3, "organization"], [10, 13, "address"], [23, 27, "movie"], [28, 37, "movie"], [39, 41, "organization"]]}
+{"id": "dev-01294", "entities": [[4, 6, "address"], [32, 39, "government"]]}
+{"id": "dev-01228", "entities": []}
+{"id": "dev-00297", "entities": [[11, 14, "position"]]}
+{"id": "dev-01114", "entities": [[10, 12, "position"], [39, 47, "company"]]}
+{"id": "dev-00426", "entities": [[0, 3, "position"], [6, 8, "address"], [13, 16, "position"], [38, 40, "address"]]}
+{"id": "dev-01017", "entities": [[20, 22, "company"]]}
+{"id": "dev-01058", "entities": [[8, 10, "organization"], [27, 30, "organization"], [30, 32, "organization"], [32, 33, "company"]]}
+{"id": "dev-00428", "entities": [[0, 3, "name"], [6, 8, "organization"], [8, 10, "name"], [23, 25, "name"]]}
+{"id": "dev-01147", "entities": [[44, 46, "position"]]}
+{"id": "dev-00062", "entities": [[0, 10, "movie"], [11, 14, "address"], [18, 20, "name"]]}
+{"id": "dev-00605", "entities": [[6, 10, "address"], [14, 15, "company"]]}
+{"id": "dev-00960", "entities": [[0, 3, "organization"], [10, 15, "game"]]}
+{"id": "dev-00983", "entities": [[4, 7, "organization"]]}
+{"id": "dev-00067", "entities": [[2, 4, "scene"]]}
+{"id": "dev-00575", "entities": []}
+{"id": "dev-00861", "entities": [[3, 6, "scene"]]}
+{"id": "dev-00604", "entities": [[28, 30, "position"]]}
+{"id": "dev-00482", "entities": [[3, 5, "address"], [8, 11, "company"], [16, 21, "scene"], [32, 33, "company"], [47, 49, "company"]]}
+{"id": "dev-01267", "entities": [[0, 3, "organization"], [7, 9, "organization"]]}
+{"id": "dev-00868", "entities": [[0, 2, "company"], [13, 15, "company"]]}
+{"id": "dev-00185", "entities": []}
+{"id": "dev-00381", "entities": []}
+{"id": "dev-01226", "entities": [[3, 4, "company"], [9, 11, "address"], [24, 26, "name"]]}
+{"id": "dev-01256", "entities": [[0, 2, "address"], [9, 12, "position"], [13, 16, "company"], [16, 19, "position"], [20, 23, "position"], [23, 26, "name"]]}
+{"id": "dev-00883", "entities": [[0, 2, "book"], [4, 6, "position"], [30, 32, "address"], [32, 34, "address"]]}
+{"id": "dev-00990", "entities": [[9, 11, "position"]]}
+{"id": "dev-00750", "entities": [[10, 12, "organization"], [26, 28, "company"], [33, 35, "organization"]]}
+{"id": "dev-00811", "entities": [[0, 4, "company"], [38, 40, "address"]]}
+{"id": "dev-00263", "entities": [[12, 14, "position"], [21, 23, "name"], [25, 27, "name"], [42, 43, "company"]]}
+{"id": "dev-00597", "entities": [[5, 8, "name"], [8, 10, "position"], [11, 15, "movie"]]}
+{"id": "dev-00059", "entities": [[11, 12, "company"], [38, 40, "address"]]}
+{"id": "dev-00368", "entities": [[40, 41, "company"]]}
+{"id": "dev-00640", "entities": [[10, 12, "position"]]}
+{"id": "dev-01178", "entities": [[7, 8, "company"], [20, 22, "address"]]}
+{"id": "dev-00857", "entities": [[11, 13, "organization"], [34, 35, "company"]]}
+{"id": "dev-00410", "entities": [[0, 6, "movie"]]}
+{"id": "dev-00018", "entities": [[0, 7, "organization"], [9, 12, "scene"], [13, 15, "organization"], [17, 21, "organization"], [22, 27, "organization"], [29, 34, "organization"]]}
+{"id": "dev-00719", "entities": [[0, 2, "book"], [4, 7, "position"], [10, 12, "position"], [20, 24, "company"]]}
+{"id": "dev-01277", "entities": [[2, 6, "game"], [13, 15, "position"], [33, 34, "company"]]}
+{"id": "dev-00494", "entities": [[0, 2, "position"], [8, 11, "government"], [15, 16, "company"], [21, 22, "company"], [24, 26, "position"]]}
+{"id": "dev-00631", "entities": [[4, 5, "name"], [9, 11, "organization"], [16, 17, "company"], [23, 25, "name"], [31, 33, "organization"], [38, 40, "organization"]]}
+{"id": "dev-00210", "entities": [[0, 6, "game"]]}
+{"id": "dev-00168", "entities": [[0, 8, "game"]]}
+{"id": "dev-00710", "entities": [[3, 6, "scene"]]}
+{"id": "dev-00666", "entities": [[1, 7, "movie"]]}
+{"id": "dev-01066", "entities": [[3, 6, "organization"], [12, 16, "game"], [16, 18, "position"], [32, 35, "organization"], [40, 42, "position"]]}
+{"id": "dev-00170", "entities": [[0, 5, "organization"], [11, 15, "organization"], [37, 39, "organization"]]}
+{"id": "dev-01084", "entities": [[9, 10, "company"], [12, 14, "position"], [19, 22, "address"], [25, 26, "company"]]}
+{"id": "dev-01179", "entities": [[13, 17, "company"], [18, 21, "organization"]]}
+{"id": "dev-00869", "entities": [[4, 6, "address"], [9, 11, "address"], [15, 17, "address"]]}
+{"id": "dev-00364", "entities": [[7, 10, "name"], [14, 16, "position"], [23, 25, "name"]]}
+{"id": "dev-00474", "entities": [[7, 9, "organization"], [25, 27, "organization"], [36, 42, "organization"]]}
+{"id": "dev-00325", "entities": [[7, 12, "government"], [17, 19, "government"], [35, 36, "company"]]}
+{"id": "dev-00622", "entities": [[25, 27, "address"]]}
+{"id": "dev-00299", "entities": [[4, 11, "game"], [20, 21, "company"]]}
+{"id": "dev-00092", "entities": [[6, 7, "name"]]}
+{"id": "dev-01285", "entities": [[0, 4, "organization"], [20, 22, "name"]]}
+{"id": "dev-00448", "entities": []}
+{"id": "dev-01274", "entities": [[21, 24, "name"]]}
+{"id": "dev-01272", "entities": [[9, 12, "name"]]}
+{"id": "dev-00954", "entities": [[29, 34, "government"], [36, 38, "address"]]}
+{"id": "dev-00089", "entities": [[0, 3, "address"]]}
+{"id": "dev-00587", "entities": []}
+{"id": "dev-00655", "entities": [[2, 6, "company"], [7, 8, "company"], [25, 29, "company"]]}
+{"id": "dev-00137", "entities": [[12, 16, "company"], [16, 18, "address"], [28, 29, "company"]]}
+{"id": "dev-00852", "entities": [[36, 43, "game"]]}
+{"id": "dev-00699", "entities": [[12, 16, "company"]]}
+{"id": "dev-00300", "entities": [[6, 9, "organization"], [14, 17, "organization"], [30, 32, "game"]]}
+{"id": "dev-00294", "entities": [[4, 6, "name"], [13, 17, "scene"]]}
+{"id": "dev-01254", "entities": [[10, 12, "organization"], [16, 17, "company"], [43, 45, "address"]]}
+{"id": "dev-01157", "entities": [[3, 5, "company"], [5, 8, "position"]]}
+{"id": "dev-00046", "entities": [[11, 16, "company"], [37, 42, "game"]]}
+{"id": "dev-01314", "entities": [[0, 4, "company"], [4, 6, "address"], [41, 43, "company"]]}
+{"id": "dev-00128", "entities": [[11, 13, "organization"], [18, 19, "company"], [20, 21, "company"], [22, 24, "organization"]]}
+{"id": "dev-00309", "entities": [[9, 10, "company"], [13, 15, "organization"], [31, 33, "organization"]]}
+{"id": "dev-00986", "entities": [[0, 2, "address"], [5, 8, "company"], [9, 11, "position"], [31, 34, "address"], [34, 35, "company"]]}
+{"id": "dev-00520", "entities": [[4, 10, "game"], [20, 22, "position"]]}
+{"id": "dev-01183", "entities": [[24, 26, "name"], [30, 37, "organization"]]}
+{"id": "dev-00306", "entities": [[0, 2, "address"], [33, 35, "address"], [39, 40, "company"]]}
+{"id": "dev-00591", "entities": [[5, 7, "address"], [10, 11, "address"], [25, 26, "company"]]}
+{"id": "dev-00738", "entities": [[43, 44, "company"]]}
+{"id": "dev-00252", "entities": [[0, 2, "position"], [6, 8, "company"], [25, 26, "company"], [41, 43, "address"]]}
+{"id": "dev-00581", "entities": [[0, 2, "name"], [2, 3, "position"], [5, 6, "company"], [16, 17, "address"], [24, 26, "address"]]}
+{"id": "dev-00256", "entities": [[2, 7, "game"]]}
+{"id": "dev-01063", "entities": [[2, 8, "game"], [8, 9, "company"]]}
+{"id": "dev-01279", "entities": [[0, 3, "organization"], [4, 7, "organization"], [25, 26, "company"], [35, 36, "company"], [39, 40, "company"]]}
+{"id": "dev-00636", "entities": [[6, 7, "company"]]}
+{"id": "dev-00531", "entities": [[7, 8, "company"], [18, 20, "address"], [43, 45, "address"]]}
+{"id": "dev-00951", "entities": [[0, 4, "game"]]}
+{"id": "dev-00239", "entities": [[31, 33, "position"]]}
+{"id": "dev-01332", "entities": [[21, 23, "game"], [23, 25, "position"]]}
+{"id": "dev-00677", "entities": [[5, 7, "address"], [39, 40, "company"]]}
+{"id": "dev-00540", "entities": [[3, 8, "game"], [11, 13, "position"], [19, 21, "position"], [26, 30, "game"], [31, 32, "company"]]}
+{"id": "dev-00442", "entities": [[9, 14, "game"], [14, 15, "company"]]}
+{"id": "dev-00383", "entities": [[0, 7, "game"], [8, 10, "company"], [16, 20, "book"], [37, 43, "game"]]}
+{"id": "dev-00419", "entities": [[2, 5, "position"]]}
+{"id": "dev-00157", "entities": [[5, 6, "company"], [8, 14, "government"], [15, 22, "government"]]}
+{"id": "dev-00084", "entities": [[22, 26, "game"]]}
+{"id": "dev-00491", "entities": [[3, 6, "organization"], [18, 20, "address"], [22, 26, "game"], [39, 41, "position"]]}
+{"id": "dev-00761", "entities": [[3, 6, "organization"], [8, 11, "organization"]]}
+{"id": "dev-00072", "entities": [[1, 5, "company"], [10, 14, "scene"]]}
+{"id": "dev-01184", "entities": [[0, 4, "organization"], [7, 9, "address"], [19, 23, "game"]]}
+{"id": "dev-00744", "entities": [[0, 4, "company"], [4, 6, "address"], [10, 12, "position"]]}
+{"id": "dev-00331", "entities": [[4, 6, "address"], [15, 17, "scene"], [37, 38, "company"]]}
+{"id": "dev-01176", "entities": [[4, 6, "scene"], [13, 15, "address"], [30, 32, "scene"], [38, 41, "position"], [42, 44, "position"]]}
+{"id": "dev-01035", "entities": [[0, 4, "company"], [12, 13, "address"]]}
+{"id": "dev-00668", "entities": [[41, 43, "position"]]}
+{"id": "dev-00732", "entities": [[22, 23, "company"], [24, 26, "position"], [29, 31, "company"], [31, 34, "position"]]}
+{"id": "dev-00101", "entities": [[3, 8, "game"]]}
+{"id": "dev-01139", "entities": [[11, 13, "movie"], [14, 16, "position"], [21, 22, "company"], [24, 26, "movie"], [39, 41, "company"]]}
+{"id": "dev-01216", "entities": [[0, 7, "game"], [10, 15, "company"], [22, 25, "address"]]}
+{"id": "dev-00434", "entities": []}
+{"id": "dev-01188", "entities": [[19, 21, "address"], [33, 35, "address"]]}
+{"id": "dev-01250", "entities": [[5, 8, "game"], [11, 15, "name"]]}
+{"id": "dev-01076", "entities": [[2, 4, "company"], [38, 41, "position"]]}
+{"id": "dev-00586", "entities": []}
+{"id": "dev-00970", "entities": [[0, 4, "company"], [14, 16, "organization"], [20, 22, "organization"]]}
+{"id": "dev-00513", "entities": [[3, 4, "company"], [8, 9, "company"], [28, 34, "game"]]}
+{"id": "dev-00887", "entities": [[0, 3, "name"], [36, 39, "name"]]}
+{"id": "dev-00144", "entities": [[0, 2, "position"], [3, 7, "company"], [14, 16, "government"], [19, 21, "company"], [31, 33, "company"]]}
+{"id": "dev-00361", "entities": [[35, 37, "address"]]}
+{"id": "dev-00147", "entities": [[15, 17, "scene"], [29, 31, "address"], [39, 43, "position"]]}
+{"id": "dev-00862", "entities": [[0, 3, "scene"]]}
+{"id": "dev-01027", "entities": [[11, 12, "company"], [29, 33, "company"], [40, 41, "address"], [43, 45, "company"]]}
+{"id": "dev-01121", "entities": [[5, 7, "address"], [12, 15, "address"], [17, 18, "company"], [19, 21, "address"]]}
+{"id": "dev-00547", "entities": [[0, 2, "organization"], [3, 6, "organization"], [13, 16, "organization"], [17, 20, "organization"], [32, 34, "organization"], [35, 37, "organization"]]}
+{"id": "dev-00304", "entities": [[0, 3, "company"], [3, 5, "address"], [12, 14, "position"]]}
+{"id": "dev-00535", "entities": [[11, 12, "company"]]}
+{"id": "dev-01231", "entities": [[1, 2, "company"], [10, 14, "name"]]}
+{"id": "dev-01306", "entities": [[4, 6, "organization"], [7, 9, "organization"], [31, 33, "name"], [42, 44, "position"]]}
+{"id": "dev-00969", "entities": [[11, 12, "company"], [21, 24, "position"]]}
+{"id": "dev-01324", "entities": [[29, 31, "address"]]}
+{"id": "dev-00038", "entities": [[21, 25, "movie"]]}
+{"id": "dev-00556", "entities": [[34, 36, "company"], [36, 38, "position"]]}
+{"id": "dev-00945", "entities": [[0, 3, "organization"], [7, 10, "organization"], [10, 12, "position"], [24, 26, "organization"]]}
+{"id": "dev-00796", "entities": [[12, 14, "address"]]}
+{"id": "dev-00080", "entities": []}
+{"id": "dev-00633", "entities": [[9, 13, "company"], [13, 16, "position"], [31, 36, "scene"]]}
+{"id": "dev-00723", "entities": [[7, 9, "government"], [13, 15, "government"], [29, 31, "government"]]}
+{"id": "dev-01251", "entities": [[15, 17, "organization"], [18, 20, "organization"]]}
+{"id": "dev-00871", "entities": [[0, 2, "address"], [5, 7, "position"], [9, 12, "position"], [13, 15, "address"], [25, 29, "position"], [31, 33, "address"], [39, 41, "position"]]}
+{"id": "dev-00320", "entities": [[21, 23, "position"], [24, 25, "company"]]}
+{"id": "dev-00106", "entities": [[0, 7, "game"], [14, 16, "government"]]}
+{"id": "dev-00390", "entities": []}
+{"id": "dev-00050", "entities": []}
+{"id": "dev-01292", "entities": [[28, 29, "company"], [34, 36, "organization"]]}
+{"id": "dev-00903", "entities": [[45, 46, "company"]]}
+{"id": "dev-01211", "entities": [[38, 42, "movie"]]}
+{"id": "dev-00780", "entities": [[0, 3, "organization"], [5, 8, "organization"], [9, 12, "organization"], [28, 31, "organization"]]}
+{"id": "dev-00291", "entities": [[7, 11, "position"], [12, 13, "company"], [19, 20, "company"], [21, 23, "position"]]}
+{"id": "dev-00585", "entities": [[8, 10, "position"]]}
+{"id": "dev-00757", "entities": [[6, 9, "name"], [21, 24, "name"], [24, 26, "address"]]}
+{"id": "dev-01168", "entities": [[0, 3, "government"]]}
+{"id": "dev-00807", "entities": [[2, 3, "company"]]}
+{"id": "dev-00972", "entities": [[1, 3, "address"], [21, 26, "book"]]}
+{"id": "dev-01023", "entities": [[9, 11, "address"], [11, 14, "position"]]}
+{"id": "dev-00779", "entities": [[10, 12, "company"], [32, 34, "company"], [38, 40, "address"], [45, 47, "position"]]}
+{"id": "dev-01319", "entities": [[0, 4, "book"]]}
+{"id": "dev-01235", "entities": [[19, 21, "position"]]}
+{"id": "dev-00397", "entities": [[10, 24, "book"]]}
+{"id": "dev-00115", "entities": [[1, 3, "address"], [9, 11, "address"]]}
+{"id": "dev-01095", "entities": []}
+{"id": "dev-00404", "entities": [[45, 49, "book"]]}
+{"id": "dev-00923", "entities": [[3, 6, "position"]]}
+{"id": "dev-00310", "entities": [[7, 9, "position"], [10, 13, "position"], [34, 36, "company"]]}
+{"id": "dev-00213", "entities": [[15, 16, "address"], [19, 20, "address"]]}
+{"id": "dev-00913", "entities": [[0, 3, "scene"]]}
+{"id": "dev-00739", "entities": [[11, 13, "address"], [17, 19, "position"], [19, 21, "name"]]}
+{"id": "dev-00060", "entities": [[11, 13, "address"], [15, 16, "address"], [17, 19, "address"], [23, 25, "address"], [43, 47, "address"]]}
+{"id": "dev-00906", "entities": [[6, 9, "scene"]]}
+{"id": "dev-01151", "entities": [[0, 2, "name"], [3, 6, "company"], [18, 25, "company"], [25, 27, "position"], [27, 29, "name"]]}
+{"id": "dev-00155", "entities": [[29, 35, "scene"]]}
+{"id": "dev-01015", "entities": [[0, 3, "position"], [4, 6, "address"]]}
+{"id": "dev-00813", "entities": [[3, 5, "company"], [5, 10, "company"], [22, 26, "game"]]}
+{"id": "dev-00076", "entities": [[2, 5, "organization"], [5, 7, "position"], [14, 17, "organization"]]}
+{"id": "dev-00662", "entities": [[21, 22, "company"]]}
+{"id": "dev-00665", "entities": [[34, 36, "government"], [42, 44, "position"]]}
+{"id": "dev-01011", "entities": [[2, 4, "address"], [9, 10, "company"], [39, 41, "scene"]]}
+{"id": "dev-01069", "entities": [[9, 12, "scene"]]}
+{"id": "dev-00295", "entities": [[3, 6, "company"], [19, 22, "company"]]}
+{"id": "dev-00037", "entities": [[0, 4, "book"]]}
+{"id": "dev-01180", "entities": [[3, 5, "position"]]}
+{"id": "dev-00205", "entities": [[0, 2, "address"]]}
+{"id": "dev-00033", "entities": [[11, 13, "government"], [22, 25, "government"]]}
+{"id": "dev-00420", "entities": [[15, 17, "company"]]}
+{"id": "dev-00058", "entities": [[15, 17, "address"]]}
+{"id": "dev-01193", "entities": [[0, 4, "book"], [6, 10, "position"], [13, 15, "company"]]}
+{"id": "dev-00843", "entities": [[26, 35, "government"]]}
+{"id": "dev-00626", "entities": [[0, 2, "address"]]}
+{"id": "dev-00612", "entities": [[0, 8, "company"], [10, 13, "government"]]}
+{"id": "dev-00998", "entities": [[8, 11, "game"]]}
+{"id": "dev-00174", "entities": [[4, 6, "position"], [7, 9, "name"], [10, 13, "scene"]]}
+{"id": "dev-01219", "entities": []}
+{"id": "dev-01060", "entities": [[29, 31, "company"], [35, 36, "address"]]}
+{"id": "dev-00715", "entities": [[0, 4, "book"], [11, 14, "organization"], [16, 18, "name"]]}
+{"id": "dev-01260", "entities": [[0, 2, "book"], [4, 6, "position"], [8, 11, "position"], [11, 12, "name"], [17, 20, "address"], [28, 29, "company"]]}
+{"id": "dev-00809", "entities": [[18, 20, "game"]]}
+{"id": "dev-00687", "entities": [[8, 10, "company"], [20, 22, "company"], [27, 29, "company"], [34, 36, "company"], [41, 43, "company"]]}
+{"id": "dev-00623", "entities": [[0, 2, "company"], [27, 29, "name"], [30, 32, "company"]]}
+{"id": "dev-00999", "entities": [[8, 11, "address"], [23, 26, "address"], [31, 33, "address"]]}
+{"id": "dev-00980", "entities": [[6, 9, "government"], [10, 12, "position"]]}
+{"id": "dev-00385", "entities": [[26, 30, "company"]]}
+{"id": "dev-00870", "entities": [[15, 16, "company"]]}
+{"id": "dev-01313", "entities": [[2, 6, "company"], [7, 8, "company"], [9, 10, "company"]]}
+{"id": "dev-00966", "entities": [[7, 10, "government"], [11, 13, "address"], [13, 15, "book"], [24, 27, "address"], [33, 34, "company"]]}
+{"id": "dev-00483", "entities": [[33, 35, "position"]]}
+{"id": "dev-00357", "entities": [[0, 3, "name"], [14, 16, "address"]]}
+{"id": "dev-00149", "entities": [[0, 3, "name"], [3, 9, "movie"]]}
+{"id": "dev-00875", "entities": [[6, 9, "government"], [21, 22, "company"], [31, 33, "position"], [38, 40, "position"]]}
+{"id": "dev-00660", "entities": [[4, 8, "game"]]}
+{"id": "dev-00498", "entities": [[0, 5, "organization"], [7, 11, "organization"], [15, 19, "organization"], [25, 26, "company"], [27, 28, "company"]]}
+{"id": "dev-01213", "entities": [[6, 8, "government"], [16, 18, "company"], [29, 30, "company"]]}
+{"id": "dev-01325", "entities": [[3, 6, "government"], [14, 15, "company"], [19, 20, "company"], [27, 28, "company"]]}
+{"id": "dev-01142", "entities": [[13, 15, "organization"], [19, 22, "organization"]]}
+{"id": "dev-01110", "entities": [[0, 2, "address"], [13, 14, "company"]]}
+{"id": "dev-01105", "entities": [[0, 3, "company"], [3, 5, "address"], [12, 14, "position"], [14, 16, "name"], [17, 21, "government"], [26, 28, "government"], [34, 37, "organization"]]}
+{"id": "dev-00007", "entities": [[31, 33, "position"], [40, 46, "government"]]}
+{"id": "dev-00708", "entities": [[12, 14, "position"]]}
+{"id": "dev-01001", "entities": [[1, 5, "game"], [24, 28, "game"]]}
+{"id": "dev-00369", "entities": [[23, 25, "position"]]}
+{"id": "dev-00232", "entities": [[3, 6, "organization"], [8, 11, "organization"], [15, 18, "organization"], [20, 23, "organization"]]}
+{"id": "dev-00303", "entities": [[12, 14, "company"]]}
+{"id": "dev-01126", "entities": [[4, 6, "address"], [6, 9, "government"]]}
+{"id": "dev-01072", "entities": []}
+{"id": "dev-00289", "entities": [[12, 14, "government"], [32, 36, "address"]]}
+{"id": "dev-00724", "entities": []}
+{"id": "dev-01207", "entities": []}
+{"id": "dev-00221", "entities": [[6, 11, "company"]]}
+{"id": "dev-00823", "entities": [[0, 2, "address"], [5, 8, "scene"], [8, 9, "company"], [19, 22, "scene"], [36, 39, "scene"]]}
+{"id": "dev-01305", "entities": [[0, 3, "scene"], [19, 21, "company"], [36, 39, "scene"]]}
+{"id": "dev-00122", "entities": []}
+{"id": "dev-01030", "entities": [[1, 4, "position"], [4, 8, "company"], [11, 16, "game"]]}
+{"id": "dev-00943", "entities": [[16, 22, "game"], [26, 30, "game"]]}
+{"id": "dev-00602", "entities": [[9, 17, "movie"]]}
+{"id": "dev-00974", "entities": []}
+{"id": "dev-01003", "entities": [[0, 3, "name"], [5, 6, "company"]]}
+{"id": "dev-01237", "entities": [[36, 37, "company"]]}
+{"id": "dev-00277", "entities": [[4, 7, "address"]]}
+{"id": "dev-00464", "entities": [[0, 4, "company"], [12, 14, "company"], [24, 28, "company"], [36, 40, "company"]]}
+{"id": "dev-00846", "entities": [[7, 8, "company"], [19, 22, "scene"], [31, 32, "address"]]}
+{"id": "dev-00700", "entities": [[6, 9, "company"]]}
+{"id": "dev-00847", "entities": []}
+{"id": "dev-00352", "entities": [[16, 19, "organization"], [28, 31, "organization"], [33, 36, "organization"], [36, 40, "game"]]}
+{"id": "dev-00772", "entities": [[3, 6, "position"], [8, 9, "company"], [22, 24, "address"], [32, 34, "address"]]}
+{"id": "dev-01014", "entities": [[4, 6, "organization"], [6, 13, "book"]]}
+{"id": "dev-01194", "entities": [[17, 19, "government"]]}
+{"id": "dev-01275", "entities": [[3, 8, "game"], [25, 29, "game"]]}
+{"id": "dev-00803", "entities": []}
+{"id": "dev-00226", "entities": [[0, 8, "game"]]}
+{"id": "dev-00301", "entities": [[3, 5, "organization"]]}
+{"id": "dev-00784", "entities": [[0, 2, "address"], [7, 8, "company"], [13, 15, "position"], [16, 18, "position"]]}
+{"id": "dev-00017", "entities": [[19, 25, "company"], [31, 34, "movie"]]}
+{"id": "dev-00458", "entities": [[27, 29, "position"], [32, 33, "company"], [40, 43, "address"], [43, 47, "government"]]}
+{"id": "dev-00502", "entities": [[1, 7, "government"], [23, 25, "position"]]}
+{"id": "dev-01138", "entities": [[1, 6, "game"]]}
+{"id": "dev-00246", "entities": []}
+{"id": "dev-01004", "entities": [[14, 19, "game"]]}
+{"id": "dev-00942", "entities": [[1, 2, "company"], [15, 17, "position"]]}
+{"id": "dev-01156", "entities": [[0, 2, "address"], [3, 5, "address"], [16, 20, "game"], [21, 25, "game"], [32, 34, "game"]]}
+{"id": "dev-00087", "entities": [[0, 2, "name"], [3, 6, "organization"], [7, 9, "name"], [11, 14, "organization"], [26, 28, "organization"]]}
+{"id": "dev-00195", "entities": [[6, 8, "company"], [35, 42, "game"]]}
+{"id": "dev-00529", "entities": [[4, 6, "address"], [6, 9, "position"]]}
+{"id": "dev-00010", "entities": [[2, 8, "government"], [37, 39, "position"]]}
+{"id": "dev-00282", "entities": [[0, 4, "book"], [9, 14, "game"]]}
+{"id": "dev-00286", "entities": [[6, 9, "organization"], [12, 16, "company"], [18, 22, "organization"]]}
+{"id": "dev-00348", "entities": [[3, 5, "position"], [33, 35, "name"]]}
+{"id": "dev-00264", "entities": [[0, 3, "name"], [8, 10, "organization"], [16, 19, "organization"]]}
+{"id": "dev-00363", "entities": [[5, 8, "government"]]}
+{"id": "dev-01198", "entities": [[0, 4, "position"]]}
+{"id": "dev-00678", "entities": [[2, 7, "organization"], [11, 13, "organization"], [29, 31, "organization"], [32, 38, "organization"], [39, 42, "organization"]]}
+{"id": "dev-00654", "entities": [[0, 3, "name"], [6, 9, "government"]]}
+{"id": "dev-00332", "entities": [[0, 7, "book"], [24, 29, "movie"]]}
+{"id": "dev-00762", "entities": [[0, 2, "company"], [3, 4, "company"], [9, 10, "company"]]}
+{"id": "dev-00673", "entities": [[12, 15, "name"], [45, 47, "name"]]}
+{"id": "dev-01273", "entities": [[14, 17, "government"], [31, 34, "government"]]}
+{"id": "dev-00645", "entities": [[2, 4, "address"]]}
+{"id": "dev-00742", "entities": [[3, 8, "address"], [9, 10, "company"]]}
+{"id": "dev-01019", "entities": [[4, 8, "government"], [13, 14, "company"]]}
+{"id": "dev-00461", "entities": [[1, 4, "scene"], [6, 8, "position"], [11, 13, "name"], [15, 17, "government"], [17, 19, "position"], [28, 30, "position"]]}
+{"id": "dev-00888", "entities": [[0, 4, "company"], [8, 12, "company"], [21, 25, "company"]]}
+{"id": "dev-01298", "entities": [[0, 2, "company"], [9, 10, "company"]]}
+{"id": "dev-00251", "entities": [[3, 5, "address"], [14, 18, "government"]]}
+{"id": "dev-01192", "entities": [[25, 27, "position"]]}
+{"id": "dev-00274", "entities": [[0, 4, "scene"]]}
+{"id": "dev-00896", "entities": []}
+{"id": "dev-00916", "entities": [[10, 12, "address"], [27, 30, "government"]]}
+{"id": "dev-00495", "entities": [[14, 16, "company"], [30, 31, "company"], [33, 39, "game"]]}
+{"id": "dev-00831", "entities": [[5, 6, "company"]]}
+{"id": "dev-00276", "entities": [[0, 2, "address"], [3, 7, "game"]]}
+{"id": "dev-01054", "entities": []}
+{"id": "dev-00921", "entities": [[0, 3, "address"], [8, 9, "company"], [11, 16, "position"]]}
+{"id": "dev-01077", "entities": [[2, 4, "position"], [24, 26, "address"]]}
+{"id": "dev-00628", "entities": [[1, 4, "government"], [18, 21, "position"], [22, 24, "position"], [26, 27, "company"]]}
+{"id": "dev-00470", "entities": [[0, 2, "name"]]}
+{"id": "dev-00370", "entities": [[7, 15, "address"], [16, 20, "position"], [20, 23, "name"]]}
+{"id": "dev-00443", "entities": [[16, 18, "government"], [22, 24, "position"], [25, 27, "position"]]}
+{"id": "dev-00108", "entities": [[0, 2, "name"], [7, 10, "organization"], [10, 13, "organization"], [15, 18, "organization"], [18, 20, "organization"]]}
+{"id": "dev-01265", "entities": [[4, 6, "position"], [8, 11, "government"], [32, 33, "company"]]}
+{"id": "dev-01320", "entities": [[0, 8, "game"], [27, 35, "game"], [36, 43, "game"]]}
+{"id": "dev-00012", "entities": [[16, 17, "company"], [20, 25, "organization"], [33, 35, "organization"]]}
+{"id": "dev-00349", "entities": [[1, 3, "book"], [3, 5, "position"], [10, 12, "address"]]}
+{"id": "dev-00518", "entities": [[7, 10, "scene"]]}
+{"id": "dev-00786", "entities": [[8, 9, "address"]]}
+{"id": "dev-00379", "entities": [[5, 7, "address"], [21, 26, "government"], [31, 33, "address"]]}
+{"id": "dev-00657", "entities": [[6, 8, "position"], [8, 10, "name"]]}
+{"id": "dev-00545", "entities": [[19, 22, "company"]]}
+{"id": "dev-00355", "entities": [[1, 5, "company"], [8, 10, "address"], [10, 14, "company"], [15, 17, "address"], [39, 43, "company"]]}
+{"id": "dev-00962", "entities": [[3, 6, "government"], [14, 16, "address"], [18, 20, "government"]]}
+{"id": "dev-00579", "entities": [[3, 5, "address"], [35, 36, "company"], [37, 39, "position"]]}
+{"id": "dev-00123", "entities": [[0, 2, "company"], [8, 10, "company"], [14, 16, "company"], [37, 38, "company"]]}
+{"id": "dev-00901", "entities": []}
+{"id": "dev-00104", "entities": [[0, 2, "organization"], [19, 22, "organization"]]}
+{"id": "dev-00248", "entities": [[2, 6, "game"], [12, 16, "game"], [17, 21, "game"]]}
+{"id": "dev-00977", "entities": [[6, 8, "address"], [22, 24, "address"], [41, 42, "company"], [43, 44, "company"]]}
+{"id": "dev-01278", "entities": []}
+{"id": "dev-00406", "entities": [[23, 25, "scene"], [29, 32, "position"], [37, 39, "scene"], [42, 45, "position"]]}
+{"id": "dev-00384", "entities": [[0, 6, "book"]]}
+{"id": "dev-00690", "entities": [[0, 3, "address"]]}
+{"id": "dev-00319", "entities": [[2, 5, "address"], [5, 7, "government"], [12, 13, "company"]]}
+{"id": "dev-00026", "entities": [[0, 4, "book"], [4, 6, "position"]]}
+{"id": "dev-01282", "entities": [[24, 26, "position"], [29, 30, "company"], [34, 35, "company"]]}
+{"id": "dev-00914", "entities": [[16, 17, "company"]]}
+{"id": "dev-01342", "entities": [[2, 5, "organization"]]}
+{"id": "dev-01057", "entities": [[13, 15, "game"], [20, 21, "company"]]}
+{"id": "dev-00624", "entities": []}
+{"id": "dev-00171", "entities": [[10, 12, "position"], [32, 34, "company"]]}
+{"id": "dev-00377", "entities": [[0, 2, "name"], [9, 11, "company"]]}
+{"id": "dev-01172", "entities": []}
+{"id": "dev-00926", "entities": [[9, 11, "company"], [16, 17, "company"], [22, 23, "company"]]}
+{"id": "dev-01115", "entities": [[1, 3, "position"]]}
+{"id": "dev-00661", "entities": [[4, 6, "address"], [31, 33, "address"]]}
+{"id": "dev-01073", "entities": []}
+{"id": "dev-00795", "entities": [[4, 6, "company"], [9, 11, "company"], [12, 14, "game"], [18, 19, "company"], [22, 24, "company"]]}
+{"id": "dev-00129", "entities": [[0, 3, "organization"], [9, 14, "scene"], [20, 23, "organization"]]}
+{"id": "dev-00720", "entities": [[0, 3, "organization"], [21, 24, "organization"], [38, 41, "organization"]]}
+{"id": "dev-00705", "entities": [[1, 5, "name"], [6, 11, "game"], [11, 12, "company"], [22, 26, "name"], [28, 32, "name"]]}
+{"id": "dev-01263", "entities": [[0, 5, "company"], [8, 11, "address"], [13, 17, "movie"], [30, 36, "movie"]]}
+{"id": "dev-01102", "entities": [[7, 11, "game"]]}
+{"id": "dev-00726", "entities": [[4, 7, "address"]]}
+{"id": "dev-00031", "entities": [[0, 3, "name"], [7, 9, "scene"], [14, 17, "position"]]}
+{"id": "dev-00041", "entities": [[5, 7, "address"], [37, 39, "address"]]}
+{"id": "dev-00070", "entities": [[7, 9, "position"]]}
+{"id": "dev-01185", "entities": [[38, 39, "company"]]}
+{"id": "dev-00975", "entities": [[0, 13, "company"], [16, 20, "position"], [20, 23, "position"], [23, 26, "name"]]}
+{"id": "dev-00053", "entities": [[12, 14, "address"], [18, 20, "position"]]}
+{"id": "dev-01261", "entities": [[4, 6, "address"]]}
+{"id": "dev-01229", "entities": [[3, 4, "name"]]}
+{"id": "dev-00909", "entities": [[7, 15, "company"], [19, 26, "game"]]}
+{"id": "dev-00083", "entities": [[7, 10, "game"]]}
+{"id": "dev-00258", "entities": [[22, 32, "movie"]]}
+{"id": "dev-00431", "entities": [[0, 3, "organization"], [13, 15, "organization"], [20, 24, "organization"], [32, 34, "position"]]}
+{"id": "dev-00284", "entities": [[35, 39, "company"]]}
+{"id": "dev-00651", "entities": [[10, 12, "position"], [15, 16, "company"], [24, 26, "position"], [26, 28, "name"], [37, 41, "company"], [42, 45, "position"]]}
+{"id": "dev-00345", "entities": [[0, 3, "company"], [14, 16, "position"]]}
+{"id": "dev-00829", "entities": [[0, 3, "name"]]}
+{"id": "dev-00465", "entities": [[0, 5, "government"]]}
+{"id": "dev-00216", "entities": [[33, 39, "game"]]}
+{"id": "dev-00335", "entities": [[0, 3, "address"], [21, 22, "company"], [24, 28, "scene"], [38, 41, "address"]]}
+{"id": "dev-00820", "entities": [[0, 2, "company"], [8, 14, "game"]]}
+{"id": "dev-00266", "entities": [[13, 16, "name"]]}
+{"id": "dev-00748", "entities": [[0, 2, "company"], [10, 14, "company"], [22, 26, "company"]]}
+{"id": "dev-01227", "entities": [[1, 3, "address"]]}
+{"id": "dev-00472", "entities": [[0, 2, "book"], [2, 4, "position"]]}
+{"id": "dev-01143", "entities": [[1, 2, "company"], [27, 28, "company"]]}
+{"id": "dev-01135", "entities": [[6, 8, "position"], [12, 16, "game"], [25, 30, "organization"], [30, 33, "organization"], [33, 37, "game"], [38, 40, "government"]]}
+{"id": "dev-00658", "entities": []}
+{"id": "dev-00085", "entities": []}
+{"id": "dev-01258", "entities": [[2, 5, "game"], [21, 26, "game"], [26, 28, "position"]]}
+{"id": "dev-00577", "entities": [[1, 3, "position"], [20, 22, "position"]]}
+{"id": "dev-00606", "entities": [[1, 3, "address"], [5, 7, "book"], [12, 14, "address"], [14, 17, "government"], [22, 24, "company"], [27, 29, "address"], [35, 37, "company"]]}
+{"id": "dev-00403", "entities": []}
+{"id": "dev-00027", "entities": [[2, 6, "game"], [6, 10, "position"]]}
+{"id": "dev-01210", "entities": [[4, 5, "company"], [9, 12, "name"], [17, 19, "organization"], [19, 20, "company"], [23, 27, "organization"], [29, 31, "organization"]]}
+{"id": "dev-00637", "entities": [[12, 16, "company"]]}
+{"id": "dev-01117", "entities": [[0, 3, "position"], [25, 27, "company"], [27, 29, "position"]]}
+{"id": "dev-00478", "entities": [[1, 5, "game"], [21, 25, "game"]]}
+{"id": "dev-00169", "entities": [[0, 2, "company"]]}
+{"id": "dev-00414", "entities": [[20, 21, "company"], [31, 37, "movie"]]}
+{"id": "dev-00344", "entities": [[1, 6, "game"]]}
+{"id": "dev-00935", "entities": [[13, 16, "scene"]]}
+{"id": "dev-00029", "entities": [[1, 5, "game"], [20, 24, "game"]]}
+{"id": "dev-01131", "entities": [[16, 17, "company"]]}
+{"id": "dev-00855", "entities": [[26, 30, "position"]]}
+{"id": "dev-00279", "entities": [[0, 2, "address"], [2, 5, "book"], [7, 9, "address"], [17, 22, "game"]]}
+{"id": "dev-00794", "entities": []}
+{"id": "dev-00499", "entities": [[1, 9, "movie"], [19, 21, "address"], [33, 35, "position"]]}
+{"id": "dev-00225", "entities": [[4, 6, "government"], [24, 25, "company"]]}
+{"id": "dev-00617", "entities": []}
+{"id": "dev-00559", "entities": [[5, 9, "game"], [16, 17, "company"], [36, 42, "game"], [42, 43, "company"]]}
+{"id": "dev-00851", "entities": [[0, 3, "government"], [13, 15, "position"], [15, 17, "position"], [18, 20, "position"], [20, 22, "name"]]}
+{"id": "dev-01271", "entities": [[7, 9, "company"], [34, 40, "company"], [40, 43, "position"]]}
+{"id": "dev-00399", "entities": [[14, 17, "position"]]}
+{"id": "dev-00305", "entities": [[1, 5, "company"], [13, 14, "company"], [32, 33, "company"], [33, 37, "company"], [37, 39, "position"]]}
+{"id": "dev-00360", "entities": [[12, 16, "game"], [24, 28, "game"]]}
+{"id": "dev-01203", "entities": [[31, 38, "game"]]}
+{"id": "dev-01051", "entities": [[17, 18, "company"]]}
+{"id": "dev-01112", "entities": [[5, 8, "game"]]}
+{"id": "dev-01297", "entities": [[28, 33, "movie"]]}
+{"id": "dev-00020", "entities": [[11, 20, "company"], [21, 25, "company"], [37, 44, "company"]]}
+{"id": "dev-00598", "entities": [[2, 3, "company"], [5, 8, "scene"], [23, 28, "address"]]}
+{"id": "dev-00398", "entities": [[0, 3, "position"], [35, 37, "address"]]}
+{"id": "dev-00822", "entities": [[2, 5, "organization"], [7, 11, "organization"]]}
+{"id": "dev-00211", "entities": [[13, 15, "name"], [19, 21, "address"]]}
+{"id": "dev-00063", "entities": [[10, 14, "game"], [20, 24, "game"]]}
+{"id": "dev-00425", "entities": [[0, 2, "government"], [10, 13, "address"]]}
+{"id": "dev-00477", "entities": []}
+{"id": "dev-00555", "entities": [[10, 13, "position"]]}
+{"id": "dev-00932", "entities": [[12, 16, "company"], [37, 39, "organization"], [39, 40, "company"]]}
+{"id": "dev-00417", "entities": [[21, 29, "movie"], [36, 43, "movie"]]}
+{"id": "dev-00783", "entities": [[0, 3, "name"], [9, 11, "address"]]}
+{"id": "dev-01255", "entities": [[13, 15, "address"], [27, 28, "company"], [33, 35, "address"], [37, 40, "position"], [41, 44, "name"], [45, 48, "name"]]}
+{"id": "dev-00219", "entities": [[15, 18, "position"], [30, 32, "address"], [32, 35, "scene"], [39, 41, "name"]]}
+{"id": "dev-00156", "entities": [[6, 10, "game"]]}
+{"id": "dev-01113", "entities": [[5, 9, "game"]]}
+{"id": "dev-00236", "entities": [[15, 19, "company"], [19, 20, "company"]]}
+{"id": "dev-01238", "entities": [[4, 5, "company"], [38, 40, "address"], [45, 47, "position"]]}
+{"id": "dev-01175", "entities": [[27, 29, "scene"]]}
+{"id": "dev-00082", "entities": [[9, 11, "name"]]}
+{"id": "dev-00553", "entities": [[4, 8, "company"]]}
+{"id": "dev-01223", "entities": [[0, 4, "game"]]}
+{"id": "dev-00785", "entities": [[23, 26, "position"]]}
+{"id": "dev-01016", "entities": [[0, 2, "organization"], [19, 21, "organization"], [28, 30, "company"]]}
+{"id": "dev-00782", "entities": [[28, 29, "company"]]}
+{"id": "dev-01243", "entities": [[4, 8, "scene"], [12, 16, "scene"]]}
+{"id": "dev-00079", "entities": [[11, 13, "name"]]}
+{"id": "dev-00450", "entities": []}
+{"id": "dev-00281", "entities": [[0, 2, "position"]]}
+{"id": "dev-00244", "entities": [[3, 6, "government"]]}
+{"id": "dev-00641", "entities": [[0, 5, "company"], [21, 22, "company"], [32, 37, "game"], [37, 38, "company"]]}
+{"id": "dev-00496", "entities": [[2, 10, "game"], [14, 15, "company"], [31, 32, "company"]]}
+{"id": "dev-00533", "entities": [[36, 38, "position"], [38, 40, "name"]]}
+{"id": "dev-01094", "entities": [[9, 10, "company"], [14, 19, "organization"]]}
+{"id": "dev-00988", "entities": [[0, 2, "name"], [22, 28, "game"]]}
+{"id": "dev-00253", "entities": [[6, 7, "company"]]}
+{"id": "dev-00265", "entities": [[8, 10, "position"], [11, 13, "company"]]}
+{"id": "dev-01154", "entities": [[3, 5, "government"], [12, 14, "government"], [18, 20, "position"], [24, 27, "address"], [37, 39, "address"], [39, 40, "company"]]}
+{"id": "dev-00773", "entities": [[11, 13, "position"], [30, 39, "book"]]}
+{"id": "dev-00162", "entities": [[2, 9, "organization"], [10, 15, "game"], [16, 21, "game"]]}
+{"id": "dev-00456", "entities": [[17, 20, "position"], [23, 26, "position"]]}
+{"id": "dev-00812", "entities": [[0, 2, "organization"], [4, 5, "address"], [12, 13, "address"], [22, 23, "address"], [29, 32, "address"], [33, 34, "address"]]}
+{"id": "dev-01196", "entities": [[0, 2, "position"], [7, 9, "name"], [12, 17, "position"], [25, 27, "company"], [43, 44, "company"]]}
+{"id": "dev-00516", "entities": [[40, 44, "government"]]}
+{"id": "dev-00627", "entities": []}
+{"id": "dev-00453", "entities": [[12, 18, "movie"]]}
+{"id": "dev-00324", "entities": [[0, 5, "government"], [10, 12, "government"], [24, 26, "government"]]}
+{"id": "dev-00609", "entities": [[24, 30, "book"]]}
+{"id": "dev-00572", "entities": [[10, 11, "company"]]}
+{"id": "dev-01037", "entities": [[5, 7, "address"], [7, 11, "company"], [12, 14, "company"]]}
+{"id": "dev-00683", "entities": [[0, 3, "name"], [22, 25, "name"], [41, 42, "company"]]}
+{"id": "dev-00749", "entities": [[14, 19, "game"], [30, 35, "game"], [36, 38, "game"]]}
+{"id": "dev-00136", "entities": [[3, 4, "company"]]}
+{"id": "dev-00467", "entities": [[1, 3, "address"], [20, 22, "address"], [29, 31, "company"]]}
+{"id": "dev-01075", "entities": [[1, 4, "book"], [21, 26, "book"]]}
+{"id": "dev-00950", "entities": [[0, 4, "government"], [15, 18, "position"]]}
+{"id": "dev-01106", "entities": [[0, 2, "address"], [3, 5, "company"], [9, 11, "company"], [23, 25, "company"], [31, 35, "position"], [43, 45, "company"]]}
+{"id": "dev-01340", "entities": [[3, 5, "address"], [9, 11, "position"]]}
+{"id": "dev-00475", "entities": []}
+{"id": "dev-00530", "entities": [[0, 3, "game"]]}
+{"id": "dev-00712", "entities": []}
+{"id": "dev-00180", "entities": [[0, 2, "address"], [6, 8, "company"], [9, 11, "address"]]}
+{"id": "dev-01225", "entities": []}
+{"id": "dev-01268", "entities": [[3, 6, "address"], [6, 8, "government"]]}
+{"id": "dev-01020", "entities": [[15, 18, "game"], [19, 23, "game"], [31, 35, "game"]]}
+{"id": "dev-00005", "entities": [[27, 28, "company"]]}
+{"id": "dev-01301", "entities": [[0, 3, "government"], [5, 6, "company"], [15, 17, "position"], [17, 19, "position"], [20, 22, "position"], [22, 24, "position"]]}
+{"id": "dev-00671", "entities": [[21, 24, "scene"]]}
+{"id": "dev-00965", "entities": [[1, 3, "address"], [12, 14, "name"], [29, 30, "company"], [41, 44, "name"]]}
+{"id": "dev-00249", "entities": [[0, 2, "company"], [3, 5, "company"], [22, 24, "address"], [30, 32, "company"], [32, 34, "address"], [37, 39, "position"]]}
+{"id": "dev-00922", "entities": [[11, 13, "address"], [22, 24, "position"], [34, 36, "position"], [37, 46, "movie"]]}
+{"id": "dev-00506", "entities": [[0, 6, "organization"], [8, 11, "organization"], [15, 19, "organization"], [25, 26, "company"], [27, 28, "company"]]}
+{"id": "dev-01286", "entities": [[9, 12, "name"], [26, 28, "address"]]}
+{"id": "dev-00827", "entities": [[6, 9, "organization"], [34, 37, "organization"]]}
+{"id": "dev-01302", "entities": []}
+{"id": "dev-00199", "entities": [[18, 25, "game"], [30, 36, "game"]]}
+{"id": "dev-00589", "entities": [[0, 4, "company"], [8, 10, "position"]]}
+{"id": "dev-01248", "entities": [[0, 2, "position"], [4, 8, "company"], [8, 12, "position"], [30, 34, "company"]]}
+{"id": "dev-00424", "entities": [[4, 6, "company"], [28, 32, "company"]]}
+{"id": "dev-01283", "entities": [[0, 2, "company"]]}
+{"id": "dev-00074", "entities": [[15, 18, "address"], [30, 33, "name"], [33, 35, "position"], [36, 42, "movie"]]}
+{"id": "dev-00625", "entities": [[4, 6, "address"], [9, 13, "company"], [26, 27, "company"]]}
+{"id": "dev-00486", "entities": [[5, 7, "address"], [8, 14, "movie"], [18, 22, "movie"], [30, 31, "company"]]}
+{"id": "dev-00250", "entities": []}
+{"id": "dev-00047", "entities": [[0, 9, "game"]]}
+{"id": "dev-00930", "entities": [[3, 5, "company"], [8, 12, "company"], [13, 14, "company"], [21, 25, "company"], [35, 39, "company"]]}
+{"id": "dev-01067", "entities": [[0, 12, "company"], [12, 14, "position"], [22, 24, "address"], [36, 38, "address"]]}
+{"id": "dev-00203", "entities": [[5, 7, "company"]]}
+{"id": "dev-00230", "entities": [[0, 2, "name"], [19, 21, "address"], [28, 30, "company"], [40, 41, "company"]]}
+{"id": "dev-01167", "entities": [[1, 3, "name"], [3, 5, "position"], [21, 23, "position"], [24, 28, "movie"], [32, 33, "company"]]}
+{"id": "dev-00688", "entities": []}
+{"id": "dev-00240", "entities": [[17, 19, "address"]]}
+{"id": "dev-00769", "entities": [[2, 4, "company"]]}
+{"id": "dev-00095", "entities": [[6, 15, "government"], [21, 22, "company"], [27, 28, "company"]]}
+{"id": "dev-00343", "entities": [[2, 5, "name"], [7, 9, "address"]]}
+{"id": "dev-00634", "entities": [[13, 15, "address"], [21, 22, "company"]]}
+{"id": "dev-00648", "entities": [[0, 5, "game"]]}
+{"id": "dev-00837", "entities": [[0, 2, "position"], [21, 23, "government"], [35, 37, "government"], [38, 43, "position"]]}
+{"id": "dev-00527", "entities": [[30, 33, "address"]]}
+{"id": "dev-00290", "entities": [[1, 2, "company"], [14, 15, "company"], [37, 41, "scene"]]}
+{"id": "dev-00086", "entities": [[1, 2, "company"], [2, 10, "government"], [11, 13, "address"], [19, 21, "address"], [22, 24, "address"], [25, 27, "address"]]}
+{"id": "dev-00674", "entities": [[14, 16, "address"], [33, 36, "organization"]]}
+{"id": "dev-00173", "entities": [[1, 5, "company"], [14, 16, "address"]]}
+{"id": "dev-00753", "entities": [[6, 8, "organization"], [18, 22, "organization"], [29, 32, "organization"]]}
+{"id": "dev-01097", "entities": [[26, 28, "address"], [28, 30, "scene"], [32, 35, "organization"], [37, 40, "position"]]}
+{"id": "dev-01170", "entities": [[7, 9, "position"], [10, 12, "address"], [26, 28, "company"]]}
+{"id": "dev-00218", "entities": [[6, 11, "government"], [24, 26, "government"]]}
+{"id": "dev-00691", "entities": [[2, 3, "company"], [5, 8, "scene"], [10, 11, "company"], [12, 14, "government"], [15, 17, "government"], [35, 36, "company"]]}
+{"id": "dev-00800", "entities": [[4, 6, "position"], [6, 8, "name"], [10, 13, "address"]]}
+{"id": "dev-00984", "entities": [[2, 4, "position"]]}
+{"id": "dev-01280", "entities": []}
+{"id": "dev-00329", "entities": [[6, 9, "position"], [9, 10, "company"]]}
+{"id": "dev-00670", "entities": [[17, 19, "company"]]}
+{"id": "dev-00621", "entities": [[0, 3, "organization"]]}
+{"id": "dev-00593", "entities": [[9, 11, "game"]]}
+{"id": "dev-00804", "entities": [[0, 2, "organization"], [26, 30, "organization"], [39, 40, "company"], [45, 49, "organization"]]}
+{"id": "dev-00964", "entities": []}
+{"id": "dev-00952", "entities": [[3, 5, "company"], [9, 13, "company"], [18, 20, "address"]]}
+{"id": "dev-00293", "entities": [[5, 7, "address"]]}
+{"id": "dev-00311", "entities": []}
+{"id": "dev-00000", "entities": [[0, 3, "name"], [8, 10, "company"], [15, 17, "address"]]}
+{"id": "dev-00561", "entities": [[0, 2, "company"], [6, 8, "company"]]}
+{"id": "dev-00415", "entities": [[1, 2, "company"], [9, 11, "company"]]}
+{"id": "dev-00308", "entities": [[23, 27, "scene"]]}
+{"id": "dev-00582", "entities": [[22, 23, "name"], [25, 26, "company"]]}
+{"id": "dev-00630", "entities": [[0, 2, "book"], [2, 4, "position"], [8, 10, "address"]]}
+{"id": "dev-01333", "entities": [[4, 5, "company"], [13, 15, "position"], [22, 25, "position"]]}
+{"id": "dev-00766", "entities": [[23, 25, "position"], [47, 48, "company"]]}
+{"id": "dev-00693", "entities": [[5, 8, "address"], [26, 29, "address"], [36, 39, "address"]]}
+{"id": "dev-01079", "entities": []}
+{"id": "dev-01122", "entities": [[2, 5, "position"], [7, 13, "game"]]}
+{"id": "dev-00430", "entities": [[11, 13, "position"], [31, 33, "position"]]}
+{"id": "dev-00196", "entities": [[10, 17, "movie"], [26, 31, "movie"], [32, 38, "company"]]}
+{"id": "dev-00963", "entities": [[9, 11, "position"], [29, 31, "address"], [31, 32, "address"]]}
+{"id": "dev-00567", "entities": [[32, 35, "organization"], [41, 44, "scene"]]}
+{"id": "dev-00302", "entities": []}
+{"id": "dev-00713", "entities": [[34, 35, "company"], [40, 43, "organization"]]}
+{"id": "dev-00412", "entities": [[8, 11, "government"]]}
+{"id": "dev-01264", "entities": [[8, 10, "address"], [33, 36, "company"]]}
+{"id": "dev-01053", "entities": [[30, 33, "organization"]]}
+{"id": "dev-00949", "entities": [[19, 23, "company"], [25, 29, "company"]]}
+{"id": "dev-00316", "entities": [[0, 2, "organization"], [11, 13, "name"], [13, 16, "organization"], [29, 31, "address"], [33, 35, "organization"], [38, 40, "position"], [40, 42, "position"]]}
+{"id": "dev-00519", "entities": [[13, 15, "position"], [16, 18, "name"], [24, 26, "name"]]}
+{"id": "dev-00307", "entities": [[11, 14, "position"]]}
+{"id": "dev-00737", "entities": [[4, 6, "address"], [6, 10, "address"]]}
+{"id": "dev-00127", "entities": [[9, 11, "address"], [17, 19, "position"], [30, 32, "government"]]}
+{"id": "dev-00679", "entities": [[14, 20, "book"], [22, 29, "book"], [31, 38, "book"], [40, 45, "book"]]}
+{"id": "dev-01187", "entities": [[15, 16, "company"]]}
+{"id": "dev-01162", "entities": [[23, 25, "organization"], [30, 31, "company"], [31, 33, "organization"], [37, 41, "organization"], [42, 47, "organization"]]}
+{"id": "dev-01169", "entities": [[0, 2, "address"], [2, 5, "government"], [10, 12, "company"]]}
+{"id": "dev-00680", "entities": []}
+{"id": "dev-01316", "entities": [[0, 6, "movie"]]}
+{"id": "dev-00441", "entities": [[21, 23, "address"]]}
+{"id": "dev-00372", "entities": [[16, 20, "position"], [42, 44, "government"]]}
+{"id": "dev-01119", "entities": [[0, 4, "game"]]}
+{"id": "dev-00686", "entities": []}
+{"id": "dev-01276", "entities": []}
+{"id": "dev-01289", "entities": [[0, 2, "address"], [14, 16, "position"]]}
+{"id": "dev-00736", "entities": [[10, 12, "address"], [13, 15, "address"], [16, 19, "position"], [28, 30, "address"]]}
+{"id": "dev-01009", "entities": [[0, 2, "address"], [33, 35, "position"]]}
+{"id": "dev-00551", "entities": [[3, 4, "company"], [9, 11, "position"], [25, 28, "position"]]}
+{"id": "dev-00825", "entities": [[26, 27, "company"], [32, 35, "position"]]}
+{"id": "dev-00532", "entities": [[36, 42, "game"]]}
+{"id": "dev-01189", "entities": [[21, 26, "position"]]}
+{"id": "dev-01312", "entities": [[0, 3, "name"], [4, 6, "address"], [16, 18, "address"], [35, 37, "address"]]}
+{"id": "dev-01124", "entities": [[0, 2, "address"], [2, 3, "company"], [31, 32, "company"], [37, 38, "company"]]}
+{"id": "dev-00993", "entities": [[8, 10, "government"]]}
+{"id": "dev-00260", "entities": [[0, 4, "organization"], [23, 27, "organization"], [32, 34, "company"], [37, 39, "company"]]}
+{"id": "dev-00194", "entities": [[16, 19, "name"]]}
+{"id": "dev-00590", "entities": [[18, 19, "company"], [27, 30, "name"], [31, 33, "address"]]}
+{"id": "dev-00394", "entities": [[4, 8, "company"]]}
+{"id": "dev-00878", "entities": [[2, 4, "organization"], [7, 9, "organization"], [14, 17, "organization"]]}
+{"id": "dev-00523", "entities": [[36, 40, "position"], [41, 43, "position"]]}
+{"id": "dev-00620", "entities": [[1, 5, "game"], [26, 30, "game"]]}
+{"id": "dev-00446", "entities": [[0, 3, "address"], [20, 22, "address"]]}
+{"id": "dev-00321", "entities": [[0, 7, "game"]]}
+{"id": "dev-00805", "entities": [[34, 38, "movie"]]}
+{"id": "dev-00746", "entities": [[15, 16, "company"], [37, 43, "game"]]}
+{"id": "dev-00353", "entities": [[1, 6, "organization"]]}
+{"id": "dev-00444", "entities": [[2, 3, "company"], [30, 33, "address"]]}
+{"id": "dev-00610", "entities": [[4, 6, "address"], [13, 15, "position"], [27, 28, "company"]]}
+{"id": "dev-00111", "entities": [[18, 22, "game"]]}
+{"id": "dev-01021", "entities": [[42, 44, "address"]]}
+{"id": "dev-01038", "entities": [[18, 20, "company"], [24, 25, "name"]]}
+{"id": "dev-00594", "entities": [[0, 3, "organization"], [13, 15, "organization"]]}
+{"id": "dev-00182", "entities": [[0, 3, "government"], [3, 5, "address"], [12, 14, "position"], [18, 25, "government"], [25, 29, "position"], [29, 32, "name"], [37, 38, "company"]]}
+{"id": "dev-00267", "entities": [[0, 4, "book"], [6, 8, "address"], [9, 11, "address"], [19, 21, "address"]]}
+{"id": "dev-01246", "entities": [[5, 7, "address"]]}
+{"id": "dev-00028", "entities": [[8, 12, "company"]]}
+{"id": "dev-00339", "entities": [[2, 18, "address"], [18, 22, "position"], [22, 25, "name"]]}
+{"id": "dev-00549", "entities": [[0, 2, "address"]]}
+{"id": "dev-00863", "entities": [[4, 7, "scene"], [7, 8, "company"], [14, 16, "position"], [40, 42, "position"], [45, 46, "company"]]}
+{"id": "dev-00695", "entities": [[12, 17, "game"]]}
+{"id": "dev-00409", "entities": [[8, 14, "book"]]}
+{"id": "dev-00521", "entities": [[4, 6, "organization"], [21, 26, "game"]]}
+{"id": "dev-00656", "entities": [[4, 6, "position"], [8, 10, "name"], [11, 13, "name"], [17, 19, "address"]]}
+{"id": "dev-00359", "entities": [[25, 26, "company"]]}
+{"id": "dev-00900", "entities": [[11, 13, "position"], [26, 28, "position"], [37, 38, "company"]]}
+{"id": "dev-00791", "entities": []}
+{"id": "dev-00071", "entities": [[0, 1, "company"]]}
+{"id": "dev-00937", "entities": []}
+{"id": "dev-01241", "entities": [[0, 8, "company"], [10, 11, "company"]]}
+{"id": "dev-00336", "entities": [[0, 15, "organization"], [15, 19, "position"], [19, 22, "name"]]}
+{"id": "dev-00408", "entities": [[22, 25, "game"]]}
+{"id": "dev-00197", "entities": [[0, 3, "position"], [29, 33, "scene"]]}
+{"id": "dev-00675", "entities": [[2, 3, "company"], [11, 13, "position"], [28, 29, "company"], [36, 37, "company"]]}
+{"id": "dev-00024", "entities": [[0, 4, "government"], [4, 9, "position"], [15, 18, "address"], [32, 36, "position"]]}
+{"id": "dev-01208", "entities": []}
+{"id": "dev-00233", "entities": [[19, 20, "company"], [29, 35, "address"], [35, 38, "address"]]}
+{"id": "dev-00892", "entities": []}
+{"id": "dev-00814", "entities": [[2, 4, "organization"], [19, 23, "organization"], [24, 29, "organization"], [38, 43, "organization"]]}
+{"id": "dev-00840", "entities": [[0, 4, "game"]]}
+{"id": "dev-00312", "entities": [[31, 34, "address"]]}
+{"id": "dev-00358", "entities": [[5, 7, "name"], [16, 18, "address"], [19, 20, "company"], [21, 22, "company"], [27, 35, "book"]]}
+{"id": "dev-01239", "entities": [[15, 19, "address"], [20, 22, "position"], [32, 34, "address"]]}
+{"id": "dev-00836", "entities": [[5, 15, "address"]]}
+{"id": "dev-01041", "entities": [[0, 6, "company"], [32, 34, "organization"]]}
+{"id": "dev-00227", "entities": [[7, 8, "company"], [10, 12, "name"], [23, 25, "address"], [27, 29, "company"]]}
+{"id": "dev-01062", "entities": [[0, 2, "organization"], [4, 7, "organization"]]}
+{"id": "dev-00879", "entities": [[0, 2, "company"], [2, 4, "company"]]}
+{"id": "dev-01186", "entities": [[2, 6, "position"], [6, 9, "name"], [10, 14, "company"], [14, 18, "position"], [18, 21, "name"], [26, 30, "company"], [30, 32, "position"], [32, 34, "name"]]}
+{"id": "dev-00893", "entities": [[6, 8, "company"], [10, 12, "address"]]}
+{"id": "dev-00391", "entities": [[0, 5, "game"], [7, 11, "game"]]}
+{"id": "dev-01120", "entities": [[14, 20, "game"], [36, 38, "company"], [41, 42, "company"]]}
+{"id": "dev-00718", "entities": [[9, 12, "organization"], [16, 19, "organization"]]}
+{"id": "dev-00806", "entities": [[2, 5, "organization"], [7, 11, "organization"], [11, 15, "organization"], [39, 40, "company"]]}
+{"id": "dev-01281", "entities": [[16, 19, "government"], [21, 23, "position"], [33, 34, "company"], [35, 36, "company"], [39, 41, "position"]]}
+{"id": "dev-00273", "entities": [[5, 6, "company"], [8, 11, "government"], [22, 23, "company"]]}
+{"id": "dev-00254", "entities": [[5, 7, "company"], [7, 10, "position"], [19, 21, "position"]]}
+{"id": "dev-00934", "entities": [[16, 18, "position"]]}
+{"id": "dev-00752", "entities": [[1, 5, "game"], [25, 29, "game"]]}
+{"id": "dev-00884", "entities": [[35, 40, "book"]]}
+{"id": "dev-00685", "entities": []}
+{"id": "dev-01091", "entities": [[14, 18, "movie"]]}
+{"id": "dev-00421", "entities": [[0, 2, "address"], [2, 5, "scene"]]}
+{"id": "dev-00801", "entities": [[2, 5, "address"], [18, 19, "company"], [24, 27, "name"], [28, 29, "company"], [35, 38, "scene"]]}
+{"id": "dev-01096", "entities": [[7, 8, "address"], [20, 24, "government"]]}
+{"id": "dev-00754", "entities": [[12, 14, "position"]]}
+{"id": "dev-00183", "entities": [[5, 8, "company"], [25, 27, "company"]]}
+{"id": "dev-00025", "entities": []}
+{"id": "dev-00422", "entities": [[13, 15, "address"]]}
+{"id": "dev-00902", "entities": [[0, 2, "address"], [2, 5, "position"], [11, 12, "company"], [22, 24, "government"]]}
+{"id": "dev-00181", "entities": [[0, 2, "name"], [7, 9, "organization"], [17, 19, "organization"]]}
+{"id": "dev-00830", "entities": [[7, 8, "company"]]}
+{"id": "dev-00819", "entities": [[13, 15, "position"], [22, 23, "company"], [29, 32, "organization"]]}
+{"id": "dev-00166", "entities": [[0, 4, "company"], [6, 11, "position"], [38, 40, "company"]]}
+{"id": "dev-00885", "entities": [[9, 17, "organization"], [22, 24, "company"]]}
+{"id": "dev-00242", "entities": [[14, 16, "organization"], [21, 27, "company"], [28, 30, "company"]]}
+{"id": "dev-00158", "entities": [[7, 8, "company"], [10, 16, "book"], [40, 41, "company"]]}
+{"id": "dev-00767", "entities": [[3, 8, "organization"], [10, 15, "organization"]]}
+{"id": "dev-00635", "entities": [[0, 3, "organization"], [31, 34, "organization"]]}
+{"id": "dev-00416", "entities": [[0, 2, "book"], [2, 4, "position"], [6, 9, "position"]]}
+{"id": "dev-00895", "entities": [[4, 5, "company"], [6, 8, "position"], [22, 24, "position"], [25, 27, "address"], [31, 33, "address"]]}
+{"id": "dev-00905", "entities": [[4, 8, "game"]]}
+{"id": "dev-00573", "entities": [[0, 4, "book"], [17, 19, "address"], [26, 31, "position"]]}
+{"id": "dev-00798", "entities": [[0, 2, "name"], [2, 4, "organization"], [7, 9, "organization"], [15, 18, "organization"]]}
+{"id": "dev-00362", "entities": [[0, 5, "scene"], [36, 38, "address"]]}
+{"id": "dev-00105", "entities": [[0, 10, "game"], [29, 39, "game"]]}
+{"id": "dev-00682", "entities": [[10, 12, "position"], [14, 17, "government"], [21, 23, "address"]]}
+{"id": "dev-01295", "entities": []}
+{"id": "dev-00698", "entities": [[8, 12, "government"], [19, 21, "address"], [21, 24, "government"]]}
+{"id": "dev-01013", "entities": [[0, 4, "company"], [7, 8, "company"], [9, 13, "position"]]}
+{"id": "dev-00366", "entities": [[3, 7, "game"], [21, 25, "game"]]}
+{"id": "dev-00959", "entities": []}
+{"id": "dev-00040", "entities": []}
+{"id": "dev-00881", "entities": [[0, 2, "address"], [27, 29, "company"], [30, 33, "address"], [41, 43, "position"]]}
+{"id": "dev-00815", "entities": []}
+{"id": "dev-00955", "entities": [[9, 11, "company"], [11, 18, "game"], [31, 33, "position"], [38, 40, "company"]]}
+{"id": "dev-00920", "entities": [[2, 4, "name"]]}
+{"id": "dev-00373", "entities": [[32, 35, "scene"]]}
+{"id": "dev-00315", "entities": [[4, 6, "address"]]}
+{"id": "dev-00042", "entities": [[0, 2, "company"], [4, 6, "company"], [36, 37, "address"]]}
+{"id": "dev-01220", "entities": [[12, 13, "company"]]}
+{"id": "dev-01308", "entities": [[12, 14, "government"], [21, 24, "position"]]}
+{"id": "dev-00151", "entities": [[13, 15, "company"]]}
+{"id": "dev-00565", "entities": [[10, 14, "government"]]}
+{"id": "dev-00596", "entities": [[2, 5, "organization"], [7, 11, "organization"], [26, 28, "organization"]]}
+{"id": "dev-00378", "entities": [[11, 13, "government"], [29, 34, "government"], [41, 43, "government"]]}
+{"id": "dev-00854", "entities": [[6, 8, "government"], [29, 31, "company"]]}
+{"id": "dev-00036", "entities": [[5, 9, "game"]]}
+{"id": "dev-00558", "entities": [[0, 4, "company"], [4, 7, "position"], [7, 10, "name"], [14, 16, "position"]]}
+{"id": "dev-00152", "entities": [[24, 26, "address"], [26, 29, "government"], [31, 33, "address"]]}
+{"id": "dev-00925", "entities": [[2, 5, "organization"], [7, 10, "organization"]]}
+{"id": "dev-00707", "entities": [[0, 2, "address"], [3, 4, "company"], [19, 21, "address"]]}
+{"id": "dev-00904", "entities": [[0, 2, "name"]]}
+{"id": "dev-00967", "entities": [[0, 2, "organization"], [14, 21, "address"], [28, 29, "name"]]}
+{"id": "dev-00077", "entities": [[3, 5, "position"], [9, 11, "company"], [15, 17, "position"], [17, 18, "company"], [25, 26, "company"], [32, 34, "company"]]}
+{"id": "dev-01257", "entities": [[0, 5, "organization"], [8, 13, "organization"], [27, 28, "company"]]}
+{"id": "dev-00009", "entities": [[4, 6, "address"]]}
+{"id": "dev-00574", "entities": [[0, 4, "company"]]}
+{"id": "dev-01092", "entities": [[5, 8, "address"], [9, 11, "government"]]}
+{"id": "dev-00722", "entities": [[28, 29, "name"]]}
+{"id": "dev-00564", "entities": [[0, 8, "game"], [10, 11, "company"]]}
+{"id": "dev-00452", "entities": [[0, 3, "organization"], [16, 21, "game"]]}
+{"id": "dev-00759", "entities": [[12, 13, "company"]]}
+{"id": "dev-00165", "entities": [[28, 32, "government"]]}
+{"id": "dev-01048", "entities": [[3, 6, "company"], [24, 26, "position"]]}
+{"id": "dev-00652", "entities": [[1, 5, "game"], [19, 23, "game"]]}
+{"id": "dev-00133", "entities": [[0, 2, "address"], [2, 4, "game"], [12, 14, "game"], [25, 27, "position"]]}
+{"id": "dev-00789", "entities": [[10, 18, "address"], [24, 25, "company"]]}
+{"id": "dev-00341", "entities": [[24, 29, "game"]]}
+{"id": "dev-00003", "entities": []}
+{"id": "dev-00045", "entities": [[2, 6, "government"], [24, 31, "game"]]}
+{"id": "dev-01230", "entities": [[0, 4, "company"], [5, 7, "address"], [22, 28, "book"]]}
+{"id": "dev-00849", "entities": [[0, 4, "company"], [4, 7, "position"], [9, 13, "company"]]}
+{"id": "dev-01165", "entities": [[0, 1, "company"], [13, 17, "government"], [18, 20, "address"], [28, 30, "position"]]}
+{"id": "dev-01008", "entities": []}
+{"id": "dev-00094", "entities": [[12, 14, "address"], [17, 19, "address"], [20, 26, "company"]]}
+{"id": "dev-00052", "entities": [[29, 35, "government"], [39, 42, "government"]]}
+{"id": "dev-01082", "entities": [[1, 3, "position"], [21, 23, "company"]]}
+{"id": "dev-01204", "entities": []}
+{"id": "dev-00927", "entities": [[14, 16, "organization"]]}
+{"id": "dev-01173", "entities": [[13, 16, "address"], [23, 24, "company"], [35, 36, "company"]]}
+{"id": "dev-01033", "entities": [[18, 21, "address"]]}
+{"id": "dev-00517", "entities": [[2, 5, "organization"], [5, 9, "game"], [17, 22, "name"], [26, 29, "organization"], [29, 31, "address"], [33, 36, "game"], [43, 44, "company"]]}
+{"id": "dev-01214", "entities": []}
+{"id": "dev-00873", "entities": [[0, 3, "name"]]}
+{"id": "dev-00649", "entities": [[6, 9, "address"], [31, 32, "company"]]}
+{"id": "dev-00703", "entities": [[20, 21, "company"], [39, 42, "position"]]}
+{"id": "dev-00208", "entities": [[0, 4, "company"], [4, 5, "company"], [25, 27, "company"]]}
+{"id": "dev-00351", "entities": [[28, 30, "company"], [30, 32, "address"]]}
+{"id": "dev-00734", "entities": [[3, 5, "address"]]}
+{"id": "dev-00215", "entities": [[2, 3, "company"], [4, 6, "government"], [8, 10, "government"], [11, 15, "address"], [22, 24, "address"], [25, 28, "organization"]]}
+{"id": "dev-01028", "entities": [[12, 16, "name"], [17, 20, "game"], [22, 24, "position"], [37, 38, "company"]]}
+{"id": "dev-00288", "entities": [[6, 9, "position"], [15, 20, "government"], [22, 24, "position"], [25, 27, "position"], [30, 37, "government"], [39, 41, "position"], [42, 44, "position"]]}
+{"id": "dev-00278", "entities": [[6, 8, "position"]]}
+{"id": "dev-00159", "entities": [[23, 25, "address"]]}
+{"id": "dev-00566", "entities": []}
+{"id": "dev-00760", "entities": [[14, 18, "game"]]}
+{"id": "dev-00109", "entities": [[0, 2, "address"], [2, 5, "address"], [12, 17, "book"]]}
+{"id": "dev-00911", "entities": [[5, 8, "organization"], [22, 24, "address"], [24, 28, "scene"]]}
+{"id": "dev-01181", "entities": [[0, 2, "address"], [7, 9, "position"]]}
+{"id": "dev-01299", "entities": [[2, 4, "book"], [4, 6, "position"]]}
+{"id": "dev-00275", "entities": [[0, 2, "name"], [7, 9, "organization"], [15, 17, "organization"]]}
+{"id": "dev-00212", "entities": []}
+{"id": "dev-00613", "entities": [[44, 45, "company"], [45, 46, "company"]]}
+{"id": "dev-00016", "entities": [[5, 8, "address"], [30, 33, "address"]]}
+{"id": "dev-00619", "entities": [[25, 26, "address"]]}
+{"id": "dev-01159", "entities": [[7, 9, "government"]]}
+{"id": "dev-01205", "entities": [[0, 2, "position"], [13, 17, "book"], [23, 30, "scene"]]}
+{"id": "dev-00583", "entities": [[13, 15, "position"], [19, 20, "name"], [24, 26, "name"], [27, 30, "name"], [32, 35, "position"]]}
+{"id": "dev-00756", "entities": []}
+{"id": "dev-00500", "entities": [[12, 14, "game"], [19, 21, "game"], [30, 32, "organization"]]}
+{"id": "dev-01064", "entities": [[0, 2, "scene"], [29, 31, "organization"], [39, 41, "scene"]]}
+{"id": "dev-00714", "entities": [[0, 5, "movie"]]}
+{"id": "dev-00271", "entities": [[2, 4, "position"], [4, 10, "name"]]}
+{"id": "dev-01050", "entities": [[22, 25, "organization"], [33, 35, "government"]]}
+{"id": "dev-01036", "entities": [[1, 6, "game"], [10, 12, "address"], [16, 17, "company"]]}
+{"id": "dev-00436", "entities": [[32, 36, "position"], [37, 38, "company"]]}
+{"id": "dev-00150", "entities": []}
+{"id": "dev-00204", "entities": [[0, 4, "government"]]}
+{"id": "dev-00938", "entities": [[3, 11, "book"]]}
+{"id": "dev-00019", "entities": [[5, 7, "position"], [16, 18, "government"], [18, 21, "position"]]}
+{"id": "dev-00148", "entities": [[27, 29, "company"], [29, 31, "position"]]}
+{"id": "dev-01055", "entities": [[3, 11, "game"]]}
+{"id": "dev-00936", "entities": [[0, 2, "name"], [8, 12, "movie"], [12, 14, "position"]]}
+{"id": "dev-00614", "entities": [[6, 8, "government"], [10, 12, "address"], [19, 21, "government"]]}
+{"id": "dev-00268", "entities": [[0, 4, "company"]]}
+{"id": "dev-01245", "entities": []}
+{"id": "dev-01085", "entities": [[0, 3, "government"]]}
+{"id": "dev-00488", "entities": [[0, 3, "book"], [11, 14, "government"], [17, 23, "government"], [32, 34, "address"]]}
+{"id": "dev-00643", "entities": [[0, 3, "address"], [6, 10, "organization"], [24, 25, "company"]]}
+{"id": "dev-00418", "entities": [[9, 10, "company"], [11, 12, "company"], [16, 18, "position"], [19, 21, "address"], [26, 29, "scene"]]}
+{"id": "dev-00534", "entities": [[18, 19, "company"]]}
+{"id": "dev-00647", "entities": [[11, 13, "position"], [16, 17, "company"]]}
+{"id": "dev-00858", "entities": [[6, 10, "address"], [22, 24, "name"]]}
+{"id": "dev-00167", "entities": [[4, 6, "address"], [7, 8, "company"], [11, 13, "position"], [16, 18, "address"]]}
+{"id": "dev-00081", "entities": [[6, 9, "organization"], [32, 35, "company"]]}
+{"id": "dev-00504", "entities": [[0, 14, "position"], [14, 17, "name"], [25, 26, "company"]]}
+{"id": "dev-00245", "entities": [[4, 6, "address"], [45, 47, "address"]]}
+{"id": "dev-00826", "entities": [[15, 19, "scene"], [31, 33, "scene"], [34, 37, "scene"]]}
+{"id": "dev-00481", "entities": [[16, 19, "organization"]]}
+{"id": "dev-00139", "entities": [[9, 11, "address"]]}
+{"id": "dev-00140", "entities": [[0, 5, "company"], [8, 10, "position"]]}
+{"id": "dev-00380", "entities": [[5, 10, "position"]]}
+{"id": "dev-00164", "entities": [[3, 5, "government"], [5, 7, "position"]]}
+{"id": "dev-01040", "entities": [[0, 2, "book"], [4, 6, "position"], [8, 11, "position"], [20, 22, "company"]]}
+{"id": "dev-00116", "entities": [[1, 2, "company"], [14, 18, "game"], [18, 22, "game"], [28, 31, "organization"], [38, 40, "position"]]}
+{"id": "dev-00322", "entities": [[10, 12, "address"], [15, 17, "address"], [39, 41, "position"]]}
+{"id": "dev-01029", "entities": [[0, 3, "government"], [8, 9, "company"], [11, 13, "position"], [28, 30, "address"]]}
+{"id": "dev-00976", "entities": [[12, 15, "organization"], [21, 24, "organization"]]}
+{"id": "dev-00102", "entities": [[0, 4, "book"], [6, 8, "position"], [25, 26, "address"], [26, 28, "scene"]]}
+{"id": "dev-00117", "entities": [[10, 12, "address"], [13, 14, "company"]]}
+{"id": "dev-00642", "entities": [[5, 6, "company"], [26, 27, "company"]]}
+{"id": "dev-01118", "entities": [[2, 3, "company"], [17, 18, "company"], [22, 30, "address"]]}
+{"id": "dev-00119", "entities": [[16, 18, "position"]]}
+{"id": "dev-00445", "entities": [[4, 7, "company"], [12, 16, "company"], [19, 26, "book"], [39, 41, "position"]]}
+{"id": "dev-00607", "entities": [[17, 18, "company"], [35, 38, "government"]]}
+{"id": "dev-00388", "entities": []}
+{"id": "dev-00317", "entities": [[16, 18, "address"], [23, 24, "company"]]}
+{"id": "dev-00996", "entities": []}
+{"id": "dev-01166", "entities": [[4, 7, "address"], [7, 9, "government"], [9, 13, "company"]]}
+{"id": "dev-00584", "entities": [[0, 4, "address"], [10, 11, "company"]]}
+{"id": "dev-00931", "entities": [[0, 6, "company"], [7, 9, "position"], [13, 15, "position"]]}
+{"id": "dev-00543", "entities": [[20, 24, "address"]]}
+{"id": "dev-00799", "entities": [[8, 11, "organization"], [11, 13, "game"]]}
+{"id": "dev-00004", "entities": []}
+{"id": "dev-00776", "entities": [[8, 12, "position"], [47, 48, "company"]]}
+{"id": "dev-00337", "entities": [[3, 5, "position"], [12, 16, "position"]]}
+{"id": "dev-01145", "entities": [[6, 8, "name"]]}
+{"id": "dev-01253", "entities": []}
+{"id": "dev-00437", "entities": [[0, 2, "government"], [8, 9, "company"]]}
+{"id": "dev-00985", "entities": [[35, 37, "name"]]}
+{"id": "dev-01136", "entities": [[0, 3, "company"], [14, 17, "organization"], [18, 20, "position"]]}
+{"id": "dev-00832", "entities": [[0, 2, "company"], [10, 11, "company"], [14, 17, "government"], [18, 22, "government"], [31, 34, "government"]]}
+{"id": "dev-00340", "entities": [[3, 4, "company"], [12, 14, "address"]]}
+{"id": "dev-00484", "entities": [[4, 7, "address"], [7, 13, "scene"], [29, 32, "address"]]}
+{"id": "dev-01328", "entities": [[3, 9, "government"]]}
+{"id": "dev-00030", "entities": [[0, 2, "organization"], [4, 8, "organization"]]}
+{"id": "dev-00103", "entities": [[22, 24, "scene"]]}
+{"id": "dev-00200", "entities": [[0, 3, "name"], [15, 17, "position"], [24, 26, "organization"]]}
+{"id": "dev-00907", "entities": [[22, 23, "name"]]}
+{"id": "dev-00154", "entities": [[0, 4, "book"], [6, 9, "name"]]}
+{"id": "dev-00511", "entities": [[0, 3, "name"], [5, 8, "name"], [19, 21, "address"], [26, 28, "position"]]}
+{"id": "dev-00947", "entities": [[0, 6, "movie"]]}
+{"id": "dev-01137", "entities": [[5, 15, "movie"], [30, 31, "company"], [35, 36, "company"]]}
+{"id": "dev-00375", "entities": [[1, 2, "company"], [9, 12, "position"]]}
+{"id": "dev-01222", "entities": [[32, 33, "company"]]}
+{"id": "dev-00287", "entities": []}
+{"id": "dev-00918", "entities": [[8, 10, "position"], [21, 23, "game"]]}
+{"id": "dev-01296", "entities": [[9, 10, "company"], [28, 35, "book"]]}
+{"id": "dev-01128", "entities": [[30, 33, "position"]]}
+{"id": "dev-00392", "entities": [[1, 3, "position"], [13, 16, "game"]]}
+{"id": "dev-00509", "entities": [[21, 24, "scene"]]}
+{"id": "dev-00223", "entities": [[3, 9, "company"], [16, 17, "company"], [22, 24, "company"]]}
+{"id": "dev-00694", "entities": [[4, 8, "company"], [8, 10, "address"]]}
+{"id": "dev-00824", "entities": [[2, 4, "company"], [7, 9, "organization"], [9, 11, "organization"], [13, 17, "organization"]]}
+{"id": "dev-00124", "entities": [[21, 22, "company"], [30, 31, "company"]]}
+{"id": "dev-00201", "entities": [[21, 23, "movie"]]}
+{"id": "dev-00110", "entities": [[2, 5, "game"], [14, 16, "position"], [20, 23, "game"], [23, 24, "company"], [35, 37, "position"]]}
+{"id": "dev-00956", "entities": [[3, 10, "game"], [10, 11, "company"]]}
+{"id": "dev-00841", "entities": [[8, 10, "address"], [10, 14, "game"]]}
+{"id": "dev-00867", "entities": [[13, 15, "company"]]}
+{"id": "dev-00725", "entities": []}
+{"id": "dev-00882", "entities": [[9, 11, "address"]]}
+{"id": "dev-01303", "entities": [[0, 2, "name"]]}
+{"id": "dev-00193", "entities": [[8, 12, "address"], [20, 22, "name"]]}
+{"id": "dev-00389", "entities": [[0, 2, "organization"], [10, 14, "company"], [35, 37, "organization"]]}
+{"id": "dev-00833", "entities": []}
+{"id": "dev-01132", "entities": [[12, 13, "company"], [30, 34, "government"]]}
+{"id": "dev-00497", "entities": [[3, 5, "address"], [6, 8, "address"], [13, 15, "position"], [32, 42, "book"]]}
+{"id": "dev-00968", "entities": [[0, 2, "position"], [27, 31, "company"]]}
+{"id": "dev-00270", "entities": [[25, 26, "company"]]}
+{"id": "dev-01164", "entities": [[0, 7, "game"], [17, 19, "game"]]}
+{"id": "dev-00438", "entities": [[2, 6, "company"], [6, 8, "position"]]}
+{"id": "dev-00994", "entities": [[2, 3, "name"]]}
+{"id": "dev-00570", "entities": [[12, 14, "government"]]}
+{"id": "dev-00487", "entities": [[1, 5, "organization"], [14, 17, "organization"], [24, 28, "organization"], [40, 43, "organization"]]}
+{"id": "dev-01052", "entities": [[9, 10, "company"], [24, 27, "name"]]}
+{"id": "dev-01146", "entities": [[28, 32, "book"]]}
+{"id": "dev-00676", "entities": [[9, 13, "government"]]}
+{"id": "dev-00064", "entities": [[11, 12, "company"]]}
+{"id": "dev-00138", "entities": [[2, 4, "government"], [8, 10, "position"], [11, 13, "position"], [13, 15, "position"], [23, 30, "government"]]}
+{"id": "dev-00468", "entities": [[5, 7, "address"], [13, 14, "company"]]}
+{"id": "dev-00120", "entities": [[7, 12, "game"], [19, 24, "game"]]}
+{"id": "dev-00145", "entities": [[5, 7, "organization"], [17, 19, "organization"], [22, 23, "company"], [27, 30, "organization"]]}
+{"id": "dev-00014", "entities": [[16, 20, "name"], [41, 43, "organization"]]}
+{"id": "dev-01318", "entities": [[8, 10, "address"], [10, 12, "company"], [14, 15, "company"], [15, 17, "position"], [23, 25, "position"]]}
+{"id": "dev-00471", "entities": [[20, 24, "game"], [26, 30, "game"]]}
+{"id": "dev-01134", "entities": []}
+{"id": "dev-00043", "entities": [[2, 5, "organization"], [7, 11, "organization"]]}
+{"id": "dev-00692", "entities": [[6, 13, "game"], [21, 23, "organization"], [29, 31, "organization"], [35, 37, "address"]]}
+{"id": "dev-00131", "entities": [[21, 25, "game"]]}
+{"id": "dev-00460", "entities": [[3, 5, "position"], [6, 8, "address"]]}
+{"id": "dev-00507", "entities": [[23, 25, "position"]]}
+{"id": "dev-00247", "entities": [[8, 12, "company"], [28, 30, "position"]]}
+{"id": "dev-00924", "entities": [[14, 16, "organization"], [20, 23, "organization"], [44, 45, "company"]]}
+{"id": "dev-01059", "entities": [[0, 3, "organization"], [35, 38, "organization"], [40, 42, "organization"]]}
+{"id": "dev-00897", "entities": [[14, 16, "position"], [24, 26, "position"], [28, 32, "company"]]}
+{"id": "dev-00764", "entities": [[1, 3, "company"], [4, 5, "company"], [17, 18, "company"]]}
+{"id": "dev-01233", "entities": []}
+{"id": "dev-00638", "entities": [[3, 5, "address"], [16, 18, "position"]]}
+{"id": "dev-00411", "entities": [[11, 13, "government"], [17, 19, "government"], [19, 21, "position"]]}
+{"id": "dev-01191", "entities": [[0, 5, "government"], [5, 10, "position"], [18, 19, "company"], [20, 22, "address"], [32, 34, "government"]]}
+{"id": "dev-00433", "entities": [[20, 21, "company"]]}
+{"id": "dev-00866", "entities": []}
+{"id": "dev-01080", "entities": [[0, 2, "address"], [4, 6, "address"], [15, 16, "company"], [35, 37, "company"]]}
+{"id": "dev-01242", "entities": [[1, 6, "company"], [9, 12, "company"], [15, 25, "movie"], [28, 30, "address"], [36, 41, "game"]]}
+{"id": "dev-00338", "entities": [[4, 5, "company"], [11, 14, "organization"]]}
+{"id": "dev-01125", "entities": [[1, 3, "company"]]}
+{"id": "dev-00973", "entities": [[8, 13, "scene"]]}
+{"id": "dev-00262", "entities": [[2, 4, "position"], [9, 11, "company"], [12, 14, "company"]]}
+{"id": "dev-00257", "entities": [[4, 9, "game"]]}
+{"id": "dev-01090", "entities": [[0, 3, "address"], [3, 5, "government"]]}
+{"id": "dev-00141", "entities": [[20, 22, "company"], [25, 31, "government"], [37, 39, "position"]]}
+{"id": "dev-00995", "entities": [[19, 22, "organization"]]}
+{"id": "dev-00175", "entities": [[8, 12, "movie"]]}
+{"id": "dev-01293", "entities": [[21, 28, "address"]]}
+{"id": "dev-01249", "entities": [[3, 5, "company"], [14, 16, "government"], [26, 28, "company"], [34, 35, "company"]]}
+{"id": "dev-00493", "entities": []}
+{"id": "dev-00118", "entities": [[0, 4, "book"], [19, 21, "address"], [33, 39, "book"]]}
+{"id": "dev-00490", "entities": [[11, 12, "position"]]}
+{"id": "dev-00629", "entities": [[0, 3, "address"], [5, 8, "government"], [8, 9, "company"], [15, 17, "position"], [32, 33, "company"]]}
+{"id": "dev-00743", "entities": [[17, 19, "government"]]}
+{"id": "dev-00229", "entities": [[0, 3, "organization"], [8, 11, "organization"], [23, 26, "organization"], [28, 30, "organization"]]}
+{"id": "dev-00039", "entities": [[31, 35, "game"]]}
+{"id": "dev-01000", "entities": [[0, 2, "name"], [5, 8, "organization"], [23, 26, "organization"], [29, 32, "organization"]]}
+{"id": "dev-00663", "entities": [[0, 3, "name"], [4, 6, "organization"], [8, 10, "name"], [28, 30, "name"]]}
+{"id": "dev-00001", "entities": [[0, 2, "name"], [23, 25, "organization"], [27, 29, "organization"]]}
+{"id": "dev-01086", "entities": [[15, 19, "company"], [31, 35, "company"], [36, 39, "company"]]}
+{"id": "dev-01104", "entities": [[14, 16, "address"]]}
+{"id": "dev-00330", "entities": []}
+{"id": "dev-00765", "entities": [[14, 17, "position"], [23, 25, "position"]]}
+{"id": "dev-01224", "entities": [[0, 2, "name"], [7, 10, "organization"], [14, 16, "organization"]]}
+{"id": "dev-01321", "entities": [[0, 2, "address"]]}
+{"id": "dev-01199", "entities": [[2, 4, "position"], [7, 9, "address"]]}
+{"id": "dev-00611", "entities": [[0, 3, "organization"], [6, 9, "game"]]}
+{"id": "dev-00217", "entities": [[28, 33, "book"]]}
+{"id": "dev-01039", "entities": [[14, 16, "company"], [18, 20, "position"]]}
+{"id": "dev-00365", "entities": [[27, 29, "position"]]}
+{"id": "dev-01025", "entities": [[2, 9, "game"], [26, 40, "book"]]}
+{"id": "dev-00539", "entities": [[2, 6, "scene"], [11, 13, "position"], [32, 36, "scene"]]}
+{"id": "dev-00006", "entities": [[8, 11, "organization"]]}
+{"id": "dev-00929", "entities": [[3, 11, "company"], [23, 25, "position"]]}
+{"id": "dev-00323", "entities": [[0, 2, "company"]]}
+{"id": "dev-00890", "entities": [[9, 11, "company"], [41, 45, "company"]]}
+{"id": "dev-00601", "entities": [[17, 19, "position"], [33, 35, "company"]]}
+{"id": "dev-01341", "entities": [[4, 6, "address"], [8, 11, "organization"], [13, 15, "address"], [27, 29, "address"]]}
+{"id": "dev-01311", "entities": [[16, 18, "organization"], [19, 21, "organization"], [22, 26, "name"], [37, 40, "organization"]]}
+{"id": "dev-01270", "entities": [[35, 36, "company"]]}
+{"id": "dev-01099", "entities": []}
+{"id": "dev-00234", "entities": [[27, 30, "organization"], [30, 32, "position"]]}
+{"id": "dev-00023", "entities": [[5, 8, "game"], [12, 13, "company"]]}
+{"id": "dev-01133", "entities": [[4, 7, "name"], [32, 35, "position"]]}
+{"id": "dev-00514", "entities": [[4, 6, "position"], [21, 23, "address"], [30, 32, "address"], [36, 38, "government"], [41, 43, "address"]]}
+{"id": "dev-01083", "entities": [[2, 6, "organization"], [9, 10, "name"], [28, 32, "organization"]]}
+{"id": "dev-00958", "entities": [[0, 4, "book"], [6, 10, "position"], [13, 17, "company"], [19, 21, "address"], [27, 29, "position"]]}
+{"id": "dev-00781", "entities": [[28, 30, "address"], [35, 38, "address"]]}
+{"id": "dev-00788", "entities": [[0, 2, "company"], [7, 9, "organization"], [26, 28, "organization"]]}
+{"id": "dev-00130", "entities": [[6, 11, "organization"], [28, 31, "organization"]]}
+{"id": "dev-01221", "entities": [[8, 9, "company"], [13, 19, "game"], [26, 27, "company"], [29, 30, "company"]]}
+{"id": "dev-01331", "entities": []}
+{"id": "dev-00327", "entities": [[5, 7, "address"], [18, 20, "position"], [21, 24, "position"]]}
+{"id": "dev-00313", "entities": [[0, 2, "name"], [6, 8, "government"], [13, 15, "government"], [15, 17, "position"]]}
+{"id": "dev-00224", "entities": [[0, 8, "company"], [10, 13, "position"]]}
+{"id": "dev-00096", "entities": [[5, 9, "movie"], [19, 21, "name"], [22, 25, "organization"], [27, 29, "position"], [45, 47, "position"]]}
+{"id": "dev-00186", "entities": []}
+{"id": "dev-01010", "entities": [[5, 8, "game"]]}
+{"id": "dev-01043", "entities": [[7, 11, "company"], [18, 20, "company"], [25, 26, "name"]]}
+{"id": "dev-00283", "entities": []}
+{"id": "dev-01259", "entities": [[5, 7, "company"]]}
+{"id": "dev-00741", "entities": [[16, 20, "game"], [20, 22, "position"], [22, 24, "name"]]}
+{"id": "dev-00817", "entities": [[11, 15, "book"]]}
+{"id": "dev-01195", "entities": [[0, 4, "game"]]}
+{"id": "dev-00877", "entities": [[5, 9, "movie"], [14, 16, "game"]]}
+{"id": "dev-01197", "entities": [[5, 7, "address"], [31, 33, "organization"]]}
+{"id": "dev-00538", "entities": [[9, 11, "position"], [14, 22, "game"], [26, 29, "position"]]}
+{"id": "dev-01103", "entities": [[22, 24, "scene"], [38, 41, "scene"]]}
+{"id": "dev-01322", "entities": [[21, 24, "government"]]}
+{"id": "dev-00505", "entities": [[0, 3, "name"], [5, 6, "company"], [7, 10, "scene"], [22, 25, "scene"]]}
+{"id": "dev-01336", "entities": [[18, 20, "position"]]}
+{"id": "dev-00542", "entities": [[0, 4, "address"], [7, 9, "position"]]}
+{"id": "dev-00292", "entities": [[0, 2, "address"]]}
+{"id": "dev-00939", "entities": [[6, 7, "company"], [9, 11, "game"]]}
+{"id": "dev-00810", "entities": [[10, 13, "organization"], [15, 17, "position"], [39, 40, "company"], [40, 42, "position"], [44, 45, "name"]]}
+{"id": "dev-01022", "entities": [[7, 9, "organization"], [15, 18, "organization"]]}
+{"id": "dev-00435", "entities": [[13, 15, "organization"], [24, 26, "organization"], [28, 30, "organization"], [33, 35, "organization"]]}
+{"id": "dev-00644", "entities": [[4, 8, "game"], [19, 23, "game"]]}
+{"id": "dev-01161", "entities": [[0, 2, "address"], [2, 5, "government"], [11, 14, "position"], [14, 17, "name"], [20, 22, "position"]]}
+{"id": "dev-00432", "entities": []}
+{"id": "dev-00135", "entities": []}
+{"id": "dev-00548", "entities": [[30, 32, "address"], [33, 36, "scene"]]}
+{"id": "dev-00821", "entities": [[0, 3, "organization"], [5, 9, "organization"]]}
+{"id": "dev-00646", "entities": [[13, 14, "company"]]}
+{"id": "dev-01330", "entities": [[2, 6, "government"], [19, 23, "company"]]}
+{"id": "dev-00469", "entities": [[8, 13, "scene"]]}
+{"id": "dev-00114", "entities": [[7, 10, "game"], [14, 19, "name"]]}
+{"id": "dev-00664", "entities": [[18, 20, "company"]]}
+{"id": "dev-00449", "entities": [[4, 15, "movie"], [16, 32, "movie"]]}
+{"id": "dev-01140", "entities": [[7, 11, "company"]]}
+{"id": "dev-00552", "entities": [[23, 25, "company"], [32, 33, "company"]]}
+{"id": "dev-00777", "entities": [[0, 2, "address"], [6, 7, "company"], [31, 36, "game"]]}
+{"id": "dev-00946", "entities": [[0, 3, "company"], [8, 10, "organization"], [36, 38, "company"]]}
+{"id": "dev-00334", "entities": [[0, 2, "address"], [12, 14, "position"], [15, 18, "position"], [18, 21, "name"]]}
+{"id": "dev-01338", "entities": [[20, 26, "company"], [26, 30, "position"], [30, 32, "name"]]}
+{"id": "dev-01093", "entities": [[24, 31, "game"]]}
+{"id": "dev-00350", "entities": [[2, 6, "company"]]}
+{"id": "dev-01247", "entities": [[6, 8, "position"], [31, 32, "company"]]}
+{"id": "dev-00146", "entities": [[1, 5, "company"], [11, 15, "company"], [28, 30, "company"]]}
+{"id": "dev-00546", "entities": [[3, 6, "company"]]}
+{"id": "dev-00429", "entities": [[0, 2, "company"], [2, 4, "company"]]}
+{"id": "dev-00727", "entities": [[32, 33, "company"]]}
+{"id": "dev-00758", "entities": [[33, 36, "name"]]}
+{"id": "dev-00333", "entities": [[11, 13, "company"], [23, 29, "company"]]}
+{"id": "dev-00747", "entities": [[0, 2, "address"], [4, 7, "address"], [13, 16, "address"], [19, 20, "company"]]}
+{"id": "dev-00928", "entities": [[0, 2, "organization"], [29, 31, "organization"]]}
+{"id": "dev-01310", "entities": [[6, 8, "position"]]}
+{"id": "dev-01304", "entities": [[25, 27, "position"]]}
+{"id": "dev-00206", "entities": [[2, 6, "company"], [19, 23, "company"]]}
+{"id": "dev-01326", "entities": [[21, 23, "address"], [23, 26, "government"]]}
+{"id": "dev-00163", "entities": [[9, 11, "organization"], [19, 21, "organization"], [25, 28, "organization"]]}
+{"id": "dev-00592", "entities": [[28, 31, "position"], [31, 33, "name"]]}
+{"id": "dev-00466", "entities": [[13, 24, "game"], [24, 25, "company"]]}
+{"id": "dev-00093", "entities": [[0, 2, "address"], [11, 14, "government"], [20, 22, "address"]]}
+{"id": "dev-00142", "entities": [[5, 7, "address"], [7, 11, "company"], [18, 20, "position"]]}
+{"id": "dev-00393", "entities": [[0, 11, "company"], [21, 23, "organization"]]}
+{"id": "dev-01182", "entities": [[0, 3, "position"], [24, 28, "scene"], [37, 40, "name"]]}
+{"id": "dev-00740", "entities": [[3, 4, "company"], [12, 16, "company"]]}
+{"id": "dev-01266", "entities": [[19, 24, "game"]]}
+{"id": "dev-01287", "entities": [[26, 29, "address"]]}
+{"id": "dev-00600", "entities": [[0, 2, "address"], [15, 16, "company"], [18, 19, "address"], [41, 42, "company"]]}
+{"id": "dev-01130", "entities": [[2, 3, "name"], [4, 8, "government"], [10, 12, "government"], [12, 13, "company"]]}
+{"id": "dev-00161", "entities": [[9, 11, "address"], [24, 26, "address"], [32, 33, "address"], [36, 37, "company"], [41, 42, "address"]]}
+{"id": "dev-00775", "entities": [[3, 5, "address"], [11, 13, "position"], [16, 20, "game"], [21, 25, "game"], [26, 28, "game"]]}
+{"id": "dev-00255", "entities": [[3, 5, "position"]]}
+{"id": "dev-01098", "entities": [[0, 3, "organization"], [11, 16, "game"], [27, 29, "position"]]}
+{"id": "dev-00940", "entities": [[0, 2, "name"], [14, 16, "organization"], [36, 38, "organization"]]}
+{"id": "dev-00088", "entities": [[6, 8, "address"], [19, 21, "name"], [28, 30, "address"], [42, 44, "name"]]}
+{"id": "dev-00541", "entities": [[1, 5, "game"], [10, 12, "position"], [15, 16, "company"], [22, 28, "government"], [36, 39, "position"], [39, 40, "name"], [40, 41, "company"]]}
+{"id": "dev-01236", "entities": [[9, 12, "company"], [20, 22, "company"], [27, 28, "company"]]}
+{"id": "dev-00704", "entities": []}
+{"id": "dev-00735", "entities": [[12, 15, "company"], [20, 22, "address"]]}
+{"id": "dev-00198", "entities": [[6, 12, "game"]]}
+{"id": "dev-00778", "entities": [[11, 14, "organization"], [20, 22, "organization"]]}
+{"id": "dev-00189", "entities": [[8, 12, "company"], [27, 29, "company"]]}
+{"id": "dev-01335", "entities": [[22, 23, "company"]]}
+{"id": "dev-00689", "entities": [[3, 6, "address"], [21, 22, "company"], [22, 23, "company"]]}
+{"id": "dev-00440", "entities": [[13, 21, "organization"], [28, 34, "government"]]}
+{"id": "dev-00318", "entities": [[0, 2, "position"], [3, 7, "company"], [13, 15, "position"]]}
+{"id": "dev-01315", "entities": [[18, 22, "name"], [24, 27, "organization"]]}
+{"id": "dev-00696", "entities": [[6, 12, "movie"], [15, 18, "address"], [32, 33, "company"]]}
+{"id": "dev-00865", "entities": [[9, 12, "address"], [12, 14, "government"], [29, 32, "address"], [40, 42, "position"]]}
+{"id": "dev-00326", "entities": [[19, 23, "position"], [41, 43, "company"]]}
+{"id": "dev-00013", "entities": [[22, 24, "position"]]}
+{"id": "dev-00569", "entities": []}
+{"id": "dev-01206", "entities": []}
+{"id": "dev-00919", "entities": [[0, 4, "government"], [12, 15, "address"]]}
+{"id": "dev-00451", "entities": [[10, 14, "name"], [36, 39, "organization"]]}
+{"id": "dev-00859", "entities": []}
+{"id": "dev-01334", "entities": [[2, 5, "position"], [7, 9, "address"]]}
+{"id": "dev-00407", "entities": [[1, 11, "game"]]}
+{"id": "dev-01149", "entities": [[2, 4, "company"], [15, 17, "address"], [22, 23, "company"]]}
+{"id": "dev-00054", "entities": [[0, 2, "position"], [10, 12, "government"]]}
+{"id": "dev-01232", "entities": [[0, 2, "organization"]]}
+{"id": "dev-01034", "entities": [[3, 5, "company"], [16, 18, "position"], [27, 30, "name"], [36, 38, "position"]]}
+{"id": "dev-00476", "entities": [[0, 2, "address"]]}
+{"id": "dev-00447", "entities": [[8, 9, "company"], [10, 11, "company"], [22, 25, "organization"], [33, 35, "game"]]}
+{"id": "dev-00191", "entities": [[0, 4, "company"], [6, 8, "address"], [20, 22, "address"], [29, 31, "address"], [38, 42, "company"]]}
+{"id": "dev-00061", "entities": [[35, 37, "scene"]]}
+{"id": "dev-00065", "entities": [[2, 6, "address"], [8, 9, "company"]]}
+{"id": "dev-00864", "entities": [[3, 4, "company"], [15, 18, "government"], [19, 21, "position"], [28, 30, "position"], [34, 38, "government"]]}
+{"id": "dev-01209", "entities": [[8, 11, "position"], [18, 20, "name"]]}
+{"id": "dev-00178", "entities": [[0, 2, "organization"]]}
+{"id": "dev-01116", "entities": [[5, 9, "government"], [20, 21, "company"]]}
+{"id": "dev-00209", "entities": [[27, 30, "company"], [32, 34, "address"], [37, 42, "game"]]}
+{"id": "dev-00285", "entities": [[7, 10, "company"], [13, 15, "company"]]}
+{"id": "dev-00457", "entities": [[30, 36, "game"]]}
+{"id": "dev-00501", "entities": [[0, 2, "address"], [6, 8, "position"], [26, 28, "address"]]}
+{"id": "dev-00563", "entities": [[11, 13, "position"]]}
+{"id": "dev-00051", "entities": []}
+{"id": "dev-00228", "entities": [[1, 5, "game"], [22, 26, "game"]]}
+{"id": "dev-01309", "entities": [[24, 27, "scene"]]}
