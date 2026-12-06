@@ -1,0 +1,66 @@
+{
+  "source_url": "https://storage.googleapis.com/cluebenchmark/tasks/cluener_public.zip",
+  "seed": 42,
+  "original": {
+    "train": 10748,
+    "dev": 1343
+  },
+  "removed_duplicates": {
+    "train_overlap": 1
+  },
+  "counts": {
+    "train": 4000,
+    "val": 500,
+    "test": 1343
+  },
+  "max_chars": {
+    "train": 50,
+    "val": 50,
+    "test": 50
+  },
+  "entities": {
+    "train": {
+      "position": 1152,
+      "address": 1138,
+      "organization": 1214,
+      "name": 1422,
+      "game": 881,
+      "scene": 581,
+      "company": 1073,
+      "movie": 436,
+      "book": 424,
+      "government": 666
+    },
+    "val": {
+      "address": 131,
+      "name": 176,
+      "government": 83,
+      "position": 141,
+      "organization": 140,
+      "company": 129,
+      "game": 106,
+      "scene": 79,
+      "book": 54,
+      "movie": 56
+    },
+    "test": {
+      "address": 373,
+      "name": 465,
+      "position": 433,
+      "organization": 367,
+      "game": 295,
+      "government": 247,
+      "company": 378,
+      "book": 154,
+      "scene": 209,
+      "movie": 151
+    }
+  },
+  "sha256": {
+    "source_dev.json": "90036b59832e007c45d11eafe5ed80549f58a18a29aaa7fe8b1229622c69ec38",
+    "source_train.json": "60299d202779dc84f3c3bd81f4dc08f5323d0dbf762cb50cd62dd51aa9a871f8",
+    "test.jsonl": "79ba37b666c4e72e5d6b45e3d134592cc459d92f8032f2a920da47deb69f4fe9",
+    "train.jsonl": "57c6e529dff3b8072d811839d48ee125c022e8ce355dc8bed7bffa9cbc0d9019",
+    "val.jsonl": "3a9c3eb6a72757c2e2b7923667555d31d5a1eadc0af4548bc826010eadd1a36d"
+  }
+}

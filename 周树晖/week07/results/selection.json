@@ -1,0 +1,5 @@
+{
+  "method": "tiny_crf_hard",
+  "criterion": "最高验证集严格实体级 micro-F1；同分按预定义方法顺序",
+  "val_f1": 0.5689497716894977
+}

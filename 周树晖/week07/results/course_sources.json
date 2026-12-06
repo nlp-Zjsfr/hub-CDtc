@@ -1,0 +1,16 @@
+{
+  "week7_信息抽取.pptx": "33b9187cc386c1cff6e9e87054dad21e17234e1b0d07f4d56df093e8b3e2d5a8",
+  "code/common/crf.py": "bc12fb60809ea2fa73eaccf59d882d191a437acb705bb4432475bbfe1122a790",
+  "code/common/models.py": "c00538745deda8a56062c26623459e09cfefdf7f82c5d13db4d304a563fa8a03",
+  "code/common/event_data.py": "82cea64864869c772db294ef1ee56e68b8f38f8ef5389f997b2fce55250375bc",
+  "code/common/eval_utils.py": "7e6028a99bdd63737789e24c6e2425996fe180dc3a9199b19217d66588f8ade1",
+  "code/common/evaluate_events.py": "d4000846833cb50e7f5d115b907cb47e64fe0a7e67342e1fa507ed810b529a10",
+  "code/bilstm_crf/train.py": "c4e384df163a3cd4bf543088b1827af3f2cd82054f63ed6ceb617441ee0b1dff",
+  "code/bert/train.py": "5afcb6978aca75f82afce44e7f8cc97504369e4bd6e9b8ebc7281780ee5927ad",
+  "code/bert/evaluate_hard_constraint.py": "2cc455fa329c41b7c0b8444ca288a5c913b266b00ed195f2c19c8b7e905e97d0",
+  "code/bert_pipeline/train.py": "db6b27aa3f50ab7f1c6bb62bb860fed3d80b815190deff189272717af6d57714",
+  "code/rule/run_rule.py": "27d78f377825df22ffd645b01a2c35daea4b09fd78e7421a897326d7cccd961b",
+  "code/llm_zero_shot/event_prompt.py": "1e2eb242e1cb495c132e21a13c13ed68abdd8365d5e6692dd4890cb576d1074a",
+  "code/llm_zero_shot/llm_extract.py": "eb0b6830c4b1bb21bea97a31bbde171e3e4e11a46b4cc0266865fab9334a1c9e",
+  "code/llm_lora/train_sft.py": "72390f9a43be231deb73616e578edd7a33b53df85cedadda5e7111ef380d0e6b"
+}
