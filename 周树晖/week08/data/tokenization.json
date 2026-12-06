@@ -1,0 +1,66 @@
+{
+  "train": {
+    "single_token_percentiles": [
+      12.0,
+      21.0,
+      33.0,
+      51.0
+    ],
+    "pair_token_percentiles": [
+      23.0,
+      40.0,
+      62.0,
+      89.0
+    ],
+    "truncated_single_sentences": 0,
+    "truncated_pairs": 0
+  },
+  "validation": {
+    "single_token_percentiles": [
+      14.0,
+      21.0,
+      25.0,
+      38.0
+    ],
+    "pair_token_percentiles": [
+      27.0,
+      40.0,
+      48.0,
+      75.0
+    ],
+    "truncated_single_sentences": 0,
+    "truncated_pairs": 0
+  },
+  "test": {
+    "single_token_percentiles": [
+      11.0,
+      16.0,
+      20.0,
+      29.0
+    ],
+    "pair_token_percentiles": [
+      22.0,
+      31.0,
+      36.0,
+      54.0
+    ],
+    "truncated_single_sentences": 0,
+    "truncated_pairs": 0
+  },
+  "afqmc_transfer": {
+    "single_token_percentiles": [
+      14.0,
+      27.0,
+      38.0,
+      80.0
+    ],
+    "pair_token_percentiles": [
+      27.0,
+      48.0,
+      69.0,
+      136.0
+    ],
+    "truncated_single_sentences": 0,
+    "truncated_pairs": 0
+  }
+}

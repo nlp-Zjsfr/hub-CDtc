@@ -1,0 +1,5 @@
+{
+  "method": "cross",
+  "criterion": "最高 LCQMC 验证集正例 F1；同分按方法固定顺序",
+  "validation_f1_pos": 0.7722254503195817
+}

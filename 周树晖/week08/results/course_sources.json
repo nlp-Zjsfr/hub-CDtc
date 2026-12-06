@@ -1,0 +1,15 @@
+{
+  "week8_去重与相似.pptx": "d47c25cfa67acd8fd7c66389308e977ee62dff3b3864e843100e7e4f30e6dce9",
+  "code/common/data.py": "5c456ee64460fbff70c509ef96c544e38c0a6a2a42a31f6c2deedf3ad31d1e36",
+  "code/common/model.py": "a197b1bd5f5a2b4d825e55f71efb8032b78f286dcc932fd7e65844ecb3ee019a",
+  "code/common/metrics.py": "bbce7be10a93dc89cdb4a3c329cf4085a78af73908d18beac9c33057383eb0fa",
+  "code/common/threshold.py": "7ed1b2461f81e59d86c77df42ef02b6340caafbd3eb3d6e9f5a39d9589c658c2",
+  "code/biencoder/train.py": "47643b9628765562954569b73d8d611b837649a360ede7269536718a92283871",
+  "code/crossencoder/train.py": "32cc243ab1e1f71750d8214c73bd055ce8f3353cdc3b58068f93d77e1dbc83f7",
+  "code/biencoder/evaluate.py": "29e0351d00a5b9f45729649851b8143fab20d6b654185daf21a1305d1f3bcbd1",
+  "code/crossencoder/evaluate.py": "00ecbc5167190b22b724dd97fe334e84d5c79dc7a8a7767dfddc3f71343c6769",
+  "code/eval/compare_methods.py": "cd5adfca54197eb7e25f896c50fb89e03a8883f6d4ba1a1e9ac4b90d1f505397",
+  "code/baseline/tfidf_svm.py": "94759da441f0a2ce5451cc8f5eed4833714eb3584d4bc9775e102b1443067777",
+  "code/service/match_service.py": "c4931a2dfc11d2fccd5697cf2901b603a05c47aef39ca3625abdb5dad46027a0",
+  "code/tools/download_data.py": "36137edf496e78dc90988fac70da349305bacbb1486d6ab2781440a501774e4a"
+}
