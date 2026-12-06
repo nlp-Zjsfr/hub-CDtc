@@ -1,0 +1,259 @@
+{
+  "method": "cross",
+  "counts": {
+    "FP": 3188,
+    "FN": 193
+  },
+  "examples": [
+    {
+      "id": "lcqmc-test-00012",
+      "sentence1": "心各有所属是什么意思？",
+      "sentence2": "心有所属是什么意思?",
+      "label": 0,
+      "error": "FP",
+      "predictions": {
+        "jaccard": {
+          "pred": 1,
+          "score": 0.75
+        },
+        "bi_cosine": {
+          "pred": 1,
+          "score": 0.9867134690284729
+        },
+        "bi_triplet": {
+          "pred": 1,
+          "score": 0.9569773077964783
+        },
+        "cross": {
+          "pred": 1,
+          "score": 0.9318029284477234
+        }
+      }
+    },
+    {
+      "id": "lcqmc-test-00014",
+      "sentence1": "世界杯哪位球员进球最多",
+      "sentence2": "世界杯单界进球最多是哪位球员",
+      "label": 0,
+      "error": "FP",
+      "predictions": {
+        "jaccard": {
+          "pred": 1,
+          "score": 0.8333333333333334
+        },
+        "bi_cosine": {
+          "pred": 1,
+          "score": 0.930483341217041
+        },
+        "bi_triplet": {
+          "pred": 1,
+          "score": 0.9653331637382507
+        },
+        "cross": {
+          "pred": 1,
+          "score": 0.9793180227279663
+        }
+      }
+    },
+    {
+      "id": "lcqmc-test-00021",
+      "sentence1": "淘宝上怎么用信用卡分期付款",
+      "sentence2": "淘宝怎么分期付款，没有信用卡",
+      "label": 0,
+      "error": "FP",
+      "predictions": {
+        "jaccard": {
+          "pred": 1,
+          "score": 0.7333333333333333
+        },
+        "bi_cosine": {
+          "pred": 1,
+          "score": 0.9950792193412781
+        },
+        "bi_triplet": {
+          "pred": 1,
+          "score": 0.9421746730804443
+        },
+        "cross": {
+          "pred": 1,
+          "score": 0.9806488752365112
+        }
+      }
+    },
+    {
+      "id": "lcqmc-test-00024",
+      "sentence1": "叔叔是什么人",
+      "sentence2": "我是叔叔的什么人",
+      "label": 0,
+      "error": "FP",
+      "predictions": {
+        "jaccard": {
+          "pred": 1,
+          "score": 0.7142857142857143
+        },
+        "bi_cosine": {
+          "pred": 1,
+          "score": 0.9840824604034424
+        },
+        "bi_triplet": {
+          "pred": 1,
+          "score": 0.9630972743034363
+        },
+        "cross": {
+          "pred": 1,
+          "score": 0.8137797117233276
+        }
+      }
+    },
+    {
+      "id": "lcqmc-test-00025",
+      "sentence1": "这姑娘漂亮不",
+      "sentence2": "我姑娘漂亮吧",
+      "label": 0,
+      "error": "FP",
+      "predictions": {
+        "jaccard": {
+          "pred": 1,
+          "score": 0.5
+        },
+        "bi_cosine": {
+          "pred": 1,
+          "score": 0.9814032316207886
+        },
+        "bi_triplet": {
+          "pred": 1,
+          "score": 0.9565702080726624
+        },
+        "cross": {
+          "pred": 1,
+          "score": 0.7667766213417053
+        }
+      }
+    },
+    {
+      "id": "lcqmc-test-00050",
+      "sentence1": "小黑狗叫什么名字好",
+      "sentence2": "小黑狗取什么名字。母的}",
+      "label": 1,
+      "error": "FN",
+      "predictions": {
+        "jaccard": {
+          "pred": 1,
+          "score": 0.5
+        },
+        "bi_cosine": {
+          "pred": 1,
+          "score": 0.9497804641723633
+        },
+        "bi_triplet": {
+          "pred": 1,
+          "score": 0.7996001243591309
+        },
+        "cross": {
+          "pred": 0,
+          "score": 0.3535687029361725
+        }
+      }
+    },
+    {
+      "id": "lcqmc-test-00204",
+      "sentence1": "淘宝上买手机靠谱吗",
+      "sentence2": "在淘宝上买手机好吗",
+      "label": 1,
+      "error": "FN",
+      "predictions": {
+        "jaccard": {
+          "pred": 1,
+          "score": 0.6363636363636364
+        },
+        "bi_cosine": {
+          "pred": 1,
+          "score": 0.9426313638687134
+        },
+        "bi_triplet": {
+          "pred": 1,
+          "score": 0.7760074734687805
+        },
+        "cross": {
+          "pred": 0,
+          "score": 0.4396940767765045
+        }
+      }
+    },
+    {
+      "id": "lcqmc-test-00208",
+      "sentence1": "穿越火线怎么练狙？",
+      "sentence2": "穿越火线怎么玩？",
+      "label": 1,
+      "error": "FN",
+      "predictions": {
+        "jaccard": {
+          "pred": 1,
+          "score": 0.7
+        },
+        "bi_cosine": {
+          "pred": 0,
+          "score": 0.5388754606246948
+        },
+        "bi_triplet": {
+          "pred": 0,
+          "score": 0.6912540197372437
+        },
+        "cross": {
+          "pred": 0,
+          "score": 0.05141795426607132
+        }
+      }
+    },
+    {
+      "id": "lcqmc-test-00375",
+      "sentence1": "手机看小说下载什么软件好",
+      "sentence2": "用手机看小说用什么软件",
+      "label": 1,
+      "error": "FN",
+      "predictions": {
+        "jaccard": {
+          "pred": 1,
+          "score": 0.6923076923076923
+        },
+        "bi_cosine": {
+          "pred": 1,
+          "score": 0.9705088138580322
+        },
+        "bi_triplet": {
+          "pred": 1,
+          "score": 0.7866533994674683
+        },
+        "cross": {
+          "pred": 0,
+          "score": 0.49429771304130554
+        }
+      }
+    },
+    {
+      "id": "lcqmc-test-00397",
+      "sentence1": "谁知道这是什么鸟啊",
+      "sentence2": "谁知道这是什么",
+      "label": 1,
+      "error": "FN",
+      "predictions": {
+        "jaccard": {
+          "pred": 1,
+          "score": 0.7777777777777778
+        },
+        "bi_cosine": {
+          "pred": 0,
+          "score": 0.24828693270683289
+        },
+        "bi_triplet": {
+          "pred": 0,
+          "score": 0.5661961436271667
+        },
+        "cross": {
+          "pred": 0,
+          "score": 0.21465089917182922
+        }
+      }
+    }
+  ]
+}

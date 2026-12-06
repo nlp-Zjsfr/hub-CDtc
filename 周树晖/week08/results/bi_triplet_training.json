@@ -1,0 +1,91 @@
+{
+  "method": "bi_triplet",
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.012972228521905873,
+      "validation": {
+        "n": 8788,
+        "accuracy": 0.6596495220755576,
+        "f1_weighted": 0.632542762904586,
+        "f1_pos": 0.732301082967869,
+        "precision_pos": 0.6033033475888512,
+        "recall_pos": 0.9314663023679417,
+        "confusion_matrix": [
+          [
+            1706,
+            2690
+          ],
+          [
+            301,
+            4091
+          ]
+        ],
+        "roc_auc": 0.7802020507134322,
+        "threshold": 0.76,
+        "inference_seconds": 1.0618525999889243
+      },
+      "seconds": 12.056699899985688
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.005400389227381946,
+      "validation": {
+        "n": 8788,
+        "accuracy": 0.6964041875284479,
+        "f1_weighted": 0.6882656091110859,
+        "f1_pos": 0.7385851459925534,
+        "precision_pos": 0.6482628138974889,
+        "recall_pos": 0.8581511839708561,
+        "confusion_matrix": [
+          [
+            2351,
+            2045
+          ],
+          [
+            623,
+            3769
+          ]
+        ],
+        "roc_auc": 0.7910176352570891,
+        "threshold": 0.81,
+        "inference_seconds": 1.116639199986821
+      },
+      "seconds": 11.205833299987717
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.004306627996607541,
+      "validation": {
+        "n": 8788,
+        "accuracy": 0.6904870277651343,
+        "f1_weighted": 0.6771848456362165,
+        "f1_pos": 0.7426679280983917,
+        "precision_pos": 0.6353188734218194,
+        "recall_pos": 0.8936703096539163,
+        "confusion_matrix": [
+          [
+            2143,
+            2253
+          ],
+          [
+            467,
+            3925
+          ]
+        ],
+        "roc_auc": 0.7980086166675784,
+        "threshold": 0.77,
+        "inference_seconds": 1.0490292999893427
+      },
+      "seconds": 11.159765999997035
+    }
+  ],
+  "best_epoch": 3,
+  "best_f1_pos": 0.7426679280983917,
+  "threshold": 0.77,
+  "train_samples_per_epoch": 17446,
+  "optimizer_steps": 819,
+  "parameters": 8699904,
+  "training_and_validation_seconds": 34.54398519999813,
+  "peak_allocated_mib": 786.26904296875
+}

@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "epochs": 3,
+  "batch_size": 64,
+  "max_single": 128,
+  "max_pair": 256,
+  "lr": 0.0001,
+  "head_lr": 0.0005,
+  "margin": 0.3,
+  "warmup_ratio": 0.1,
+  "weight_decay": 0.01,
+  "clip_grad_norm": 1.0,
+  "dropout": 0.1,
+  "selection": "validation_f1_pos",
+  "precision": "float32"
+}

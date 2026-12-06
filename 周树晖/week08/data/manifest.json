@@ -1,0 +1,67 @@
+{
+  "source": "随课 code/data；原下载脚本为 C-MTEB/LCQMC、clue/afqmc",
+  "sources": {
+    "train": "lcqmc/train_sample_30k.jsonl",
+    "validation": "lcqmc/validation.jsonl",
+    "test": "lcqmc/test.jsonl",
+    "afqmc_transfer": "afqmc/validation.jsonl"
+  },
+  "audit": {
+    "test": {
+      "original": 12500,
+      "within_split_duplicate_rows": 0,
+      "conflicting_pairs": 1,
+      "conflicting_rows": 2,
+      "kept": 12498,
+      "labels": {
+        "0": 6249,
+        "1": 6249
+      }
+    },
+    "validation": {
+      "original": 8802,
+      "within_split_duplicate_rows": 7,
+      "cross_split_rows_removed": 7,
+      "kept": 8788,
+      "labels": {
+        "1": 4392,
+        "0": 4396
+      }
+    },
+    "train": {
+      "original": 30000,
+      "within_split_duplicate_rows": 26,
+      "cross_split_rows_removed": 61,
+      "conflicting_pairs": 5,
+      "conflicting_rows": 10,
+      "kept": 29903,
+      "labels": {
+        "1": 17446,
+        "0": 12457
+      }
+    },
+    "afqmc_transfer": {
+      "original": 4316,
+      "kept": 4316,
+      "labels": {
+        "0": 2978,
+        "1": 1338
+      }
+    }
+  },
+  "sentence_overlap": {
+    "train_validation": 2921,
+    "train_test": 3740,
+    "validation_test": 827
+  },
+  "sha256": {
+    "afqmc_transfer.jsonl": "a9b7ed5d81f00ad1f3be708469b96776a6e6da4b71430e74b79d8f4f8f728086",
+    "test.jsonl": "f8920c7174d90e12776e4081add7ddd514c95329ca6cb46498eecf4a0cc6e546",
+    "train.jsonl": "c95a71340998330e94b6e8730ed56075f45576b671e4ea40120c4c2fee9a2953",
+    "validation.jsonl": "250e9942a2ad1a8a9ea0c67c9fbb7069d967d6382133edbfce7bab9f5bb855bc",
+    "source/afqmc_transfer.jsonl": "82521087378c74b5257a7ba3b00ae129cbaed5ff3c9966483157c5c9ac8dbd68",
+    "source/test.jsonl": "b46772af90b3e55cec9a3ac85f8003f65bbed51043a6f7fd70c2ab35a7f47961",
+    "source/train.jsonl": "16a6ea7a9e2238406cb49de4fce96c3e13c71b3f9b48ec0af1a12298be10779d",
+    "source/validation.jsonl": "deb6b6790f523fa2857bd2ce7397d8b6dbe4b6d35957f9ed90f456097c43e9c6"
+  }
+}
