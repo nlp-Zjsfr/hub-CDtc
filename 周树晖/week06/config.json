@@ -1,0 +1,1 @@
+{"seed":42,"train_size":2000,"val_size":400,"test_size":800,"model_id":"Qwen/Qwen3-0.6B-Base","revision":"da87bfb608c14b7cf20ba1ce41287e8de496c0cd","max_length":96,"batch_size":16,"epochs":3,"lora_r":8,"lora_alpha":16,"learning_rate":0.0002,"head_learning_rate":0.001}

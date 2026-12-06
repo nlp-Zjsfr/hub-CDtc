@@ -1,0 +1,20 @@
+{
+  "train": {
+    "samples": 2000,
+    "maximum_tokens": 78,
+    "p95_tokens": 36.0,
+    "truncated_samples": 0
+  },
+  "val": {
+    "samples": 400,
+    "maximum_tokens": 70,
+    "p95_tokens": 38.09999999999991,
+    "truncated_samples": 0
+  },
+  "test": {
+    "samples": 800,
+    "maximum_tokens": 92,
+    "p95_tokens": 37.0,
+    "truncated_samples": 0
+  }
+}

@@ -1,0 +1,9 @@
+torch>=2.6
+transformers==4.57.6
+peft==0.18.0
+scikit-learn
+scipy
+numpy
+joblib
+matplotlib
+huggingface_hub
