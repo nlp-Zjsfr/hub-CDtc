@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ReAct Agent Playground</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ───────────────────────── 左侧设置 ───────────────────────── -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">R</div>
+        <div>
+          <h1>ReAct Agent</h1>
+          <p>DeepSeek · CLI + Function Calling</p>
+        </div>
+      </div>
+
+      <div id="keyWarning" class="warning hidden"></div>
+
+      <section class="panel">
+        <h2>运行设置</h2>
+
+        <label class="field">
+          <span>模型</span>
+          <select id="modelSelect"></select>
+        </label>
+
+        <label class="field">
+          <span>相似度方法</span>
+          <select id="methodSelect"></select>
+          <small id="methodHint" class="hint"></small>
+        </label>
+
+        <label class="field">
+          <span>最大 ReAct 轮数</span>
+          <input id="maxSteps" type="number" min="1" max="20" value="8" />
+        </label>
+
+        <button id="clearBtn" class="ghost-btn" type="button">清空对话</button>
+      </section>
+
+      <section class="panel">
+        <h2>工具图例</h2>
+        <div class="legend-item">
+          <span class="proto-badge cli">CLI</span>
+          <div>
+            <strong>text_similarity</strong>
+            <small>独立 Python 子进程执行，stdout 返回 JSON；可以看到实际命令与 exit_code。</small>
+          </div>
+        </div>
+        <div class="legend-item">
+          <span class="proto-badge fc">FUNCTION CALLING</span>
+          <div>
+            <strong>calculate</strong>
+            <small>DeepSeek 原生 tool_calls，执行 Python eval + AST 白名单。</small>
+          </div>
+        </div>
+        <div class="legend-item">
+          <span class="proto-badge thought">THOUGHT</span>
+          <div>
+            <strong>模型思考</strong>
+            <small>点击展开模型本轮原始输出，方便核对它为什么调用这个工具。</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel examples">
+        <h2>试试这些</h2>
+        <div id="exampleList"></div>
+      </section>
+
+      <div class="side-foot">
+        FastAPI · NDJSON 流式事件<br />
+        每次发送都会启动一次独立的 ReAct 循环。
+      </div>
+    </aside>
+
+    <!-- ───────────────────────── 右侧对话 ───────────────────────── -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h2 id="convTitle">新任务</h2>
+          <p id="convSub">输入任意任务，观察 Agent 如何选择工具</p>
+        </div>
+        <div class="topbar-right">
+          <span id="statusPill" class="status idle">
+            <span class="status-dot"></span>
+            <span id="statusText">就绪</span>
+          </span>
+          <span id="modelBadge" class="model-badge">deepseek-flash</span>
+        </div>
+      </header>
+
+      <div id="messages" class="messages" aria-live="polite">
+        <section id="welcome" class="welcome">
+          <div class="welcome-icon">▶</div>
+          <h2>自由输入一句话，观察 Agent 如何调用工具</h2>
+          <p>
+            你可以只问相似度、只让它算数，或把两个工具组合起来。
+            每一轮的模型思考、工具名、调用参数、工具返回 JSON 和耗时都会出现在右侧时间线里。
+          </p>
+          <div class="welcome-cards">
+            <div>
+              <span class="proto-badge cli">CLI</span>
+              <strong>工具 1 · text_similarity</strong>
+              <p>判断两句话是否语义相似 / 重复。支持 CrossEncoder、BM25 等 7 种方法，展示实际 CLI 命令与返回结果。</p>
+            </div>
+            <div>
+              <span class="proto-badge fc">FUNCTION CALLING</span>
+              <strong>工具 2 · calculate</strong>
+              <p>计算算术表达式。由 DeepSeek 原生返回 tool_calls，agent 执行 eval 后再把结果回填。</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <form id="composer" class="composer">
+        <div class="composer-box">
+          <textarea id="input" rows="2"
+            placeholder="输入任意任务，例如：判断“什么时候还款”和“什么时候能进行还款”是否相似；如果相似，计算 (23*7+5)/2"></textarea>
+          <button id="sendBtn" type="submit" class="send-btn">
+            <span class="send-label">发送</span>
+            <span class="send-spinner hidden"></span>
+          </button>
+        </div>
+        <div class="composer-foot">
+          <span>Enter 发送 · Shift+Enter 换行</span>
+          <span id="hint">工具调用与返回结果会实时显示</span>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
