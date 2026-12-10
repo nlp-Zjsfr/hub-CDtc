@@ -1,0 +1,9 @@
+# 大模型与 Web 服务
+openai>=1.30.0
+fastapi>=0.110.0
+uvicorn>=0.29.0
+pydantic>=2.0.0
+
+# 本地语义模型（工具层依赖 week8 训练的 BiEncoder checkpoint）
+torch>=2.0.0
+transformers>=4.30.0

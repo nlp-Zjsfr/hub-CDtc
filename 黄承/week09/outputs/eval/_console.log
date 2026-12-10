@@ -1,0 +1,39 @@
+﻿跑 L1-01 ...
+python.exe : 
+所在位置 行:15 字符: 2271
++ ... | Out-Null; & "c:\workplace\python_test\deepLeaning\.venv\Scripts\pyt ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/71 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 71/71 [00:00<00:00, 70500.85it/s]
+跑 L1-02 ...
+跑 L1-03 ...
+跑 L2-01 ...
+跑 L2-02 ...
+跑 L2-03 ...
+跑 L3-01 ...
+跑 L3-02 ...
+跑 L4-01 ...
+跑 L4-02 ...
+
+# 评测报告 · 2026-12-10 21:52:24
+
+- 总计：**10/10**　平均步数：1.90
+- 分级：L1 3/3　L2 3/3　L3 2/2　L4 2/2
+
+| 用例 | 级别 | 结果 | 用到工具 | 步数 | 说明 |
+|---|---|---|---|---|---|
+| L1-01 | L1 | ✅ | search_kb,classify_intent,get_kb_entry,get_kb_entry | 4 | — |
+| L1-02 | L1 | ✅ | classify_intent | 1 | — |
+| L1-03 | L1 | ✅ | list_kb_categories | 1 | — |
+| L2-01 | L2 | ✅ | classify_intent,search_kb,get_kb_entry | 3 | — |
+| L2-02 | L2 | ✅ | search_kb,classify_intent,get_kb_entry | 3 | — |
+| L2-03 | L2 | ✅ | merge_duplicates | 1 | — |
+| L3-01 | L3 | ✅ | search_kb,create_ticket,get_kb_entry | 3 | — |
+| L3-02 | L3 | ✅ | search_kb,get_kb_entry | 2 | — |
+| L4-01 | L4 | ✅ | list_kb_categories | 1 | — |
+| L4-02 | L4 | ✅ | 无 | 0 | — |
+
+报告已写入：C:\workplace\python_test\deepLeaning\week8作业\res\outputs\eval
