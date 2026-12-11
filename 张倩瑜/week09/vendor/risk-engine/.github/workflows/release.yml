@@ -1,0 +1,24 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+# Creating the release and uploading its assets writes to the repository. The default token
+# grant is read-only, and a reusable workflow cannot request more than its caller was given.
+permissions:
+  contents: write
+
+jobs:
+  release:
+    uses: damianhoward/.github/.github/workflows/release.yml@main
+    with:
+      # The tag is verified, then :core is published to Maven Central, where position-ledger
+      # resolves its pricing API. The service itself is deployed from main, not from the tag.
+      build-command: clean build publishAndReleaseToMavenCentral
+    secrets:
+      CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+      CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
+      SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+      SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
