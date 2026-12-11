@@ -1,0 +1,36 @@
+### Gradle ###
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+
+### VS Code ###
+.vscode/
+
+### Kotlin ###
+.kotlin/
+
+### jqwik (property-based testing state, machine-local) ###
+.jqwik-database
+
+### Secrets ###
+.env
+.env.local
+*.pem
+*.ppk
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+**/keys/
+**/secrets/
+
+### Local-only planning docs (not part of the public repo) ###
+docs/

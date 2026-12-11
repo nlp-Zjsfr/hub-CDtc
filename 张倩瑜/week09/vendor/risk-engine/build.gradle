@@ -1,0 +1,6 @@
+// The root holds only what spans the whole repository — repo-wide formatting and the OWASP
+// aggregate; :core and :app each apply kotlin-conventions and declare their own specifics.
+plugins {
+    id 'com.damianhoward.root-conventions' version '0.7.1'
+    id 'com.vanniktech.maven.publish' version '0.37.0' apply false
+}

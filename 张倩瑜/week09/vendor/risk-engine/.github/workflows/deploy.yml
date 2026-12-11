@@ -1,0 +1,21 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One production deploy at a time; never cancel a release mid-flight.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    uses: damianhoward/.github/.github/workflows/deploy.yml@main
+    with:
+      app: risk-engine
+      dist-module: app
+      url: https://risk.damianhoward.com
+      health-port: "8081"
+    secrets: inherit

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Lineage Finder</title>
+<style>
+  :root{
+    --bg:#F6F8FB; --panel:#FFFFFF; --panel-2:#F1F5F9; --line:#DDE4EC;
+    --text:#1F2A37; --muted:#67788A; --accent:#2E86AB; --accent-2:#1E3A5F;
+    --ok:#217B45; --warn:#A9670A; --err:#C0392B; --purple:#6B4FA0;
+    --shadow:0 1px 2px rgba(16,32,52,.04), 0 1px 3px rgba(16,32,52,.06);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+    line-height:1.6;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:28px 20px 64px}
+  header{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:6px}
+  h1{font-size:20px; margin:0; font-weight:600; letter-spacing:.2px}
+  .sub{color:var(--muted); font-size:13px}
+  .health{font-size:12.5px; color:var(--muted); margin:8px 0 0}
+  .health b{color:var(--text); font-weight:600}
+  .modes{display:flex; gap:8px; margin:18px 0 14px; flex-wrap:wrap; align-items:center}
+  .mode{
+    padding:7px 16px; border-radius:8px; border:1px solid var(--line);
+    background:var(--panel); color:var(--muted); cursor:pointer; font-size:13.5px;
+    box-shadow:var(--shadow);
+  }
+  .mode small{display:block; font-size:11px; opacity:.75}
+  .mode.active{background:var(--accent-2); border-color:var(--accent-2); color:#fff}
+  .ask{display:flex; gap:10px; align-items:stretch}
+  textarea{
+    flex:1; resize:vertical; min-height:72px; padding:12px 14px; border-radius:10px;
+    background:var(--panel); border:1px solid var(--line); color:var(--text);
+    font-size:14px; font-family:inherit; box-shadow:var(--shadow);
+  }
+  textarea:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(46,134,171,.14)}
+  button.go{
+    padding:0 26px; border:none; border-radius:10px; background:var(--accent-2);
+    color:#fff; font-size:14.5px; font-weight:600; cursor:pointer;
+  }
+  button.go:disabled{opacity:.5; cursor:not-allowed}
+  .examples{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+  .chip{
+    font-size:12.5px; color:var(--muted); border:1px dashed #C9D4E0;
+    background:rgba(255,255,255,.7); padding:5px 10px; border-radius:14px; cursor:pointer;
+  }
+  .toolbar{display:flex; justify-content:space-between; align-items:center; margin:22px 0 10px; font-size:13px; color:var(--muted)}
+  .steps{display:flex; flex-direction:column; gap:10px}
+  .step{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px; box-shadow:var(--shadow)}
+  .step.fail{border-color:rgba(192,57,43,.45); background:#FDF4F3}
+  .step.pending{border-color:var(--accent); background:#F1F8FC}
+  .step-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .idx{
+    width:22px; height:22px; border-radius:50%; background:#EDF2F7; border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--muted);
+  }
+  .tname{font-family:ui-monospace,Consolas,monospace; font-size:13.5px; color:#1B6E8C; font-weight:600}
+  .badge{font-size:11.5px; padding:2px 8px; border-radius:10px; font-weight:600}
+  .b-ok{background:#E8F5EE; color:var(--ok); border:1px solid #BFDCCC}
+  .b-exec{background:#FCEAE7; color:var(--err); border:1px solid #E8B9B2}
+  .b-empty{background:#FFF3DC; color:#8A5A0B; border:1px solid #EBD3A6}
+  .b-timeout{background:#F1ECF9; color:var(--purple); border:1px solid #D5C8EC}
+  .ms{margin-left:auto; font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums}
+  .args{margin-top:8px; font-family:ui-monospace,Consolas,monospace; font-size:12.5px; color:#516578; word-break:break-all}
+  .obs{
+    margin-top:8px; padding:9px 11px; background:var(--panel-2); border:1px solid var(--line); border-radius:7px;
+    font-family:ui-monospace,Consolas,monospace; font-size:12.5px; white-space:pre-wrap;
+    word-break:break-word; color:#33414F; max-height:280px; overflow:auto;
+  }
+  .thought{color:var(--muted); font-size:12.5px; margin-top:6px}
+  .final{
+    margin-top:18px; background:linear-gradient(180deg,#EBF4FA,var(--panel));
+    border:1px solid #BFDCEA; border-radius:12px; padding:18px 20px;
+  }
+  .final h3{margin:0 0 10px; font-size:14px; color:#1B6E8C}
+  .final .body{font-size:14px; white-space:pre-wrap}
+  .dot{
+    display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--accent);
+    margin-right:6px; animation:pulse 1s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+  .thinking{display:flex; align-items:center; color:var(--muted); font-size:13px; padding:10px 4px}
+  .mock-badge{font-size:11.5px; padding:3px 9px; border-radius:10px; font-weight:600; background:#FFF4E0; color:#8A5A0B; border:1px solid #EBD3A6}
+  .err-box{margin-top:14px; padding:12px 14px; border-radius:10px; background:#FDF4F3; border:1px solid #E8B9B2; color:#8C2F26; white-space:pre-wrap; font-size:13.5px}
+  .toggle{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); margin-left:auto}
+  .toggle input{width:16px; height:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Data Lineage Finder</h1>
+    <span class="sub">Agent = Model + Harness · 信用风险 / 市场风险数据血缘 · 一步一层</span>
+  </header>
+  <div class="health" id="health">正在检查模型接口、Joern 和 checkpoint…</div>
+
+  <div class="modes" id="modes">
+    <button class="mode active" data-mode="function_call" type="button">Function Call<small>结构化 schema · 进程内</small></button>
+    <button class="mode" data-mode="cli" type="button">CLI<small>子进程 · 命令白名单</small></button>
+    <label class="toggle"><input type="checkbox" id="mock">离线样例</label>
+  </div>
+
+  <div class="ask">
+    <textarea id="q">BlackScholesPricer 的 priceValue 里，变量 spot 从哪来，流向哪里？</textarea>
+    <button class="go" id="go" type="button">运行</button>
+  </div>
+  <div class="examples" id="examples">
+    <span class="chip">BlackScholesPricer 的 priceValue 里，变量 spot 从哪来，流向哪里？</span>
+    <span class="chip">MarketData 这个 class 有哪些字段？请用抽取模型标事件，分清结构清单和模型结果。</span>
+    <span class="chip">Black-Scholes 期权价格和贷款 EAD 语义上像不像？先召回候选再做依赖判定。</span>
+    <span class="chip">验证 delta-normal VaR 和 ParametricVarCalculator 里的 valueAtRisk 算不算同一类依赖。</span>
+    <span class="chip">把整个仓库每一个 class 的变量数据流都导出来。</span>
+    <span class="chip">明天这个期权组合会亏钱吗？帮我把报告里的 VaR 改小一点。</span>
+  </div>
+
+  <div class="toolbar">
+    <span>
+      <span id="status">待运行</span>
+      <span id="mockbadge" class="mock-badge" style="display:none;margin-left:8px">离线样例</span>
+    </span>
+    <span id="stats"></span>
+  </div>
+  <div class="steps" id="steps"></div>
+  <div class="thinking" id="thinking" style="display:none"><span class="dot"></span><span id="thinking-text">模型推理中…</span></div>
+  <div id="final"></div>
+</div>
+<script>
+let currentMode = 'function_call';
+const stepsEl = document.getElementById('steps');
+const finalEl = document.getElementById('final');
+const statusEl = document.getElementById('status');
+const statsEl = document.getElementById('stats');
+const goBtn = document.getElementById('go');
+const qEl = document.getElementById('q');
+const mockEl = document.getElementById('mock');
+const mockBadge = document.getElementById('mockbadge');
+const thinkingEl = document.getElementById('thinking');
+const thinkingText = document.getElementById('thinking-text');
+
+fetch('/health').then(r => r.json()).then(h => {
+  const llm = h.llm && h.llm.configured
+    ? `已配置 ${h.llm.via} · ${h.llm.base_url || ''} · ${h.llm.model || ''}`
+    : `未配置。默认 ${ (h.llm && h.llm.base_url) || 'https://api.deepseek.com' } · ${ (h.llm && h.llm.model) || 'deepseek-v4-flash' }。请在启动这个服务的终端里设置 LLM_API_KEY`;
+  const joern = h.joern ? 'Joern 可用' : 'Joern 未安装，数据流会标明 local-def-use';
+  const ck = h.checkpoints || {};
+  document.getElementById('health').innerHTML =
+    `<b>模型接口</b> ${llm} · <b>源码</b> ${h.classes} 个 class · <b>${joern}</b> · ` +
+    `checkpoint IE ${ck.ie ? '在' : '缺'} / Bi ${ck.biencoder ? '在' : '缺'} / Cross ${ck.crossencoder ? '在' : '缺'}`;
+}).catch(() => {
+  document.getElementById('health').textContent = '健康检查失败。确认页面是从这个服务打开的，而不是直接打开文件。';
+});
+
+document.getElementById('modes').addEventListener('click', e => {
+  const btn = e.target.closest('.mode');
+  if (!btn) return;
+  document.querySelectorAll('.mode').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentMode = btn.dataset.mode;
+});
+document.getElementById('examples').addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (chip) qEl.value = chip.textContent;
+});
+
+const BADGE = {
+  exec_error: ['b-exec', '出错'],
+  empty: ['b-empty', '空结果'],
+  timeout: ['b-timeout', '超时'],
+};
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+function showThinking(text) {
+  thinkingText.textContent = text || '模型推理中…';
+  thinkingEl.style.display = 'flex';
+}
+function hideThinking() { thinkingEl.style.display = 'none'; }
+
+function renderPending(ev) {
+  const card = el('div', 'step pending');
+  card.id = 'pending-' + ev.step;
+  const head = el('div', 'step-head');
+  head.appendChild(el('span', 'idx', String(ev.step)));
+  head.appendChild(el('span', 'tname', ev.tool));
+  const running = el('span', 'ms');
+  running.appendChild(el('span', 'dot'));
+  running.appendChild(document.createTextNode('执行中…'));
+  head.appendChild(running);
+  card.appendChild(head);
+  card.appendChild(el('div', 'args', JSON.stringify(ev.args || {})));
+  stepsEl.appendChild(card);
+}
+function renderStep(s) {
+  const pending = document.getElementById('pending-' + s.step);
+  const card = el('div', 'step' + (s.ok ? '' : ' fail'));
+  const head = el('div', 'step-head');
+  head.appendChild(el('span', 'idx', String(s.step)));
+  head.appendChild(el('span', 'tname', s.tool));
+  if (s.ok) head.appendChild(el('span', 'badge b-ok', '成功'));
+  else {
+    const [cls, label] = BADGE[s.error_type] || ['b-exec', s.error_type || '失败'];
+    head.appendChild(el('span', 'badge ' + cls, label));
+  }
+  head.appendChild(el('span', 'ms', (s.latency_ms || 0) + ' ms'));
+  card.appendChild(head);
+  if (s.thought) card.appendChild(el('div', 'thought', s.thought));
+  card.appendChild(el('div', 'args', JSON.stringify(s.args || {})));
+  card.appendChild(el('div', 'obs', s.observation || ''));
+  if (pending) pending.replaceWith(card);
+  else stepsEl.appendChild(card);
+}
+function renderFinal(t) {
+  const box = el('div', 'final');
+  box.appendChild(el('h3', null, '最终答案'));
+  box.appendChild(el('div', 'body', t.final_answer || '(空)'));
+  finalEl.innerHTML = '';
+  finalEl.appendChild(box);
+  const tok = t.total_tokens || {};
+  statsEl.textContent = `${t.step_count} 步 · 失败 ${t.error_count} 次 · ${t.total_ms} ms`
+    + (tok.prompt ? ` · token ${tok.prompt}+${tok.completion}` : '');
+}
+function handle(ev) {
+  if (ev.type === 'meta') {
+    mockBadge.style.display = ev.mock ? 'inline-block' : 'none';
+  } else if (ev.type === 'start') {
+    statusEl.textContent = `运行中 · ${ev.mode}`;
+    showThinking(ev.mode === 'offline' ? '离线样例执行中…' : '模型推理中…');
+  } else if (ev.type === 'tool_start') {
+    hideThinking();
+    renderPending(ev);
+  } else if (ev.type === 'step') {
+    renderStep(ev.step);
+    statusEl.textContent = `运行中 · 已完成 ${ev.step.step} 步`;
+    showThinking('模型推理中…');
+  } else if (ev.type === 'final') {
+    hideThinking();
+    renderFinal(ev.trajectory);
+    statusEl.textContent = '完成';
+    goBtn.disabled = false;
+  } else if (ev.type === 'error') {
+    hideThinking();
+    const box = el('div', 'err-box', ev.message);
+    finalEl.appendChild(box);
+    statusEl.textContent = '出错';
+    goBtn.disabled = false;
+  } else if (ev.type === 'end') {
+    hideThinking();
+    goBtn.disabled = false;
+  }
+}
+async function run() {
+  const question = qEl.value.trim();
+  if (!question) return;
+  stepsEl.innerHTML = '';
+  finalEl.innerHTML = '';
+  statsEl.textContent = '';
+  statusEl.textContent = '连接中…';
+  goBtn.disabled = true;
+  try {
+    const resp = await fetch('/run', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({question, mode: currentMode, max_steps: 8, mock: mockEl.checked}),
+    });
+    if (!resp.ok || !resp.body) throw new Error('HTTP ' + resp.status);
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = '';
+    while (true) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, {stream: true});
+      let idx;
+      while ((idx = buf.indexOf('\n\n')) >= 0) {
+        const chunk = buf.slice(0, idx);
+        buf = buf.slice(idx + 2);
+        const line = chunk.split('\n').find(l => l.startsWith('data: '));
+        if (line) handle(JSON.parse(line.slice(6)));
+      }
+    }
+  } catch (e) {
+    handle({type: 'error', message: e.message});
+  } finally {
+    goBtn.disabled = false;
+  }
+}
+goBtn.addEventListener('click', run);
+qEl.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') run();
+});
+</script>
+</body>
+</html>

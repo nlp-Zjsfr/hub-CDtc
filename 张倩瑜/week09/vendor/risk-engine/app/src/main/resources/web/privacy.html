@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Privacy — Risk Engine</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1 class="brand">
+        <span class="mark" aria-hidden="true">&#9670;</span> RISK ENGINE
+        <span class="eyebrow">privacy notice</span>
+      </h1>
+    </header>
+
+    <main class="prose-wrap">
+      <section class="panel" aria-labelledby="privacy-heading">
+        <h2 class="phead" id="privacy-heading">Privacy</h2>
+        <div class="prose">
+          <p>
+            This site keeps a standard web-server access log of each request.
+            From it, aggregate usage is derived: approximate location (city and
+            country, from the IP address), network operator (ASN), browser and
+            operating-system family, referrer, and the pages and API endpoints
+            used.
+          </p>
+          <p>
+            The IP address itself is not stored. At ingestion it is replaced
+            with a salted one-way hash, so repeat visits can be counted without
+            retaining the address. The site sets no cookies and loads no
+            client-side trackers or third-party analytics.
+          </p>
+          <p>
+            Records are deleted automatically after 90 days. The access log they
+            are derived from is rotated by the web server and kept no longer
+            than 90 days.
+          </p>
+          <p>
+            The portfolio and risk figures shown are a resettable demonstration
+            position, not a record of anyone's holdings.
+          </p>
+          <p>
+            Legal basis: legitimate interest in understanding use of a personal
+            portfolio site. Questions are welcome via an issue on
+            <a
+              href="https://github.com/damianhoward/risk-engine"
+              target="_blank"
+              rel="noopener"
+              >the repository</a
+            >.
+          </p>
+          <p><a href="/">&larr; back to the risk report</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="statusbar">
+      <span class="grow"></span>
+      <span class="sb-item">
+        <a
+          href="https://github.com/damianhoward/risk-engine"
+          target="_blank"
+          rel="noopener"
+        >
+          github.com/damianhoward/risk-engine
+        </a>
+      </span>
+    </footer>
+  </body>
+</html>

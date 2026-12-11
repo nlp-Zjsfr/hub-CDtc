@@ -1,0 +1,43 @@
+// The runnable live risk view: a dependency-free JDK-HttpServer wrapper over :core's
+// RiskReportAssembler. This is the module the deploy pipeline ships (installDist).
+plugins {
+    id 'com.damianhoward.kotlin-conventions'
+    id 'application'
+    id 'com.damianhoward.runtime-image'
+}
+
+group = 'com.damianhoward'
+version = '2.0.1'
+
+application {
+    applicationName = 'risk-engine'
+    mainClass = 'com.damianhoward.riskengine.web.RiskWebServerKt'
+}
+
+dependencies {
+    implementation project(':core')
+
+    testImplementation deps.hamcrest
+    testImplementation deps.playwright
+}
+
+// Downloads the Chromium build RiskViewBrowserTest drives (a no-op when already present).
+// Wired into test so `check` is self-sufficient — no bespoke CI install step.
+tasks.register('installPlaywrightChromium', JavaExec) {
+    classpath = configurations.testRuntimeClasspath
+    mainClass = 'com.microsoft.playwright.CLI'
+    args 'install', '--with-deps', 'chromium'
+}
+
+test.dependsOn installPlaywrightChromium
+
+// Only the process entry point (RiskWebServerKt — main() binds the real port and blocks) is
+// excluded, like a CLI MainKt. The rest of the web layer — routing, request parsing, JSON — is
+// exercised against a loopback HttpServer and counted.
+coverageExcludes = ['**/web/RiskWebServerKt.class']
+
+// The release carries its own runtime (build-conventions' runtime-image), linked from the build's
+// JDK with the convention's module set, which the launcher prefers over the unit's JAVA_HOME.
+runtimeImage {
+    smokePaths = ['/readyz', '/', '/metrics', '/privacy']
+}
