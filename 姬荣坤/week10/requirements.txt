@@ -1,0 +1,6 @@
+# Week10 单工具 ReAct Agent（DeepSeek Search & Fetch）
+#   pip install -r requirements.txt
+openai>=1.40
+requests>=2.31
+fastapi>=0.110
+uvicorn>=0.27

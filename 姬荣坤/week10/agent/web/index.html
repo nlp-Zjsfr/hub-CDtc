@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Web Research Agent</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ───────────────────────── 左侧设置 ───────────────────────── -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">W</div>
+        <div>
+          <h1>Web Research Agent</h1>
+          <p>DeepSeek Search + Fetch · ReAct</p>
+        </div>
+      </div>
+
+      <div id="keyWarning" class="warning hidden"></div>
+
+      <section class="panel">
+        <h2>运行设置</h2>
+
+        <label class="field">
+          <span>模型</span>
+          <select id="modelSelect"></select>
+        </label>
+
+        <label class="field">
+          <span>最大工具调用次数</span>
+          <input id="maxSteps" type="number" min="1" max="12" value="6" />
+        </label>
+
+        <label class="field">
+          <span>搜索结果数上限（count）</span>
+          <input id="countInput" type="number" min="1" max="10" value="5" />
+        </label>
+
+        <label class="field">
+          <span>抓取全文页数上限（fetch_top）</span>
+          <input id="fetchTop" type="number" min="0" max="5" value="1" />
+        </label>
+
+        <button id="clearBtn" class="ghost-btn" type="button">清空对话</button>
+      </section>
+
+      <section class="panel">
+        <h2>工具图例</h2>
+        <div class="legend-item">
+          <span class="proto-badge search">SEARCH</span>
+          <div>
+            <strong>web_search</strong>
+            <small>唯一工具。内部先调用 DeepSeek Search API 搜索，再调用 Fetch API 读取排名靠前网页的 Markdown 全文。</small>
+          </div>
+        </div>
+        <div class="legend-item">
+          <span class="proto-badge fetch">FETCH</span>
+          <div>
+            <strong>读取网页</strong>
+            <small>用户给 URL 时直接读取；搜索结果也可以抓取前 fetch_top 条全文。</small>
+          </div>
+        </div>
+        <div class="legend-item">
+          <span class="proto-badge call">FUNCTION CALLING</span>
+          <div>
+            <strong>原生工具调用</strong>
+            <small>DeepSeek 返回 tool_calls，agent 执行 web_search 后把结果回填。</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel examples">
+        <h2>试试这些</h2>
+        <div id="exampleList"></div>
+      </section>
+
+      <div class="side-foot">
+        FastAPI · NDJSON 流式事件<br />
+        每次发送启动一次独立的 ReAct 研究循环。
+      </div>
+    </aside>
+
+    <!-- ───────────────────────── 右侧对话 ───────────────────────── -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h2 id="convTitle">新任务</h2>
+          <p id="convSub">输入需要联网的问题，观察 Agent 搜索与阅读网页</p>
+        </div>
+        <div class="topbar-right">
+          <span id="statusPill" class="status idle">
+            <span class="status-dot"></span>
+            <span id="statusText">就绪</span>
+          </span>
+          <span id="modelBadge" class="model-badge">deepseek-flash</span>
+        </div>
+      </header>
+
+      <div id="messages" class="messages" aria-live="polite">
+        <section id="welcome" class="welcome">
+          <div class="welcome-icon">▶</div>
+          <h2>问一个需要联网的问题，看 Agent 搜索、抓取、再回答</h2>
+          <p>
+            它只有一个工具 <code>web_search</code>：内部使用 DeepSeek Search API 搜索，
+            再用 Fetch API 读取网页正文。每一轮的思考、工具参数、搜索结果、抓取到的正文、
+            以及最终带来源的回答都会实时显示在右侧。
+          </p>
+          <div class="welcome-cards">
+            <div>
+              <span class="proto-badge search">SEARCH</span>
+              <span class="proto-badge fetch">FETCH</span>
+              <strong>唯一工具 · web_search</strong>
+              <p>搜索网页并读取全文；返回标题、URL、摘要、发布时间和相关度，网页正文是 Markdown。</p>
+            </div>
+            <div>
+              <span class="proto-badge call">FUNCTION CALLING</span>
+              <strong>ReAct 循环</strong>
+              <p>模型决定是否调用、调用几次；工具结果回填后继续思考，最后用中文回答并列出“来源”。</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <form id="composer" class="composer">
+        <div class="composer-box">
+          <textarea id="input" rows="2"
+            placeholder="输入需要联网的问题，例如：DeepSeek V4.1 Flash 最近有什么更新？"></textarea>
+          <button id="sendBtn" type="submit" class="send-btn">
+            <span class="send-label">发送</span>
+            <span class="send-spinner hidden"></span>
+          </button>
+        </div>
+        <div class="composer-foot">
+          <span>Enter 发送 · Shift+Enter 换行</span>
+          <span id="hint">搜索结果与网页正文会实时显示</span>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
