@@ -1,0 +1,11 @@
+openai>=1.40.0
+requests>=2.31.0
+mcp>=1.2.0
+fastapi>=0.110.0
+uvicorn>=0.27.0
+
+# 说明：
+#   · 工具层只用标准库 + requests（HTML 提取用 html.parser 手写，不引入 bs4/lxml）；
+#   · 模型调用只用 openai 的 OpenAI 兼容接口，换服务商改环境变量即可；
+#   · mcp 仅 --mode mcp 需要，不装不影响 function_call / cli 两种模式；
+#   · fastapi / uvicorn 仅 Web 演示台（service/）需要，命令行跑 main.py 用不到。
