@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>联网调研 Agent · 演示台</title>
+<style>
+  /* ============================================================
+     配色与基础：偏深色的「观察台」风格，让轨迹本身成为视觉主体
+     ============================================================ */
+  :root{
+    --bg:#0a0e16;
+    --bg-soft:#0f1622;
+    --panel:#121a28;
+    --panel-2:#16202f;
+    --line:#22304a;
+    --line-soft:#1a2436;
+    --text:#e6edf7;
+    --muted:#8b9cb5;
+    --dim:#5f6f88;
+    --accent:#4db8ff;
+    --accent-2:#7c8cff;
+    --ok:#3ddc97;
+    --warn:#f5c451;
+    --err:#ff6b81;
+    --code:#0a1018;
+    --radius:14px;
+    --mono:"JetBrains Mono","Cascadia Code",Consolas,"SFMono-Regular",Menlo,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;font-family:var(--sans);color:var(--text);background:var(--bg);
+    background-image:
+      radial-gradient(1100px 500px at 12% -8%, rgba(77,184,255,.10), transparent 60%),
+      radial-gradient(900px 480px at 92% 0%, rgba(124,140,255,.09), transparent 55%);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  ::-webkit-scrollbar{width:10px;height:10px;}
+  ::-webkit-scrollbar-thumb{background:#22304a;border-radius:6px;border:2px solid var(--bg);}
+  ::-webkit-scrollbar-track{background:transparent;}
+
+  /* ============================ 顶栏 ============================ */
+  header{
+    position:sticky;top:0;z-index:20;
+    display:flex;align-items:center;gap:16px;
+    padding:14px 24px;
+    background:rgba(10,14,22,.82);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .brand{display:flex;align-items:center;gap:12px;min-width:0;}
+  .logo{
+    width:34px;height:34px;border-radius:10px;flex:none;
+    background:linear-gradient(140deg,var(--accent),var(--accent-2));
+    display:grid;place-items:center;font-size:17px;
+    box-shadow:0 6px 20px rgba(77,184,255,.28);
+  }
+  .brand h1{font-size:15.5px;margin:0;font-weight:650;letter-spacing:.2px;white-space:nowrap;}
+  .brand .sub{font-size:11.5px;color:var(--dim);margin-top:2px;white-space:nowrap;}
+  .top-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;}
+
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:11.5px;color:var(--muted);
+    background:var(--panel);border:1px solid var(--line);
+    padding:5px 10px;border-radius:999px;font-family:var(--mono);
+    white-space:nowrap;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--dim);flex:none;}
+  .dot.ok{background:var(--ok);box-shadow:0 0 8px var(--ok);}
+  .dot.err{background:var(--err);box-shadow:0 0 8px var(--err);}
+
+  /* ============================ 布局 ============================ */
+  .layout{
+    display:grid;grid-template-columns:minmax(0,1fr) 320px;
+    gap:18px;max-width:1400px;margin:0 auto;padding:18px 24px 40px;
+    align-items:start;
+  }
+  @media (max-width:1020px){ .layout{grid-template-columns:1fr;} }
+
+  .col-main{display:flex;flex-direction:column;gap:16px;min-width:0;}
+
+  .card{
+    background:linear-gradient(180deg,var(--panel),var(--bg-soft));
+    border:1px solid var(--line-soft);border-radius:var(--radius);
+  }
+
+  /* ============================ 提问区 ============================ */
+  .composer{padding:16px 16px 14px;}
+  .composer textarea{
+    width:100%;min-height:64px;max-height:220px;resize:vertical;
+    background:var(--code);color:var(--text);
+    border:1px solid var(--line);border-radius:11px;
+    padding:12px 14px;font-family:var(--sans);font-size:14.5px;line-height:1.6;
+    outline:none;transition:border-color .15s,box-shadow .15s;
+  }
+  .composer textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(77,184,255,.12);}
+  .composer textarea::placeholder{color:var(--dim);}
+
+  .controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;}
+
+  /* 分段选择器 */
+  .seg{display:inline-flex;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;}
+  .seg button{
+    appearance:none;border:0;background:transparent;color:var(--muted);
+    font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:7px;
+    cursor:pointer;transition:.15s;white-space:nowrap;
+  }
+  .seg button:hover{color:var(--text);}
+  .seg button.active{background:linear-gradient(140deg,var(--accent),var(--accent-2));color:#04121f;font-weight:700;}
+
+  .field{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);font-family:var(--mono);}
+  .field input[type=number]{
+    width:56px;background:var(--code);border:1px solid var(--line);border-radius:8px;
+    color:var(--text);padding:6px 8px;font-family:var(--mono);font-size:12px;outline:none;
+  }
+  .switch{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);font-family:var(--mono);cursor:pointer;user-select:none;}
+  .switch input{appearance:none;width:34px;height:19px;border-radius:999px;background:#22304a;position:relative;cursor:pointer;transition:.18s;outline:none;}
+  .switch input::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#8b9cb5;transition:.18s;}
+  .switch input:checked{background:linear-gradient(140deg,var(--accent),var(--accent-2));}
+  .switch input:checked::after{left:17px;background:#04121f;}
+
+  .btn-primary{
+    margin-left:auto;appearance:none;border:0;cursor:pointer;
+    background:linear-gradient(140deg,var(--accent),var(--accent-2));
+    color:#04121f;font-weight:700;font-size:13.5px;
+    padding:10px 22px;border-radius:10px;transition:.15s;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px);}
+  .btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none;filter:none;}
+  .btn-ghost{
+    appearance:none;cursor:pointer;background:var(--panel-2);border:1px solid var(--line);
+    color:var(--muted);font-size:12.5px;padding:9px 14px;border-radius:10px;transition:.15s;font-family:var(--sans);
+  }
+  .btn-ghost:hover{color:var(--text);border-color:var(--accent);}
+
+  .examples{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;}
+  .chip{
+    font-size:12px;color:var(--muted);background:var(--code);
+    border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;transition:.15s;
+  }
+  .chip:hover{color:var(--accent);border-color:var(--accent);background:rgba(77,184,255,.07);}
+
+  /* ============================ 轨迹 ============================ */
+  .stream{display:flex;flex-direction:column;gap:14px;}
+  .stream:empty{display:none;}
+
+  .sec-title{
+    font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--dim);
+    font-family:var(--mono);margin:2px 2px 0;
+  }
+
+  /* 用户气泡 */
+  .msg-user{display:flex;justify-content:flex-end;}
+  .msg-user .bubble{
+    max-width:82%;background:linear-gradient(140deg,rgba(77,184,255,.16),rgba(124,140,255,.13));
+    border:1px solid rgba(77,184,255,.3);border-radius:14px 14px 4px 14px;
+    padding:11px 15px;font-size:14.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word;
+  }
+
+  /* 运行头 */
+  .run-head{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:9px 13px;border:1px dashed var(--line);border-radius:10px;
+    font-family:var(--mono);font-size:11.5px;color:var(--muted);background:rgba(18,26,40,.5);
+  }
+  .run-head .k{color:var(--dim);}
+  .run-head b{color:var(--accent);font-weight:600;}
+
+  /* 步骤卡 */
+  .step{
+    border:1px solid var(--line-soft);border-left:3px solid var(--accent);
+    border-radius:11px;background:var(--panel);overflow:hidden;
+    animation:slideIn .28s ease both;
+  }
+  @keyframes slideIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  .step.bad{border-left-color:var(--err);}
+
+  .step-head{
+    display:flex;align-items:center;gap:10px;padding:9px 13px;
+    border-bottom:1px solid var(--line-soft);background:rgba(22,32,47,.5);flex-wrap:wrap;
+  }
+  .step-no{
+    font-family:var(--mono);font-size:11px;font-weight:700;
+    background:var(--panel-2);border:1px solid var(--line);color:var(--muted);
+    padding:2px 8px;border-radius:6px;
+  }
+  .tool-name{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--accent);}
+  .step-meta{margin-left:auto;display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;color:var(--dim);}
+  .badge{
+    font-family:var(--mono);font-size:10.5px;padding:2px 8px;border-radius:6px;font-weight:600;
+  }
+  .badge.ok{background:rgba(61,220,151,.14);color:var(--ok);border:1px solid rgba(61,220,151,.35);}
+  .badge.err{background:rgba(255,107,129,.14);color:var(--err);border:1px solid rgba(255,107,129,.35);}
+  .badge.run{background:rgba(77,184,255,.14);color:var(--accent);border:1px solid rgba(77,184,255,.35);}
+
+  .step-body{padding:11px 13px;display:flex;flex-direction:column;gap:10px;}
+  .lbl{font-size:10.5px;letter-spacing:.8px;color:var(--dim);font-family:var(--mono);text-transform:uppercase;margin-bottom:4px;}
+  .thought{font-size:13.5px;line-height:1.65;color:#cbd6e6;white-space:pre-wrap;word-break:break-word;}
+
+  .args{
+    font-family:var(--mono);font-size:12px;color:#a9d6ff;
+    background:var(--code);border:1px solid var(--line-soft);border-radius:8px;
+    padding:8px 11px;white-space:pre-wrap;word-break:break-word;line-height:1.55;
+  }
+  .obs{
+    font-family:var(--mono);font-size:12px;line-height:1.65;color:#9fb2c9;
+    background:var(--code);border:1px solid var(--line-soft);border-radius:8px;
+    padding:9px 11px;white-space:pre-wrap;word-break:break-word;
+    max-height:210px;overflow:auto;
+  }
+  .obs.folded{max-height:78px;overflow:hidden;position:relative;}
+  .obs.folded::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:linear-gradient(transparent,var(--code));}
+  .obs a{color:#7fc7ff;word-break:break-all;}
+  .fold{
+    align-self:flex-start;font-size:11.5px;color:var(--muted);background:var(--panel-2);
+    border:1px solid var(--line);border-radius:7px;padding:3px 10px;cursor:pointer;font-family:var(--mono);
+  }
+  .fold:hover{color:var(--accent);border-color:var(--accent);}
+
+  /* 等待中的步骤 */
+  .step.pending{border-left-color:var(--warn);}
+  .spinner{
+    width:11px;height:11px;border:2px solid rgba(255,255,255,.2);border-top-color:var(--warn);
+    border-radius:50%;animation:spin .7s linear infinite;display:inline-block;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* 答案卡 */
+  .answer{
+    border:1px solid rgba(61,220,151,.3);border-radius:12px;overflow:hidden;
+    background:linear-gradient(180deg,rgba(61,220,151,.06),var(--panel));
+    animation:slideIn .3s ease both;
+  }
+  .answer-head{
+    display:flex;align-items:center;gap:9px;padding:10px 14px;
+    border-bottom:1px solid rgba(61,220,151,.18);font-size:12.5px;font-weight:650;color:var(--ok);
+  }
+  .answer-body{padding:14px 16px;font-size:14px;line-height:1.75;color:#dbe6f5;word-break:break-word;}
+  .answer-body h4{margin:14px 0 6px;font-size:13.5px;color:var(--accent);}
+  .answer-body h4:first-child{margin-top:0;}
+  .answer-body p{margin:0 0 9px;}
+  .answer-body ul{margin:0 0 9px;padding-left:20px;}
+  .answer-body li{margin:3px 0;}
+  .answer-body code{font-family:var(--mono);font-size:12.5px;background:var(--code);border:1px solid var(--line-soft);border-radius:5px;padding:1px 5px;color:#a9d6ff;}
+  .answer-body pre.code{font-family:var(--mono);font-size:12px;background:var(--code);border:1px solid var(--line-soft);border-radius:8px;padding:10px 12px;overflow:auto;margin:0 0 10px;line-height:1.6;color:#9fb2c9;}
+
+  .stats{
+    display:flex;flex-wrap:wrap;gap:8px;margin-top:2px;
+  }
+  .stat{
+    font-family:var(--mono);font-size:11px;color:var(--muted);
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:8px;padding:6px 11px;
+  }
+  .stat b{color:var(--text);font-weight:600;}
+  .stat.bad b{color:var(--err);}
+
+  /* 错误卡 */
+  .errbox{
+    border:1px solid rgba(255,107,129,.4);background:rgba(255,107,129,.07);
+    border-radius:11px;padding:12px 14px;font-size:13.5px;color:#ffc2cb;line-height:1.65;
+    animation:slideIn .28s ease both;word-break:break-word;
+  }
+  .errbox b{color:var(--err);}
+
+  /* 空状态 */
+  .empty-state{
+    text-align:center;padding:52px 20px;color:var(--dim);
+  }
+  .empty-state .big{font-size:40px;margin-bottom:12px;opacity:.55;}
+  .empty-state .t{font-size:15px;color:var(--muted);margin-bottom:6px;}
+  .empty-state .d{font-size:12.5px;line-height:1.8;}
+
+  /* ============================ 侧栏 ============================ */
+  .side{display:flex;flex-direction:column;gap:14px;position:sticky;top:76px;}
+  @media (max-width:1020px){ .side{position:static;} }
+  .side-card{padding:14px;}
+  .side-card h3{
+    margin:0 0 11px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;
+    color:var(--dim);font-family:var(--mono);font-weight:600;
+    display:flex;align-items:center;gap:7px;
+  }
+  .side-card h3 .n{
+    background:var(--panel-2);border:1px solid var(--line);color:var(--muted);
+    font-size:10px;padding:1px 6px;border-radius:5px;
+  }
+
+  .tool-item{border:1px solid var(--line-soft);border-radius:9px;margin-bottom:8px;overflow:hidden;background:var(--bg-soft);}
+  .tool-item:last-child{margin-bottom:0;}
+  .tool-item .th{
+    display:flex;align-items:center;gap:8px;padding:9px 11px;cursor:pointer;transition:.15s;
+  }
+  .tool-item .th:hover{background:var(--panel-2);}
+  .tool-item .tn{font-family:var(--mono);font-size:12.5px;color:var(--accent);font-weight:600;}
+  .tool-item .arrow{margin-left:auto;color:var(--dim);font-size:11px;transition:.2s;}
+  .tool-item.open .arrow{transform:rotate(90deg);}
+  .tool-item .td{display:none;padding:0 11px 11px;border-top:1px solid var(--line-soft);}
+  .tool-item.open .td{display:block;}
+  .tool-item .td p{margin:9px 0 8px;font-size:12px;line-height:1.7;color:var(--muted);white-space:pre-wrap;}
+  .param{display:flex;gap:8px;font-family:var(--mono);font-size:11px;margin:5px 0;line-height:1.5;}
+  .param .pn{color:#a9d6ff;flex:none;}
+  .param .req{color:var(--warn);flex:none;}
+  .param .pd{color:var(--dim);}
+
+  .tip{font-size:12px;line-height:1.75;color:var(--muted);}
+  .tip code{font-family:var(--mono);font-size:11px;background:var(--code);border:1px solid var(--line-soft);border-radius:5px;padding:1px 5px;color:#a9d6ff;}
+  .tip .row{display:flex;gap:8px;margin:6px 0;}
+  .tip .row .ic{color:var(--accent);flex:none;}
+
+  .warnbar{
+    margin-bottom:12px;padding:10px 12px;border-radius:9px;
+    background:rgba(245,196,81,.1);border:1px solid rgba(245,196,81,.35);
+    color:#ffd98a;font-size:12.5px;line-height:1.65;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">&#128269;</div>
+    <div>
+      <h1>联网调研 Agent</h1>
+      <div class="sub">先搜 &rarr; 再读 &rarr; 必要时算 &rarr; 带来源回答</div>
+    </div>
+  </div>
+  <div class="top-right">
+    <span class="pill" id="pill-llm"><span class="dot" id="dot-llm"></span><span id="txt-llm">检测中…</span></span>
+    <span class="pill" id="pill-model">model: —</span>
+    <span class="pill" id="pill-mode">mode: function_call</span>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- ==================== 主区 ==================== -->
+  <div class="col-main">
+    <div class="card composer">
+      <textarea id="q" placeholder="问一个需要查实时信息的问题，例如：DeepSeek 最近发布了什么模型？"></textarea>
+
+      <div class="controls">
+        <div class="seg" id="seg-mode"></div>
+
+        <label class="field">最大步数
+          <input type="number" id="max-steps" value="8" min="1" max="20" />
+        </label>
+
+        <label class="switch" title="离线模式：工具回放录制好的真实响应，不发起网页请求">
+          <input type="checkbox" id="mock" /> 离线样例
+        </label>
+
+        <button class="btn-ghost" id="btn-clear">清空</button>
+        <button class="btn-primary" id="btn-send">开始调研 <span>&#9654;</span></button>
+      </div>
+
+      <div class="examples" id="examples"></div>
+    </div>
+
+    <div class="sec-title" id="stream-title" style="display:none;">执行轨迹</div>
+    <div class="stream" id="stream"></div>
+
+    <div class="empty-state" id="empty-state">
+      <div class="big">&#128225;</div>
+      <div class="t">输入问题，看它一步步把答案查出来</div>
+      <div class="d">
+        轨迹里会展开每一步「模型想了什么 &rarr; 调了什么工具 &rarr; 拿回什么观察」。<br />
+        失败步骤会标红并给出失败类型（exec_error / empty / timeout），可以看到它如何改道重试。
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 侧栏 ==================== -->
+  <div class="side">
+    <div class="card side-card" id="llm-warn" style="display:none;">
+      <div class="warnbar" id="llm-warn-text"></div>
+    </div>
+
+    <div class="card side-card">
+      <h3>可用工具 <span class="n" id="tool-count">0</span></h3>
+      <div id="tools"></div>
+    </div>
+
+    <div class="card side-card">
+      <h3>关于三种接入方式</h3>
+      <div class="tip">
+        <div class="row"><span class="ic">&#9679;</span><span><b>Function Call</b>：schema 交给模型，返回结构化调用，最快最稳。</span></div>
+        <div class="row"><span class="ic">&#9679;</span><span><b>CLI</b>：只给一个 <code>run_cli</code>，模型自己拼命令；靠子命令白名单守安全边界。</span></div>
+        <div class="row"><span class="ic">&#9679;</span><span><b>MCP</b>：工具由独立进程经协议声明，与 Agent 解耦。</span></div>
+        <div class="row"><span class="ic">&#9873;</span><span>同一个问题换模式再跑一次，能直观看到「同一套工具、不同接法」的差别。</span></div>
+      </div>
+    </div>
+
+    <div class="card side-card">
+      <h3>离线样例</h3>
+      <div class="tip">
+        勾选「离线样例」后，工具改为回放
+        <code>tools/fixtures.json</code> 里录制的真实响应，不发起网页请求；
+        模型调用仍需联网。教室网络不稳时用它可以稳定演示流程。
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================================================================
+   工具函数：转义 + 「轻量 Markdown」渲染
+   —— 先转义再加工，保证模型返回的任何 HTML 都不会被当标签执行
+   ================================================================ */
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => (
+    {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]
+  ));
+}
+
+function mdToHtml(src){
+  const codes = [];
+  // 1) 先摘出围栏代码块，避免后续行处理把它拆散
+  let s = String(src || "").replace(/```[a-zA-Z0-9]*\n?([\s\S]*?)```/g, (m, code) => {
+    codes.push(code.replace(/\n$/, ""));
+    return "\u0000C" + (codes.length - 1) + "\u0000";
+  });
+
+  s = esc(s);
+  s = s.replace(/^#{1,6}\s+(.*)$/gm, "<h4>$1</h4>");
+  s = s.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+  // markdown 链接
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
+    '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  // 裸链接（前导是行首/空白/左括号，避免匹配到已经生成的 href="..."）
+  s = s.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g,
+    '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>');
+
+  // 2) 行级处理：列表 / 标题 / 代码占位 / 段落
+  const lines = s.split("\n");
+  const out = [];
+  let inList = false;
+  const closeList = () => { if (inList){ out.push("</ul>"); inList = false; } };
+
+  for (const raw of lines){
+    const t = raw.trim();
+    if (!t){ closeList(); continue; }
+    if (/^\u0000C\d+\u0000$/.test(t)){ closeList(); out.push(t); continue; }
+    if (/^<h4>/.test(t)){ closeList(); out.push(t); continue; }
+    const li = t.match(/^(?:[-*]|\d+\.)\s+(.*)$/);
+    if (li){ if (!inList){ out.push("<ul>"); inList = true; } out.push("<li>" + li[1] + "</li>"); continue; }
+    closeList();
+    out.push("<p>" + t + "</p>");
+  }
+  closeList();
+  s = out.join("");
+
+  // 3) 还原代码块（内容此时才转义）
+  s = s.replace(/\u0000C(\d+)\u0000/g, (m, i) => '<pre class="code">' + esc(codes[+i]) + "</pre>");
+  return s;
+}
+
+/* 观察文本：保留换行、把 URL 变成可点链接 */
+function obsToHtml(text){
+  let s = esc(text);
+  s = s.replace(/(https?:\/\/[^\s<)]+)/g,
+    '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+  return s;
+}
+
+const $ = (id) => document.getElementById(id);
+const stream = $("stream");
+const emptyState = $("empty-state");
+
+let META = null;
+let mode = "function_call";
+let running = false;
+let es = null;
+let stepCount = 0;
+let pendingEl = null;
+
+/* ================================================================
+   初始化：拉取元信息，渲染模式选择器 / 示例 / 工具清单
+   ================================================================ */
+async function init(){
+  try{
+    const r = await fetch("/api/meta");
+    META = await r.json();
+  }catch(e){
+    META = null;
+    renderLlmWarn("无法连接后端服务：请确认已启动 uvicorn service.app:app。");
+  }
+
+  if (META){
+    // 模型配置状态
+    const ok = META.llm_configured;
+    $("dot-llm").className = "dot " + (ok ? "ok" : "err");
+    $("txt-llm").textContent = ok ? "模型已配置" : "缺少 API Key";
+    $("pill-model").textContent = "model: " + META.model;
+    if (!ok){
+      renderLlmWarn(
+        "未检测到 <b>LLM_API_KEY</b>。请在启动服务前设置环境变量 " +
+        "（<code>LLM_API_KEY</code> 或 <code>DEEPSEEK_API_KEY</code>），再重启服务。"
+      );
+    }
+
+    // 模式分段选择器
+    const seg = $("seg-mode");
+    seg.innerHTML = "";
+    META.modes.forEach((m, i) => {
+      const b = document.createElement("button");
+      b.textContent = m.label;
+      b.title = m.hint;
+      b.className = (m.id === mode) ? "active" : "";
+      b.onclick = () => {
+        mode = m.id;
+        [...seg.children].forEach(c => c.classList.remove("active"));
+        b.classList.add("active");
+        $("pill-mode").textContent = "mode: " + mode;
+      };
+      seg.appendChild(b);
+      if (i === 0) $("pill-mode").textContent = "mode: " + m.id;
+    });
+
+    // 工具清单
+    renderTools(META.tools || []);
+  }
+
+  renderExamples();
+}
+
+function renderLlmWarn(html){
+  $("llm-warn").style.display = "block";
+  $("llm-warn-text").innerHTML = html;
+}
+
+function renderTools(tools){
+  $("tool-count").textContent = tools.length;
+  const box = $("tools");
+  box.innerHTML = "";
+  tools.forEach(t => {
+    const item = document.createElement("div");
+    item.className = "tool-item";
+
+    const head = document.createElement("div");
+    head.className = "th";
+    head.innerHTML = '<span class="tn">' + esc(t.name) + "</span>" +
+                     '<span class="arrow">&#9654;</span>';
+    head.onclick = () => item.classList.toggle("open");
+    item.appendChild(head);
+
+    const body = document.createElement("div");
+    body.className = "td";
+    let html = "<p>" + esc(t.description || "") + "</p>";
+    const params = t.params || {};
+    const req = t.required || [];
+    Object.keys(params).forEach(k => {
+      const p = params[k] || {};
+      html += '<div class="param"><span class="pn">' + esc(k) + "</span>" +
+              (req.includes(k) ? '<span class="req">必填</span>' : "") +
+              '<span class="pd">' + esc(p.description || "") + "</span></div>";
+    });
+    body.innerHTML = html;
+    item.appendChild(body);
+    box.appendChild(item);
+  });
+}
+
+const EXAMPLES = [
+  "DeepSeek 最近发布了什么模型？",
+  "帮我查一下上海今天的天气",
+  "今天距离 2026 年元旦还有多少天？顺便算一下占比",
+  "特斯拉最新一个季度的交付量是多少",
+  "用一句话概括最近一周 AI 圈的大事",
+];
+
+function renderExamples(){
+  const box = $("examples");
+  box.innerHTML = "";
+  EXAMPLES.forEach(q => {
+    const c = document.createElement("span");
+    c.className = "chip";
+    c.textContent = q;
+    c.onclick = () => { $("q").value = q; $("q").focus(); };
+    box.appendChild(c);
+  });
+}
+
+/* ================================================================
+   渲染轨迹事件
+   ================================================================ */
+function ensureStreamVisible(){
+  emptyState.style.display = "none";
+  $("stream-title").style.display = "block";
+}
+
+function addUserBubble(text){
+  const wrap = document.createElement("div");
+  wrap.className = "msg-user";
+  wrap.innerHTML = '<div class="bubble">' + esc(text) + "</div>";
+  stream.appendChild(wrap);
+}
+
+function addRunHead(ev){
+  const d = document.createElement("div");
+  d.className = "run-head";
+  d.innerHTML =
+    '<span class="k">mode</span><b>' + esc(ev.mode) + "</b>" +
+    '<span class="k">tools</span><span>' + esc((ev.tools || []).join(", ")) + "</span>" +
+    '<span class="k">question</span><span>' + esc(ev.question || "") + "</span>";
+  stream.appendChild(d);
+}
+
+/* tool_start：先落一张「进行中」的卡片，等 step 事件到了再补全 */
+function addPending(ev){
+  const el = document.createElement("div");
+  el.className = "step pending";
+  el.innerHTML =
+    '<div class="step-head">' +
+      '<span class="step-no">STEP ' + ev.step + "</span>" +
+      '<span class="tool-name">' + esc(ev.tool) + "</span>" +
+      '<span class="step-meta"><span class="spinner"></span>执行中…</span>' +
+    "</div>" +
+    '<div class="step-body">' +
+      '<div><div class="lbl">调用参数</div><div class="args">' +
+        esc(JSON.stringify(ev.args || {}, null, 2)) + "</div></div>" +
+    "</div>";
+  stream.appendChild(el);
+  pendingEl = el;
+  scrollDown();
+  return el;
+}
+
+function fillPending(step){
+  const el = pendingEl || addPending({step: step.step, tool: step.tool, args: step.args});
+  pendingEl = null;
+  el.classList.remove("pending");
+  el.classList.toggle("bad", !step.ok);
+
+  const badge = step.ok
+    ? '<span class="badge ok">OK</span>'
+    : '<span class="badge err">' + esc(step.error_type || "error") + "</span>";
+  const meta = step.latency_ms != null ? step.latency_ms + " ms" : "";
+
+  el.innerHTML =
+    '<div class="step-head">' +
+      '<span class="step-no">STEP ' + step.step + "</span>" +
+      '<span class="tool-name">' + esc(step.tool) + "</span>" +
+      badge +
+      '<span class="step-meta">' + esc(meta) + "</span>" +
+    "</div>" +
+    '<div class="step-body">' +
+      (step.thought ? '<div><div class="lbl">模型思考</div><div class="thought">' + esc(step.thought) + "</div></div>" : "") +
+      '<div><div class="lbl">调用参数</div><div class="args">' + esc(JSON.stringify(step.args || {}, null, 2)) + "</div></div>" +
+      '<div><div class="lbl">观察结果</div>' +
+        '<div class="obs folded">' + obsToHtml(step.observation || "") + "</div>" +
+      "</div>" +
+      '<button class="fold">展开全文</button>' +
+    "</div>";
+
+  const obs = el.querySelector(".obs");
+  const btn = el.querySelector(".fold");
+  if (obs.scrollHeight <= 84){ btn.style.display = "none"; obs.classList.remove("folded"); }
+  btn.onclick = () => {
+    const folded = obs.classList.toggle("folded");
+    btn.textContent = folded ? "展开全文" : "收起";
+  };
+  scrollDown();
+}
+
+function addAnswer(t){
+  const tokens = t.total_tokens || {};
+  const tokStr = "prompt " + (tokens.prompt || 0) + " / completion " + (tokens.completion || 0);
+
+  const el = document.createElement("div");
+  el.className = "answer";
+  el.innerHTML =
+    '<div class="answer-head">&#10004; 最终回答</div>' +
+    '<div class="answer-body">' + mdToHtml(t.final_answer || "（模型没有给出回答）") + "</div>";
+  stream.appendChild(el);
+
+  const st = document.createElement("div");
+  st.className = "stats";
+  st.innerHTML =
+    '<span class="stat">模式 <b>' + esc(t.mode) + "</b></span>" +
+    '<span class="stat">工具步数 <b>' + t.step_count + "</b></span>" +
+    '<span class="stat' + (t.error_count ? " bad" : "") + '">失败 <b>' + t.error_count + "</b></span>" +
+    '<span class="stat">耗时 <b>' + t.total_ms + " ms</b></span>" +
+    '<span class="stat">tokens <b>' + esc(tokStr) + "</b></span>" +
+    '<span class="stat">用过 <b>' + esc((t.used_tools || []).join(", ") || "—") + "</b></span>";
+  stream.appendChild(st);
+  scrollDown();
+}
+
+function addError(message){
+  const el = document.createElement("div");
+  el.className = "errbox";
+  el.innerHTML = "<b>出错了：</b>" + esc(message);
+  stream.appendChild(el);
+  scrollDown();
+}
+
+function scrollDown(){
+  window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+}
+
+/* ================================================================
+   发起一次问答（SSE 流式接收）
+   ================================================================ */
+function setRunning(on){
+  running = on;
+  $("btn-send").disabled = on;
+  $("btn-send").innerHTML = on
+    ? '<span class="spinner"></span>调研中…'
+    : '开始调研 <span>&#9654;</span>';
+}
+
+function send(){
+  if (running) return;
+  const q = $("q").value.trim();
+  if (!q){ $("q").focus(); return; }
+
+  ensureStreamVisible();
+  addUserBubble(q);
+  stepCount = 0;
+  setRunning(true);
+
+  const params = new URLSearchParams({
+    question: q,
+    mode: mode,
+    max_steps: $("max-steps").value || "8",
+    mock: $("mock").checked ? "true" : "false",
+  });
+
+  let finalized = false;
+  es = new EventSource("/api/ask?" + params.toString());
+
+  es.onmessage = (e) => {
+    let ev;
+    try { ev = JSON.parse(e.data); } catch(_){ return; }
+
+    if (ev.type === "start") addRunHead(ev);
+    else if (ev.type === "tool_start") addPending(ev);
+    else if (ev.type === "step") fillPending(ev.step);
+    else if (ev.type === "final"){ finalized = true; pendingEl = null; addAnswer(ev.trajectory); }
+    else if (ev.type === "error"){ finalized = true; addError(ev.message); }
+  };
+
+  es.onerror = () => {
+    // 正常结束时服务端会关闭连接，EventSource 同样触发 onerror——
+    // 所以只有「还没来得及收到 final/error」才算真的断线。
+    if (!finalized) addError("连接中断：服务端未返回完整轨迹（可能进程已退出）。");
+    es.close(); es = null;
+    setRunning(false);
+  };
+}
+
+/* ================================================================
+   事件绑定
+   ================================================================ */
+$("btn-send").onclick = send;
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)){ e.preventDefault(); send(); }
+});
+$("q").addEventListener("keydown", (e) => {
+  // 单回车提交更顺手：Shift+Enter 换行
+  if (e.key === "Enter" && !e.shiftKey && !e.ctrlKey && !e.metaKey){
+    e.preventDefault(); send();
+  }
+});
+$("btn-clear").onclick = () => {
+  if (es){ es.close(); es = null; setRunning(false); }
+  stream.innerHTML = "";
+  emptyState.style.display = "block";
+  $("stream-title").style.display = "none";
+  pendingEl = null;
+};
+
+init();
+</script>
+</body>
+</html>
