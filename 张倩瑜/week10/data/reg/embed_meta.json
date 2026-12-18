@@ -1,0 +1,8 @@
+{
+  "model": "Qwen3-Embedding-0.6B",
+  "dim": 1024,
+  "count": 1259,
+  "normalized": true,
+  "metric": "inner_product",
+  "describe": "Qwen3-Embedding-0.6B dim=1024 device=cuda metric=inner_product"
+}
