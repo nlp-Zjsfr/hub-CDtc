@@ -1,0 +1,69 @@
+[
+  {
+    "id": "ccf",
+    "query": "off-balance sheet credit conversion factors",
+    "expect_source": "cre20",
+    "expect_para": "20.94",
+    "phrase": "credit conversion factors"
+  },
+  {
+    "id": "ccf-zh",
+    "query": "表外项目的信用转换系数",
+    "expect_source": "cre20",
+    "expect_para": "20.94",
+    "phrase": "credit conversion factors"
+  },
+  {
+    "id": "pd-floor",
+    "query": "minimum PD input into the risk weight formula 0.05%",
+    "expect_source": "cre32_2023",
+    "expect_para": "32.4",
+    "phrase": "0.05%"
+  },
+  {
+    "id": "es",
+    "query": "expected shortfall confidence level percentile",
+    "family": "market_ima",
+    "expect_source": "mar33",
+    "expect_para": "33.3",
+    "phrase": "97.5th percentile"
+  },
+  {
+    "id": "sbm",
+    "query": "delta vega and curvature sensitivities",
+    "family": "market_sa",
+    "expect_source": "mar21",
+    "expect_para": "21.1",
+    "phrase": "delta, vega and curvature"
+  },
+  {
+    "id": "osfi-basel",
+    "query": "This chapter is drawn from the Basel framework",
+    "regulator": "OSFI",
+    "expect_source": "osfi_car4",
+    "phrase": "drawn from the Basel"
+  },
+  {
+    "id": "ccr",
+    "query": "counterparty credit risk definition bilateral",
+    "family": "credit_ccr",
+    "expect_source": "cre50",
+    "expect_para": "50.1",
+    "phrase": "Counterparty credit risk (CCR)"
+  },
+  {
+    "id": "ima-var",
+    "query": "default risk value-at-risk model IMA",
+    "family": "market_ima",
+    "expect_source": "mar33",
+    "expect_para": "33.20",
+    "phrase": "value-at-risk (VaR) model"
+  },
+  {
+    "id": "sa-three",
+    "query": "standardised approach capital requirement simple sum of three components",
+    "expect_source": "mar20",
+    "expect_para": "20.4",
+    "phrase": "residual risk add-on"
+  }
+]

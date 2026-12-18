@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>信用风险 / 市场风险 · 检索与关系图</title>
+  <style>
+    :root {
+      --ink: #1c2430;
+      --muted: #5c6b7a;
+      --line: #d5dde6;
+      --paper: #f4f7f8;
+      --card: #fff;
+      --blue: #1f4e79;
+      --blue-2: #e7f0f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 15px/1.5 "Segoe UI", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    header {
+      background: var(--blue);
+      color: #fff;
+      padding: 22px 28px 18px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 22px; font-weight: 650; }
+    header p { margin: 0; max-width: 760px; color: #d5e4f0; }
+    main { padding: 20px 28px 40px; max-width: 1100px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px 16px;
+    }
+    h2 { margin: 0 0 8px; font-size: 16px; }
+    .hint { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+    textarea, input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font: inherit;
+    }
+    textarea { min-height: 72px; resize: vertical; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    button {
+      border: 1px solid var(--blue);
+      background: var(--blue);
+      color: #fff;
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font: inherit;
+    }
+    button.ghost { background: #fff; color: var(--blue); }
+    pre {
+      white-space: pre-wrap;
+      background: var(--blue-2);
+      border-radius: 8px;
+      padding: 10px;
+      min-height: 80px;
+      margin: 10px 0 0;
+      font: 13px/1.45 ui-monospace, Consolas, monospace;
+    }
+    #status { margin-top: 8px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>信用风险 / 市场风险</h1>
+    <p>单点条文走检索（Qwen3-Embedding 向量索引与 BM25）。多跳、组件全集、版本和「有没有这条关系」走图。对话用 DeepSeek，检索和图本身不需要密钥。</p>
+  </header>
+  <main>
+    <p id="status">正在读取索引…</p>
+    <div class="grid">
+      <section>
+        <h2>检索一段原文</h2>
+        <p class="hint">问一个定义或一个数字。中文会补上 CCF、PD、expected shortfall 这些英文词。</p>
+        <textarea id="q-search">off-balance sheet credit conversion factors</textarea>
+        <div class="row">
+          <button onclick="runSearch()">检索</button>
+          <button class="ghost" onclick="setSearch('表外项目的信用转换系数')">中文表外</button>
+          <button class="ghost" onclick="setSearch('expected shortfall 97.5 percentile')">ES 97.5%</button>
+          <button class="ghost" onclick="setSearch('counterparty credit risk definition')">CRE50 定义</button>
+        </div>
+        <pre id="out-search"></pre>
+      </section>
+      <section>
+        <h2>查一条关系</h2>
+        <p class="hint">下面三个按钮分别是全集、多跳和否证。</p>
+        <div class="row">
+          <button onclick="runGraph({op:'components', node:'FRTB SA'})">标准法有哪三块</button>
+          <button onclick="runGraph({op:'chain', start:'OSFI chapter 5', goal:'CRE32'})">OSFI 第5章到 CRE32</button>
+          <button onclick="runGraph({op:'exists', src:'CRE20', dst:'PD', rel:'REQUIRES'})">标准法要求 PD 吗</button>
+          <button class="ghost" onclick="runGraph({op:'timeline', node:'CRE32', as_of:'2026-12-18'})">CRE32 哪版生效</button>
+          <button class="ghost" onclick="runGraph({op:'exists', src:'CRE50', dst:'off-balance sheet', rel:'CONVERTS'})">CRE50 是表外章节吗</button>
+        </div>
+        <pre id="out-graph"></pre>
+      </section>
+    </div>
+    <section style="margin-top:16px">
+      <h2>让 Agent 回答</h2>
+      <p class="hint">需要在启动这个页面的终端里设置 LLM_API_KEY 或 DEEPSEEK_API_KEY。</p>
+      <textarea id="q-agent">OSFI 第5章要用的 PD，Basel 哪一章在计算？标准法 CRE20 自己要求银行估计 PD 吗？</textarea>
+      <div class="row">
+        <button onclick="runAgent()">提问</button>
+      </div>
+      <pre id="out-agent"></pre>
+    </section>
+  </main>
+  <script>
+    const status = document.getElementById("status");
+    fetch("/health").then(r => r.json()).then(data => {
+      const llm = data.llm.configured ? data.llm.model : "未配置密钥";
+      status.textContent = `索引 ${data.chunks} 块，关系 ${data.edges} 条。对话：${llm}。`;
+    }).catch(err => { status.textContent = String(err); });
+
+    function setSearch(text) {
+      document.getElementById("q-search").value = text;
+      runSearch();
+    }
+    async function runSearch() {
+      const out = document.getElementById("out-search");
+      out.textContent = "检索中…";
+      const res = await fetch("/search", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({query: document.getElementById("q-search").value, mode: "hybrid"})
+      });
+      const data = await res.json();
+      out.textContent = data.content || JSON.stringify(data);
+    }
+    async function runGraph(body) {
+      const out = document.getElementById("out-graph");
+      out.textContent = "查询中…";
+      const res = await fetch("/graph", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(body)
+      });
+      const data = await res.json();
+      out.textContent = data.content || JSON.stringify(data);
+    }
+    async function runAgent() {
+      const out = document.getElementById("out-agent");
+      out.textContent = "";
+      const res = await fetch("/run", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({question: document.getElementById("q-agent").value})
+      });
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buf = "";
+      while (true) {
+        const {value, done} = await reader.read();
+        if (done) break;
+        buf += decoder.decode(value, {stream: true});
+        const parts = buf.split("\n\n");
+        buf = parts.pop();
+        for (const part of parts) {
+          const line = part.replace(/^data: /, "");
+          if (!line) continue;
+          const event = JSON.parse(line);
+          if (event.type === "step") {
+            out.textContent += `\n[${event.step.step}] ${event.step.tool} ${JSON.stringify(event.step.args)}\n${event.step.observation}\n`;
+          } else if (event.type === "final") {
+            out.textContent += `\n---- 回答 ----\n${event.trajectory.final_answer}\n`;
+          } else if (event.type === "error") {
+            out.textContent += `\n${event.message}\n`;
+          }
+        }
+      }
+    }
+  </script>
+</body>
+</html>

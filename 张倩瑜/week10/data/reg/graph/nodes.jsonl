@@ -1,0 +1,28 @@
+{"id": "SA_CREDIT", "name": "Credit risk standardised approach", "group": "SA_CREDIT", "aliases": ["信用风险标准法", "credit risk standardised approach", "standardized approach for credit risk"]}
+{"id": "CRE20", "name": "CRE20", "group": "CRE20", "inforce": "2026-11-30", "published": "2026-11-30", "aliases": ["CRE20", "cre20"]}
+{"id": "IRB", "name": "Internal ratings-based approach", "group": "IRB", "aliases": ["IRB", "内部评级法", "internal ratings-based approach"]}
+{"id": "CRE32", "name": "CRE32 risk components", "group": "CRE32", "aliases": ["CRE32", "cre32", "IRB risk components"]}
+{"id": "CRE32_2023", "name": "CRE32 in force 2023-01-01", "group": "CRE32", "inforce": "2023-01-01", "published": "2020-03-27", "aliases": ["CRE32 2023", "CRE32 in force 2023"]}
+{"id": "CRE32_2028", "name": "CRE32 in force 2028-11-01", "group": "CRE32", "inforce": "2028-11-01", "published": "2025-10-28", "aliases": ["CRE32 2028", "CRE32 in force 2028"]}
+{"id": "CRE50", "name": "CRE50 counterparty credit risk definitions", "group": "CRE50", "inforce": "2019-12-15", "published": "2024-07-05", "aliases": ["CRE50", "counterparty credit risk definitions"]}
+{"id": "CCR", "name": "Counterparty credit risk", "group": "CCR", "aliases": ["CCR", "交易对手信用风险", "counterparty credit risk"]}
+{"id": "OFF_BALANCE", "name": "Off-balance sheet items", "group": "OFF_BALANCE", "aliases": ["表外项目", "off-balance sheet", "off balance sheet"]}
+{"id": "PD", "name": "Probability of default", "group": "PD", "aliases": ["PD", "probability of default", "违约概率"]}
+{"id": "LGD", "name": "Loss given default", "group": "LGD", "aliases": ["LGD", "loss given default", "违约损失率"]}
+{"id": "EAD", "name": "Exposure at default", "group": "EAD", "aliases": ["EAD", "exposure at default", "违约风险暴露"]}
+{"id": "M", "name": "Effective maturity", "group": "M", "aliases": ["effective maturity", "有效期限"]}
+{"id": "OSFI_CAR4", "name": "OSFI CAR 2026 Chapter 4", "group": "OSFI_CAR4", "inforce": "2026-01-01", "aliases": ["OSFI chapter 4", "OSFI 第4章", "CAR chapter 4"]}
+{"id": "OSFI_CAR5", "name": "OSFI CAR 2026 Chapter 5", "group": "OSFI_CAR5", "inforce": "2026-01-01", "aliases": ["OSFI chapter 5", "OSFI 第5章", "CAR chapter 5"]}
+{"id": "FRTB_SA", "name": "FRTB standardised approach", "group": "FRTB_SA", "aliases": ["市场风险标准法", "FRTB SA", "MAR20", "sensitivities-based method capital"]}
+{"id": "SBM", "name": "Sensitivities-based method", "group": "SBM", "aliases": ["SBM", "sensitivities-based method", "敏感度法"]}
+{"id": "DRC_SA", "name": "Default risk capital under the standardised approach", "group": "DRC_SA", "aliases": ["DRC", "default risk capital", "违约风险资本"]}
+{"id": "RRAO", "name": "Residual risk add-on", "group": "RRAO", "aliases": ["RRAO", "residual risk add-on", "剩余风险附加"]}
+{"id": "DELTA", "name": "Delta risk", "group": "DELTA", "aliases": ["delta", "delta risk"]}
+{"id": "VEGA", "name": "Vega risk", "group": "VEGA", "aliases": ["vega", "vega risk"]}
+{"id": "CURVATURE", "name": "Curvature risk", "group": "CURVATURE", "aliases": ["curvature", "曲率"]}
+{"id": "IMA", "name": "Internal models approach for market risk", "group": "IMA", "aliases": ["IMA", "internal models approach", "市场风险内部模型法"]}
+{"id": "ES", "name": "Expected shortfall", "group": "ES", "aliases": ["ES", "expected shortfall", "预期短缺", "预期尾部损失"]}
+{"id": "VAR", "name": "Value-at-risk", "group": "VAR", "aliases": ["VaR", "value-at-risk", "风险价值"]}
+{"id": "IMA_DRC", "name": "IMA default risk charge", "group": "IMA_DRC", "aliases": ["IMA default risk", "IMA DRC"]}
+{"id": "D457", "name": "BCBS d457 January 2019", "group": "FRTB_DOC", "inforce": "2022-01-01", "published": "2019-01-14", "aliases": ["d457", "FRTB 2019"]}
+{"id": "FRTB_2016", "name": "January 2016 market risk standard", "group": "FRTB_DOC", "inforce": "2016-01-01", "published": "2016-01-01", "aliases": ["FRTB 2016", "January 2016 market risk standard"]}
