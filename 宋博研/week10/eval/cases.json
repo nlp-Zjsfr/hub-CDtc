@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "id": "W1",
+      "question": "请联网搜索并回答：2024 年夏季奥林匹克运动会在哪个城市举办？",
+      "expect_any": ["巴黎", "Paris"],
+      "must_call_tools": ["web_search"]
+    },
+    {
+      "id": "W2",
+      "question": "请联网搜索并回答：Python 编程语言的创建者是谁？",
+      "expect_any": ["Guido", "吉多"],
+      "must_call_tools": ["web_search"]
+    },
+    {
+      "id": "R1",
+      "question": "请读取 https://example.com/ 这个网页，告诉我页面的标题是什么。",
+      "expect_any": ["Example Domain"],
+      "must_call_tools": ["read_page"]
+    },
+    {
+      "id": "M1",
+      "question": "请先搜索 Python 官方网站，然后读取其首页，告诉我该首页的标题（英文即可）。",
+      "expect_any": ["Welcome to Python.org"],
+      "must_call_tools": ["web_search", "read_page"]
+    }
+  ]
+}
