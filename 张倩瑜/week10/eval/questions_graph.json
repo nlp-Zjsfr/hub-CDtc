@@ -1,0 +1,75 @@
+[
+  {
+    "id": "hop-osfi-pd",
+    "kind": "chain",
+    "args": {"op": "chain", "start": "OSFI chapter 5", "goal": "CRE32"},
+    "need_nodes": ["OSFI_CAR5", "PD", "CRE32"],
+    "need_rels": ["REQUIRES", "CALCULATES"]
+  },
+  {
+    "id": "hop-osfi-ccf",
+    "kind": "chain",
+    "args": {"op": "chain", "start": "OSFI chapter 4", "goal": "off-balance sheet"},
+    "need_nodes": ["OSFI_CAR4", "SA_CREDIT", "CRE20", "OFF_BALANCE"]
+  },
+  {
+    "id": "agg-sa",
+    "kind": "components",
+    "args": {"op": "components", "node": "FRTB SA"},
+    "expect_set": ["SBM", "DRC_SA", "RRAO"]
+  },
+  {
+    "id": "agg-sbm",
+    "kind": "components",
+    "args": {"op": "components", "node": "SBM"},
+    "expect_set": ["DELTA", "VEGA", "CURVATURE"]
+  },
+  {
+    "id": "agg-irb",
+    "kind": "components",
+    "args": {"op": "components", "node": "CRE32", "rel": "CALCULATES"},
+    "expect_set": ["PD", "LGD", "EAD", "M"]
+  },
+  {
+    "id": "time-cre32",
+    "kind": "timeline",
+    "args": {"op": "timeline", "node": "CRE32", "as_of": "2026-12-18"},
+    "expect_status": {"CRE32_2023": "in_force", "CRE32_2028": "scheduled"}
+  },
+  {
+    "id": "time-d457",
+    "kind": "timeline",
+    "args": {"op": "timeline", "node": "d457", "as_of": "2026-12-18"},
+    "expect_status": {"D457": "in_force", "FRTB_2016": "replaced"}
+  },
+  {
+    "id": "no-sa-pd",
+    "kind": "exists",
+    "args": {"op": "exists", "src": "CRE20", "dst": "PD", "rel": "REQUIRES"},
+    "absent": true
+  },
+  {
+    "id": "no-cre50-obs",
+    "kind": "exists",
+    "args": {"op": "exists", "src": "CRE50", "dst": "off-balance sheet", "rel": "CONVERTS"},
+    "absent": true
+  },
+  {
+    "id": "yes-ccf",
+    "kind": "exists",
+    "args": {"op": "exists", "src": "CRE20", "dst": "off-balance sheet", "rel": "CONVERTS"},
+    "absent": false
+  },
+  {
+    "id": "yes-ima-var",
+    "kind": "exists",
+    "args": {"op": "exists", "src": "IMA default risk", "dst": "VaR", "rel": "USES"},
+    "absent": false
+  },
+  {
+    "id": "no-es-replaces-var",
+    "kind": "exists",
+    "args": {"op": "exists", "src": "expected shortfall", "dst": "VaR", "rel": "REPLACES"},
+    "absent": true
+  }
+]
