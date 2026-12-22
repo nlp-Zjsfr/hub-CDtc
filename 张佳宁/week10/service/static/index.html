@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>天津市房屋维修资金 · 联网 RAG Agent 可视化工作台</title>
+<style>
+  :root {
+    --bg: #F4F7FB;
+    --panel: #FFFFFF;
+    --panel-2: #F8FAFC;
+    --line: #E2E8F0;
+    --text: #1E293B;
+    --muted: #64748B;
+    --primary: #1D4ED8;
+    --primary-2: #1E3A8A;
+    --accent: #0284C7;
+    --ok: #15803D;
+    --ok-bg: #DCFCE7;
+    --warn: #B45309;
+    --warn-bg: #FEF3C7;
+    --err: #B91C1C;
+    --err-bg: #FEE2E2;
+    --mark: #FEF08A;
+    --shadow: 0 1px 3px rgba(15, 23, 42, .06), 0 1px 2px rgba(15, 23, 42, .04);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.6;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    min-height: 100vh;
+  }
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+
+  /* 左侧参数面板 */
+  aside {
+    background: var(--panel);
+    border-right: 1px solid var(--line);
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .brand h1 {
+    font-size: 16.5px;
+    margin: 0 0 4px;
+    color: var(--primary-2);
+  }
+  .brand p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .card {
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 13px;
+  }
+  .card-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--primary-2);
+    margin: 0 0 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .stat-box {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 7px 9px;
+  }
+  .stat-num { font-size: 16px; font-weight: 700; color: var(--primary); }
+  .stat-lbl { font-size: 11px; color: var(--muted); }
+  .key-pill {
+    margin-top: 8px;
+    font-size: 11.5px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .key-ok { background: var(--ok-bg); color: var(--ok); }
+  .key-miss { background: var(--warn-bg); color: var(--warn); }
+
+  .ctrl { margin-bottom: 11px; }
+  .ctrl:last-child { margin-bottom: 0; }
+  .ctrl-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    margin-bottom: 4px;
+  }
+  .ctrl-head b { color: var(--primary); font-variant-numeric: tabular-nums; }
+  .ctrl-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+  select {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: #fff;
+    font-size: 12.5px;
+    color: var(--text);
+  }
+  .switch-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    padding: 3px 0;
+  }
+  .switch-row input[type="checkbox"] {
+    width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer;
+  }
+  .reset-btn {
+    width: 100%;
+    padding: 7px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .reset-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+  /* 右侧主工作区 */
+  main {
+    padding: 22px 26px 64px;
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .ask-box {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  textarea {
+    width: 100%;
+    min-height: 70px;
+    resize: vertical;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 11px 13px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+  }
+  textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29, 78, 216, .12); }
+  .ask-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .btn {
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all .15s;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-2); }
+  .btn-secondary { background: #EFF6FF; color: var(--primary); border: 1px solid #BFDBFE; }
+  .btn-secondary:hover { background: #DBEAFE; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+  }
+  .chip {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 14px;
+    border: 1px dashed #CBD5E1;
+    background: var(--panel-2);
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .chip:hover { border-color: var(--primary); color: var(--primary); background: #EFF6FF; }
+
+  /* 5 步流程可视化条 */
+  .pipeline {
+    margin-top: 18px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+  .pipeline-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .pipeline-head b { color: var(--text); font-size: 13.5px; }
+  .stepper {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 720px) { .stepper { grid-template-columns: 1fr; } }
+  .p-node {
+    border: 1px solid var(--line);
+    background: var(--panel-2);
+    border-radius: 9px;
+    padding: 9px 10px;
+    position: relative;
+    transition: all .2s;
+  }
+  .p-node .p-idx {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .p-node .p-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .p-node .p-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .p-node.active {
+    border-color: var(--accent);
+    background: #F0F9FF;
+    box-shadow: 0 0 0 2px rgba(2, 132, 199, .14);
+  }
+  .p-node.active .p-idx { color: var(--accent); }
+  .p-node.done {
+    border-color: #86EFAC;
+    background: #F0FDF4;
+  }
+  .p-node.done .p-idx { color: var(--ok); }
+  .p-node.error {
+    border-color: #FCA5A5;
+    background: #FEF2F2;
+  }
+
+  /* 轨迹步骤与命中证据卡片 */
+  .section-title {
+    margin: 20px 0 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--primary-2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .trace-list { display: flex; flex-direction: column; gap: 12px; }
+  .step-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+  .step-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+  }
+  .b-rag { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
+  .b-web { background: #F0FDF4; color: #15803D; border-color: #BBF7D0; }
+  .b-fetch { background: #F5F3FF; color: #6D28D9; border-color: #DDD6FE; }
+  .b-active { background: var(--ok-bg); color: var(--ok); }
+  .b-draft { background: var(--warn-bg); color: var(--warn); }
+  .b-expired { background: #E2E8F0; color: #475569; }
+  .b-high { background: #DBEAFE; color: #1E40AF; }
+  .b-med { background: #E0F2FE; color: #0369A1; }
+  .b-low { background: #FFEDD5; color: #C2410C; }
+  .b-err { background: var(--err-bg); color: var(--err); }
+  .ms { margin-left: auto; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .args-bar {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 12px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 6px 10px;
+    color: #334155;
+    margin-bottom: 10px;
+    overflow-x: auto;
+  }
+  .hit-grid { display: flex; flex-direction: column; gap: 9px; }
+  .hit-card {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 11px 13px;
+    background: #FAFCFF;
+  }
+  .hit-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 5px;
+  }
+  .hit-title { font-size: 13px; font-weight: 700; color: var(--text); }
+  .hit-link {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .hit-link:hover { text-decoration: underline; }
+  .hit-meta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .hit-terms {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-bottom: 7px;
+    align-items: center;
+  }
+  .term-pill {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: #FEF9C3;
+    color: #854D0E;
+    border: 1px solid #FDE047;
+  }
+  .hit-body {
+    font-size: 12.8px;
+    color: #334155;
+    background: #fff;
+    border: 1px solid #E2E8F0;
+    border-radius: 7px;
+    padding: 8px 10px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 200px;
+    overflow-y: auto;
+  }
+  mark {
+    background: var(--mark);
+    color: #713F12;
+    padding: 0 2px;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+
+  /* 最终答案 */
+  .final-card {
+    margin-top: 16px;
+    background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 36%);
+    border: 1px solid #93C5FD;
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+  .final-card h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: var(--primary-2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .final-body { font-size: 14px; color: var(--text); }
+  .final-body h1, .final-body h2, .final-body h3, .final-body h4 {
+    font-size: 14.5px; margin: 12px 0 6px; color: var(--primary-2);
+  }
+  .final-body p { margin: 6px 0; }
+  .final-body ul, .final-body ol { margin: 6px 0; padding-left: 20px; }
+  .final-body a { color: var(--primary); word-break: break-all; }
+  .final-body code {
+    background: #F1F5F9; padding: 1px 5px; border-radius: 4px; font-size: 12.5px;
+  }
+  .dot {
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); margin-right: 6px; animation: pulse 1s infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: .3; } 50% { opacity: 1; } }
+</style>
+</head>
+<body>
+<div class="layout">
+  <!-- 左侧：知识库概览 + 可视化参数配置 -->
+  <aside>
+    <div class="brand">
+      <h1>天津维修资金 RAG 工作台</h1>
+      <p>本地混合检索 + RRF + 精排 + DeepSeek 联网</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">知识库实时状态 <span id="stat-model" style="font-weight:400;color:var(--muted)"></span></div>
+      <div class="stat-grid">
+        <div class="stat-box"><div class="stat-num" id="s-docs">-</div><div class="stat-lbl">原始政策文档</div></div>
+        <div class="stat-box"><div class="stat-num" id="s-chunks">-</div><div class="stat-lbl">语义分块总数</div></div>
+        <div class="stat-box"><div class="stat-num" id="s-chars">-</div><div class="stat-lbl">政策总字数</div></div>
+        <div class="stat-box"><div class="stat-num" id="s-status">-</div><div class="stat-lbl">有效/草案/废止</div></div>
+      </div>
+      <div class="key-pill key-miss" id="key-pill">检测 API Key 状态中…</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">本地 RAG 检索参数</div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span>精排返回条数 (top_k)</span><b id="v-topk">4</b></div>
+        <input type="range" id="p-topk" min="1" max="10" step="1" value="4">
+        <div class="ctrl-desc">最终送入大模型上下文的政策片段数量</div>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span>双路初筛候选数 (recall_k)</span><b id="v-recallk">8</b></div>
+        <input type="range" id="p-recallk" min="4" max="24" step="2" value="8">
+        <div class="ctrl-desc">RRF 融合后交给精排器的候选池大小</div>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span>RRF 平滑常数 (rrf_k)</span><b id="v-rrfk">60</b></div>
+        <input type="range" id="p-rrfk" min="10" max="120" step="10" value="60">
+        <div class="ctrl-desc">1/(k+rank)，越小越看重头部排名</div>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span>时效状态过滤 (only_active)</span></div>
+        <select id="p-active">
+          <option value="auto" selected>自动（由模型按问题决定）</option>
+          <option value="true">强制仅查现行有效 (ACTIVE)</option>
+          <option value="false">放开全部（含 DRAFT / EXPIRED）</option>
+        </select>
+      </div>
+      <div class="switch-row">
+        <span>开启 Rerank 精排</span>
+        <input type="checkbox" id="p-rerank" checked>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Agent 推理与联网参数</div>
+      <div class="switch-row" style="margin-bottom:8px">
+        <span>允许 DeepSeek 联网搜索/抓取</span>
+        <input type="checkbox" id="p-web" checked>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span>最大推理步数 (max_steps)</span><b id="v-steps">5</b></div>
+        <input type="range" id="p-steps" min="1" max="8" step="1" value="5">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span>采样温度 (temperature)</span><b id="v-temp">0.0</b></div>
+        <input type="range" id="p-temp" min="0" max="1" step="0.1" value="0">
+      </div>
+    </div>
+
+    <button class="reset-btn" id="btn-reset">恢复默认参数</button>
+  </aside>
+
+  <!-- 右侧：问答输入 + 流程可视化 + 命中明细 + 最终回复 -->
+  <main>
+    <div class="ask-box">
+      <textarea id="q" placeholder="输入天津市房屋专项维修资金相关问题，例如：小区建电动自行车充电设施可以用专项维修资金吗？"></textarea>
+      <div class="ask-actions">
+        <button class="btn btn-primary" id="btn-chat">运行完整 Agent 问答</button>
+        <button class="btn btn-secondary" id="btn-rag">仅测试本地 RAG 检索（无需 Key）</button>
+        <span id="run-status" style="font-size:12.5px;color:var(--muted);margin-left:auto">就绪</span>
+      </div>
+      <div class="examples" id="examples">
+        <span class="chip">常规使用天津市商品房屋专项维修资金需要多少业主表决同意？</span>
+        <span class="chip">小区建电动自行车停放场所和充电设施可以用专项维修资金吗？</span>
+        <span class="chip">电梯坏了走应急维修有什么条件？近期天津对此有没有新调整？</span>
+        <span class="chip">二手房卖掉以后，原业主交的房屋维修资金能退吗？</span>
+        <span class="chip">天津维修资金修订征求意见稿里的五种紧急使用情形现在已经强制执行了吗？</span>
+        <span class="chip">单次维修工程预算达到多少钱必须做第三方工程审价？</span>
+      </div>
+    </div>
+
+    <!-- 流程可视化进度条 -->
+    <div class="pipeline">
+      <div class="pipeline-head">
+        <b>全链路可视化流程（问答 → 决策 → 检索/联网 → 精排对齐 → 回复）</b>
+        <span id="pipeline-meta">等待运行</span>
+      </div>
+      <div class="stepper">
+        <div class="p-node" id="node-1"><div class="p-idx">STEP 1</div><div class="p-name">接收提问</div><div class="p-sub" id="sub-1">装载参数与规则</div></div>
+        <div class="p-node" id="node-2"><div class="p-idx">STEP 2</div><div class="p-name">模型决策</div><div class="p-sub" id="sub-2">判断本地 / 联网</div></div>
+        <div class="p-node" id="node-3"><div class="p-idx">STEP 3</div><div class="p-name">工具执行</div><div class="p-sub" id="sub-3">召回 / 搜索 / 抓取</div></div>
+        <div class="p-node" id="node-4"><div class="p-idx">STEP 4</div><div class="p-name">精排与对齐</div><div class="p-sub" id="sub-4">命中词与信源核验</div></div>
+        <div class="p-node" id="node-5"><div class="p-idx">STEP 5</div><div class="p-name">生成与留痕</div><div class="p-sub" id="sub-5">附来源并写日志</div></div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <span>工具调用轨迹与命中证据详情（含原文链接 &amp; 命中字高亮）</span>
+      <span id="trace-summary" style="font-weight:400;font-size:12px;color:var(--muted)"></span>
+    </div>
+    <div class="trace-list" id="trace-list">
+      <div class="step-card" style="color:var(--muted);font-size:13px">
+        点击上方示例问题并运行，这里会实时展示每一步的工具入参、双路召回/RRF/精排分数、命中的关键词高亮以及可点击的官方原文链接。
+      </div>
+    </div>
+
+    <div id="final-wrap"></div>
+  </main>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// 滑块同步显示
+function bindRange(id, labelId, fmt = v => v) {
+  const el = $(id), lbl = $(labelId);
+  el.addEventListener('input', () => { lbl.textContent = fmt(el.value); });
+}
+bindRange('p-topk', 'v-topk');
+bindRange('p-recallk', 'v-recallk');
+bindRange('p-rrfk', 'v-rrfk');
+bindRange('p-steps', 'v-steps');
+bindRange('p-temp', 'v-temp', v => Number(v).toFixed(1));
+
+$('btn-reset').addEventListener('click', () => {
+  $('p-topk').value = 4; $('v-topk').textContent = '4';
+  $('p-recallk').value = 8; $('v-recallk').textContent = '8';
+  $('p-rrfk').value = 60; $('v-rrfk').textContent = '60';
+  $('p-active').value = 'auto';
+  $('p-rerank').checked = true;
+  $('p-web').checked = true;
+  $('p-steps').value = 5; $('v-steps').textContent = '5';
+  $('p-temp').value = 0; $('v-temp').textContent = '0.0';
+});
+
+$('examples').addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (chip) $('q').value = chip.textContent;
+});
+
+function getParams() {
+  return {
+    top_k: Number($('p-topk').value),
+    recall_k: Number($('p-recallk').value),
+    rrf_k: Number($('p-rrfk').value),
+    only_active: $('p-active').value,
+    use_rerank: $('p-rerank').checked,
+    max_steps: Number($('p-steps').value),
+    temperature: Number($('p-temp').value),
+    enable_web_search: $('p-web').checked,
+  };
+}
+
+// 加载知识库状态
+async function loadStats() {
+  try {
+    const r = await fetch('/api/stats');
+    const s = await r.json();
+    $('s-docs').textContent = s.raw_doc_count;
+    $('s-chunks').textContent = s.chunk_count;
+    $('s-chars').textContent = (s.total_chars / 10000).toFixed(2) + ' 万';
+    const sc = s.status_counts || {};
+    $('s-status').textContent = `${sc.ACTIVE || 0}/${sc.DRAFT || 0}/${sc.EXPIRED || 0}`;
+    $('stat-model').textContent = s.chat_model || '';
+    const pill = $('key-pill');
+    if (s.api_key_configured) {
+      pill.className = 'key-pill key-ok';
+      pill.textContent = 'DeepSeek API Key 已就绪（完整 Agent 可用）';
+    } else {
+      pill.className = 'key-pill key-miss';
+      pill.textContent = '未检测到 Key（可直接用“仅测试本地 RAG”）';
+    }
+  } catch (e) {
+    $('key-pill').textContent = '状态加载失败';
+  }
+}
+loadStats();
+
+// 流程节点状态控制
+function resetPipeline() {
+  for (let i = 1; i <= 5; i++) {
+    $('node-' + i).className = 'p-node';
+  }
+  $('sub-1').textContent = '装载参数与规则';
+  $('sub-2').textContent = '判断本地 / 联网';
+  $('sub-3').textContent = '召回 / 搜索 / 抓取';
+  $('sub-4').textContent = '命中词与信源核验';
+  $('sub-5').textContent = '附来源并写日志';
+  $('pipeline-meta').textContent = '执行中…';
+}
+function setNode(idx, state, subText) {
+  const n = $('node-' + idx);
+  n.className = 'p-node ' + state;
+  if (subText) $('sub-' + idx).textContent = subText;
+}
+
+// HTML 安全转义 + 关键词高亮
+function esc(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function highlightText(text, terms) {
+  let html = esc(text || '');
+  const cleanTerms = [...new Set((terms || []).filter(t => t && t.length >= 2))]
+    .sort((a, b) => b.length - a.length)
+    .slice(0, 16);
+  if (!cleanTerms.length) return html;
+  const escaped = cleanTerms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const re = new RegExp('(' + escaped.join('|') + ')', 'gi');
+  return html.replace(re, '<mark>$1</mark>');
+}
+
+// 轻量 Markdown 渲染（支持标题、粗体、列表、链接、行内代码）
+function renderMarkdown(md) {
+  const lines = String(md || '').split('\n');
+  let out = [], inUl = false;
+  for (const raw of lines) {
+    const line = raw.trimEnd();
+    if (/^[-*]\s+/.test(line)) {
+      if (!inUl) { out.push('<ul>'); inUl = true; }
+      out.push('<li>' + inlineMd(line.replace(/^[-*]\s+/, '')) + '</li>');
+      continue;
+    }
+    if (inUl) { out.push('</ul>'); inUl = false; }
+    if (/^###\s+/.test(line)) out.push('<h4>' + inlineMd(line.slice(4)) + '</h4>');
+    else if (/^##\s+/.test(line)) out.push('<h3>' + inlineMd(line.slice(3)) + '</h3>');
+    else if (/^#\s+/.test(line)) out.push('<h2>' + inlineMd(line.slice(2)) + '</h2>');
+    else if (line === '') out.push('');
+    else out.push('<p>' + inlineMd(line) + '</p>');
+  }
+  if (inUl) out.push('</ul>');
+  return out.join('\n');
+}
+function inlineMd(s) {
+  let t = esc(s);
+  t = t.replace(/`([^`]+)`/g, '<code>$1</code>');
+  t = t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  t = t.replace(/(^|[\s(：:])(https?:\/\/[^\s)<>]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+  return t;
+}
+
+function statusBadge(status) {
+  if (status === 'DRAFT') return '<span class="badge b-draft">DRAFT · 征求意见稿</span>';
+  if (status === 'EXPIRED') return '<span class="badge b-expired">EXPIRED · 已废止</span>';
+  return '<span class="badge b-active">ACTIVE · 现行有效</span>';
+}
+
+function trustBadge(level) {
+  if (level === 'HIGH_OFFICIAL') return '<span class="badge b-high">HIGH_OFFICIAL · 官方政务</span>';
+  if (level === 'MEDIUM_MEDIA') return '<span class="badge b-med">MEDIUM_MEDIA · 主流媒体</span>';
+  return '<span class="badge b-low">LOW_THIRD_PARTY · 第三方</span>';
+}
+
+function renderRagHits(res, fallbackQuery) {
+  if (res.error) return `<div class="badge b-err">${esc(res.error)}</div>`;
+  const hits = res.hits || [];
+  if (!hits.length) return '<div style="font-size:12.5px;color:var(--muted)">未命中满足条件的本地政策片段。</div>';
+
+  const summary = `<div style="font-size:12px;color:var(--muted);margin-bottom:8px">
+    状态过滤：<b>${res.only_active ? '仅 ACTIVE' : '全部状态'}</b> ·
+    双路召回初筛 <b>${res.recalled_count || hits.length}</b> 条 →
+    最终输出 <b>${hits.length}</b> 条（RRF k=${res.params?.rrf_k ?? '-'}，精排=${res.params?.use_rerank ? '开启' : '关闭'}）
+  </div>`;
+
+  const cards = hits.map((h, i) => {
+    const terms = h.matched_terms || [];
+    const linkHtml = h.source_url
+      ? `<a class="hit-link" href="${esc(h.source_url)}" target="_blank" rel="noopener">查看官方原文 ↗</a>`
+      : '';
+    const rerankInfo = h.rerank_score !== null && h.rerank_score !== undefined
+      ? `<span>精排打分：<b>${h.rerank_score}</b> (${esc(h.rerank_mode || '')})</span>`
+      : `<span>精排模式：${esc(h.rerank_mode || 'rrf_only')}</span>`;
+    const termsHtml = terms.length
+      ? `<div class="hit-terms"><span style="font-size:11.5px;color:var(--muted)">命中字词：</span>${terms.map(t => `<span class="term-pill">${esc(t)}</span>`).join('')}</div>`
+      : '';
+    return `
+      <div class="hit-card">
+        <div class="hit-head">
+          <span class="badge b-rag">#${i + 1}</span>
+          <span class="hit-title">${esc(h.title)}</span>
+          ${statusBadge(h.status)}
+          ${linkHtml}
+        </div>
+        <div class="hit-meta">
+          <span>章节：<b>${esc(h.section || '正文')}</b></span>
+          <span>语义/TF-IDF 排名：<b>#${h.dense_rank ?? '-'}</b></span>
+          <span>关键词排名：<b>#${h.keyword_rank ?? '-'}</b></span>
+          <span>RRF 分数：<b>${h.rrf_score}</b></span>
+          ${rerankInfo}
+          <span>路由：${esc(h.doc_route || 'TEXT_NATIVE')}</span>
+        </div>
+        ${termsHtml}
+        <div class="hit-body">${highlightText(h.raw_text || h.text, terms.length ? terms : [fallbackQuery])}</div>
+      </div>`;
+  }).join('');
+
+  return summary + `<div class="hit-grid">${cards}</div>`;
+}
+
+function renderWebHits(res, query) {
+  if (res.error) return `<div class="badge b-err">联网接口返回异常：${esc(res.error)}</div>`;
+  const list = res.results || [];
+  if (!list.length) return '<div style="font-size:12.5px;color:var(--muted)">联网未检索到结果。</div>';
+  const terms = String(query || '').split(/[\s，。？、]+/).filter(x => x.length >= 2);
+  return `<div class="hit-grid">` + list.map((r, i) => `
+    <div class="hit-card">
+      <div class="hit-head">
+        <span class="badge b-web">#${i + 1}</span>
+        <span class="hit-title">${esc(r.title || '未命名网页')}</span>
+        ${trustBadge(r.trust_level)}
+        ${r.url ? `<a class="hit-link" href="${esc(r.url)}" target="_blank" rel="noopener">打开来源网页 ↗</a>` : ''}
+      </div>
+      <div class="hit-meta">
+        <span>发布日期：${esc(r.date || '未知')}</span>
+        <span>URL：${esc(r.url || '')}</span>
+      </div>
+      <div class="hit-body">${highlightText(r.snippet || r.content || '', terms)}</div>
+    </div>
+  `).join('') + `</div>`;
+}
+
+function renderFetchHit(res) {
+  if (res.error) return `<div class="badge b-err">抓取失败：${esc(res.error)}</div>`;
+  return `
+    <div class="hit-card">
+      <div class="hit-head">
+        <span class="badge b-fetch">网页精读</span>
+        <span class="hit-title">${esc(res.title || res.url)}</span>
+        ${trustBadge(res.trust_level)}
+        ${res.url ? `<a class="hit-link" href="${esc(res.url)}" target="_blank" rel="noopener">打开原网页 ↗</a>` : ''}
+      </div>
+      <div class="hit-body">${esc(res.content || '')}</div>
+    </div>`;
+}
+
+function setBusy(busy, text) {
+  $('btn-chat').disabled = busy;
+  $('btn-rag').disabled = busy;
+  $('run-status').innerHTML = busy ? `<span class="dot"></span>${esc(text)}` : esc(text);
+}
+
+// 1) 仅测试本地 RAG 检索（无需 API Key）
+$('btn-rag').addEventListener('click', async () => {
+  const q = $('q').value.trim();
+  if (!q) return alert('请先输入一个问题');
+  const p = getParams();
+  resetPipeline();
+  $('trace-list').innerHTML = '';
+  $('final-wrap').innerHTML = '';
+  setBusy(true, '正在执行本地双路召回 + RRF 融合…');
+  setNode(1, 'done', '纯本地 RAG 调试');
+  setNode(2, 'done', '跳过模型（直调 RAG）');
+  setNode(3, 'active', `双路召回 Top-${p.recall_k}`);
+
+  try {
+    const resp = await fetch('/api/rag_only', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        query: q,
+        top_k: p.top_k,
+        recall_k: p.recall_k,
+        rrf_k: p.rrf_k,
+        only_active: p.only_active !== 'false',
+        use_rerank: p.use_rerank,
+      }),
+    });
+    const res = await resp.json();
+    setNode(3, 'done', `初筛 ${res.recalled_count || 0} 条`);
+    setNode(4, 'done', `命中 ${res.hit_count || 0} 条`);
+    setNode(5, 'done', `耗时 ${res.latency_ms} ms`);
+    $('pipeline-meta').textContent = `本地 RAG 调试完成 · ${res.latency_ms} ms`;
+    $('trace-summary').textContent = `1 步本地检索 · ${res.hit_count || 0} 条命中`;
+
+    const card = document.createElement('div');
+    card.className = 'step-card';
+    card.innerHTML = `
+      <div class="step-top">
+        <span class="badge b-rag">local_policy_rag（直调模式）</span>
+        <span class="ms">${res.latency_ms} ms</span>
+      </div>
+      <div class="args-bar">${esc(JSON.stringify(res.params || {}))}</div>
+      ${renderRagHits(res, q)}
+    `;
+    $('trace-list').appendChild(card);
+    setBusy(false, '本地 RAG 检索完成');
+  } catch (e) {
+    setNode(3, 'error', '请求失败');
+    setBusy(false, '出错：' + e.message);
+  }
+});
+
+// 2) 完整 Agent SSE 流式问答
+$('btn-chat').addEventListener('click', async () => {
+  const q = $('q').value.trim();
+  if (!q) return alert('请先输入一个问题');
+  const p = getParams();
+  resetPipeline();
+  $('trace-list').innerHTML = '';
+  $('final-wrap').innerHTML = '';
+  $('trace-summary').textContent = '';
+  setBusy(true, '正在启动 Agent 推理…');
+  setNode(1, 'active', '建立 SSE 连接');
+
+  let stepCount = 0;
+  try {
+    const resp = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: q, ...p }),
+    });
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder('utf-8');
+    let buffer = '';
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const parts = buffer.split('\n\n');
+      buffer = parts.pop() || '';
+      for (const part of parts) {
+        const line = part.trim();
+        if (!line.startsWith('data:')) continue;
+        const ev = JSON.parse(line.slice(5).trim());
+        handleEvent(ev, q);
+      }
+    }
+  } catch (e) {
+    setNode(2, 'error', '连接中断');
+    $('final-wrap').innerHTML = `<div class="final-card"><div class="badge b-err">请求失败：${esc(e.message)}</div></div>`;
+  } finally {
+    setBusy(false, '运行结束');
+  }
+
+  function handleEvent(ev, question) {
+    if (ev.type === 'stage') {
+      if (ev.stage === 'received') {
+        setNode(1, 'done', `可用工具 ${ev.tools.length} 个`);
+        setNode(2, 'active', '分析意图与路由');
+      } else if (ev.stage === 'thinking') {
+        setNode(2, 'active', `第 ${ev.round} 轮思考中`);
+        setBusy(true, ev.message);
+      } else if (ev.stage === 'summarizing') {
+        setNode(5, 'active', '汇总已有证据');
+      }
+    } else if (ev.type === 'tool_start') {
+      stepCount = ev.step;
+      setNode(2, 'done', `决定调用 ${ev.tool}`);
+      setNode(3, 'active', `执行 ${ev.tool}`);
+      setBusy(true, `第 ${ev.step} 步：正在执行 ${ev.tool}…`);
+      const card = document.createElement('div');
+      card.className = 'step-card';
+      card.id = 'step-card-' + ev.step;
+      const cls = ev.tool === 'local_policy_rag' ? 'b-rag' : (ev.tool === 'deepseek_web_search' ? 'b-web' : 'b-fetch');
+      card.innerHTML = `
+        <div class="step-top">
+          <span class="badge ${cls}">第 ${ev.step} 步 · ${esc(ev.tool)}</span>
+          <span class="ms"><span class="dot"></span>执行中…</span>
+        </div>
+        ${ev.thought ? `<div style="font-size:12px;color:var(--muted);margin-bottom:6px">思考：${esc(ev.thought)}</div>` : ''}
+        <div class="args-bar">入参：${esc(JSON.stringify(ev.args || {}))}</div>
+        <div class="step-body" style="font-size:12.5px;color:var(--muted)">等待工具返回结果…</div>
+      `;
+      $('trace-list').appendChild(card);
+    } else if (ev.type === 'tool_result') {
+      setNode(3, 'done', `已完成 ${stepCount} 次调用`);
+      setNode(4, 'done', '已提取命中词与来源');
+      const card = $('step-card-' + ev.step);
+      if (card) {
+        card.querySelector('.ms').textContent = `${ev.latency_ms} ms`;
+        const body = card.querySelector('.step-body');
+        if (ev.tool === 'local_policy_rag') body.innerHTML = renderRagHits(ev.result || {}, ev.args?.query || question);
+        else if (ev.tool === 'deepseek_web_search') body.innerHTML = renderWebHits(ev.result || {}, ev.args?.query || question);
+        else if (ev.tool === 'deepseek_fetch_url') body.innerHTML = renderFetchHit(ev.result || {});
+        else body.innerHTML = `<pre>${esc(JSON.stringify(ev.result, null, 2))}</pre>`;
+      }
+      $('trace-summary').textContent = `已执行 ${stepCount} 步工具调用`;
+    } else if (ev.type === 'final') {
+      setNode(2, 'done', '路由决策完成');
+      if (stepCount === 0) {
+        setNode(3, 'done', '本轮未调工具');
+        setNode(4, 'done', '直接生成');
+      }
+      setNode(5, 'done', `已写入 qa_history.jsonl`);
+      const tok = ev.tokens || {};
+      $('pipeline-meta').textContent = `完成 · ${ev.step_count} 步 · ${ev.total_ms} ms · Token ${tok.prompt || 0}+${tok.completion || 0}`;
+      $('final-wrap').innerHTML = `
+        <div class="final-card">
+          <h3>
+            <span>最终回答（含引用溯源）</span>
+            <span style="font-size:12px;font-weight:400;color:var(--muted)">总耗时 ${ev.total_ms} ms · ${ev.step_count} 步</span>
+          </h3>
+          <div class="final-body">${renderMarkdown(ev.answer || '')}</div>
+        </div>
+      `;
+    } else if (ev.type === 'error') {
+      setNode(2, 'error', '调用出错');
+      $('final-wrap').innerHTML = `
+        <div class="final-card" style="border-color:#FCA5A5;background:#FEF2F2">
+          <h3 style="color:var(--err)">运行出错</h3>
+          <div style="font-size:13.5px;color:var(--err)">${esc(ev.message)}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:8px">
+            提示：如尚未配置 DEEPSEEK_API_KEY，可先点击上方「仅测试本地 RAG 检索（无需 Key）」体验可视化调参、命中词高亮与原文链接。
+          </div>
+        </div>
+      `;
+    }
+  }
+});
+</script>
+</body>
+</html>
