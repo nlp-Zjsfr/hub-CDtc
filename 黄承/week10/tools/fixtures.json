@@ -1,0 +1,137 @@
+{
+  "recorded_at": "2026-12-17 22:31:22",
+  "note": "record_fixtures.py 联网录制的真实工具响应，供离线 mock 模式回放。",
+  "fixtures": [
+    {
+      "tool": "web_search",
+      "args": {
+        "query": "DeepSeek V4 发布时间",
+        "top_k": 5,
+        "engine": "auto"
+      },
+      "result": {
+        "ok": true,
+        "error_type": null,
+        "latency_ms": 0,
+        "content": "搜索「DeepSeek V4 发布时间」（引擎 bing，共 5 条）：\n[1] DeepSeek-V4 - 百度百科\n    https://baike.baidu.com/item/DeepSeek-V4/65717031\n    2026年4月24日 · 2026年英国当地时间2月28日，据金融时报报道，DeepSeek将于下周发布其最新的大模型V4。 截至发 …阅读更多\n[2] 更新日志 | DeepSeek API Docs\n    https://api-docs.deepseek.com/zh-cn/updates/\n    3 天之前 · 为响应广大用户的需求，我们决定在 2026 年 9 月 14 日之后继续提供 DeepSeek V4 Pro 的 API 调用服务，计费方式保持不 …阅读更多\n[3] DeepSeek-V4-Flash_百度百科\n    https://baike.baidu.com/item/DeepSeek-V4-Flash/67674324\n    2026年4月24日，DeepSeek-V4模型正式发布并开源，华为云首发适配。\n[4] DeepSeek V4.1 Pro 发布时间追踪（2026年12月）：官方 ...\n    https://deepseekv4.space/zh/blog/deepseek-v4-1-pro-release-date\n    5 天之前 · DeepSeek V4.1 Pro 什么时候发布？截至 2026 年 12 月最新核查：整理 V4 Pro 0813 与 V4.1 Flash 官方时间线、已确认事 …阅读更多\n[5] DeepSeek V4.1 Flash 1214 发布：并行调用大幅提速，编程 ...\n    https://juejin.cn/post/7719049794891677722\n    2 天之前 · 更新日期 2026.12.14 12 月 14 日，DeepSeek 发布 V4.1 Flash 1214，网页端、App 与官方 API 同步升级，OpenRouter 等 …阅读更多\n摘要往往不完整；需要正文时用 fetch_page 打开其中某个链接再读。引用时必须带上标题与 URL。",
+        "data": {
+          "query": "DeepSeek V4 发布时间",
+          "engine": "bing",
+          "results": [
+            {
+              "title": "DeepSeek-V4 - 百度百科",
+              "url": "https://baike.baidu.com/item/DeepSeek-V4/65717031",
+              "snippet": "2026年4月24日 · 2026年英国当地时间2月28日，据金融时报报道，DeepSeek将于下周发布其最新的大模型V4。 截至发 …阅读更多"
+            },
+            {
+              "title": "更新日志 | DeepSeek API Docs",
+              "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+              "snippet": "3 天之前 · 为响应广大用户的需求，我们决定在 2026 年 9 月 14 日之后继续提供 DeepSeek V4 Pro 的 API 调用服务，计费方式保持不 …阅读更多"
+            },
+            {
+              "title": "DeepSeek-V4-Flash_百度百科",
+              "url": "https://baike.baidu.com/item/DeepSeek-V4-Flash/67674324",
+              "snippet": "2026年4月24日，DeepSeek-V4模型正式发布并开源，华为云首发适配。"
+            },
+            {
+              "title": "DeepSeek V4.1 Pro 发布时间追踪（2026年12月）：官方 ...",
+              "url": "https://deepseekv4.space/zh/blog/deepseek-v4-1-pro-release-date",
+              "snippet": "5 天之前 · DeepSeek V4.1 Pro 什么时候发布？截至 2026 年 12 月最新核查：整理 V4 Pro 0813 与 V4.1 Flash 官方时间线、已确认事 …阅读更多"
+            },
+            {
+              "title": "DeepSeek V4.1 Flash 1214 发布：并行调用大幅提速，编程 ...",
+              "url": "https://juejin.cn/post/7719049794891677722",
+              "snippet": "2 天之前 · 更新日期 2026.12.14 12 月 14 日，DeepSeek 发布 V4.1 Flash 1214，网页端、App 与官方 API 同步升级，OpenRouter 等 …阅读更多"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "web_search",
+      "args": {
+        "query": "zqxwcevbnmasdfghjkl",
+        "top_k": 3,
+        "engine": "auto"
+      },
+      "result": {
+        "ok": true,
+        "error_type": null,
+        "latency_ms": 0,
+        "content": "搜索「zqxwcevbnmasdfghjkl」（引擎 bing，共 3 条）：\n[1] 为什么Deepseek不提供包月套餐？ - 知乎\n    https://www.zhihu.com/question/2024567135783896014\n    2026年5月12日 · 吃力不讨好。 最新小道消息：deepseek也要开始搞plan了。 且很有可能网页版要套harness，成为类似GPT之类的 …阅读更多\n[2] deepseek、豆包如何本地化安装，形成个人大模型?\n    https://www.zhihu.com/tardis/bd/ans/1910297589695354586\n    2025年5月26日 · 将 DeepSeek、豆包等大模型部署在个人电脑上需要综合考虑硬件配置、模型量化技术和部署工具。以下是分步骤的 …阅读更多\n[3] 如何看待DeepSeek因免费端限额，且无充值入口，被称付费 ...\n    https://www.zhihu.com/question/2107394861363983010\n    如何看待DeepSeek因免费端限额，且无充值入口，被称付费体验直线上升？它们会开放C端个人订阅吗？\n摘要往往不完整；需要正文时用 fetch_page 打开其中某个链接再读。引用时必须带上标题与 URL。",
+        "data": {
+          "query": "zqxwcevbnmasdfghjkl",
+          "engine": "bing",
+          "results": [
+            {
+              "title": "为什么Deepseek不提供包月套餐？ - 知乎",
+              "url": "https://www.zhihu.com/question/2024567135783896014",
+              "snippet": "2026年5月12日 · 吃力不讨好。 最新小道消息：deepseek也要开始搞plan了。 且很有可能网页版要套harness，成为类似GPT之类的 …阅读更多"
+            },
+            {
+              "title": "deepseek、豆包如何本地化安装，形成个人大模型?",
+              "url": "https://www.zhihu.com/tardis/bd/ans/1910297589695354586",
+              "snippet": "2025年5月26日 · 将 DeepSeek、豆包等大模型部署在个人电脑上需要综合考虑硬件配置、模型量化技术和部署工具。以下是分步骤的 …阅读更多"
+            },
+            {
+              "title": "如何看待DeepSeek因免费端限额，且无充值入口，被称付费 ...",
+              "url": "https://www.zhihu.com/question/2107394861363983010",
+              "snippet": "如何看待DeepSeek因免费端限额，且无充值入口，被称付费体验直线上升？它们会开放C端个人订阅吗？"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "get_current_time",
+      "args": {
+        "timezone_name": "Asia/Shanghai"
+      },
+      "result": {
+        "ok": true,
+        "error_type": null,
+        "latency_ms": 0,
+        "content": "当前时间（Asia/Shanghai）：2026-12-17 22:31:22 星期四\nISO 日期：2026-12-17",
+        "data": {
+          "date": "2026-12-17",
+          "time": "22:31:22",
+          "weekday": "星期四",
+          "timezone": "Asia/Shanghai",
+          "timestamp": 1797517882
+        }
+      }
+    },
+    {
+      "tool": "calculate",
+      "args": {
+        "expression": "(1234-987)/987*100"
+      },
+      "result": {
+        "ok": true,
+        "error_type": null,
+        "latency_ms": 0,
+        "content": "(1234-987)/987*100 = 25.0253292806",
+        "data": {
+          "expression": "(1234-987)/987*100",
+          "result": 25.0253292806
+        }
+      }
+    },
+    {
+      "tool": "calculate",
+      "args": {
+        "expression": "sqrt(2)*100"
+      },
+      "result": {
+        "ok": true,
+        "error_type": null,
+        "latency_ms": 0,
+        "content": "sqrt(2)*100 = 141.4213562373",
+        "data": {
+          "expression": "sqrt(2)*100",
+          "result": 141.4213562373
+        }
+      }
+    }
+  ]
+}
