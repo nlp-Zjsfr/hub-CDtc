@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>简历 - {{目标岗位}}</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+                 "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #333;
+    background: #eef1f5;
+    padding: 24px 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ============ 屏幕工具栏 ============ */
+  .toolbar {
+    width: 210mm;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    color: #888;
+    font-size: 12px;
+  }
+
+  .toolbar .placeholder-count { margin-right: auto; }
+
+  .toolbar button {
+    border: 0;
+    border-radius: 4px;
+    padding: 7px 14px;
+    color: #fff;
+    background: #1f4e79;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .toolbar button:hover { opacity: .9; }
+
+  .resume {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    background: #fff;
+    padding: 16mm 15mm;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, .12);
+  }
+
+  /* ============ 头部 ============ */
+  header {
+    border-bottom: 3px solid #1f4e79;
+    padding-bottom: 12px;
+    margin-bottom: 4px;
+  }
+
+  h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1f4e79;
+    letter-spacing: 3px;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  .job-target {
+    display: inline-block;
+    margin-left: 12px;
+    font-size: 13px;
+    color: #fff;
+    background: #1f4e79;
+    border-radius: 3px;
+    padding: 2px 10px;
+    vertical-align: middle;
+    letter-spacing: .5px;
+  }
+
+  .contact {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    font-size: 12.5px;
+    color: #555;
+  }
+
+  .contact span { white-space: nowrap; }
+
+  /* ============ 区块标题 ============ */
+  .section-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #1f4e79;
+    letter-spacing: 1px;
+    padding-left: 10px;
+    border-left: 4px solid #1f4e79;
+    margin: 20px 0 10px;
+    line-height: 1.2;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* ============ 条目 ============ */
+  .entry { margin-bottom: 12px; }
+  .entry:last-child { margin-bottom: 0; }
+
+  .entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 3px;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .entry-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #223;
+  }
+
+  .entry-sub {
+    font-size: 12.5px;
+    color: #1f4e79;
+    font-weight: 600;
+    margin-left: 8px;
+  }
+
+  .entry-date {
+    font-size: 12px;
+    color: #888;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tech-stack {
+    font-size: 12px;
+    color: #666;
+    background: #f4f7fa;
+    border-left: 3px solid #b9cfe4;
+    padding: 3px 8px;
+    margin: 4px 0 5px;
+    border-radius: 0 2px 2px 0;
+  }
+
+  .tech-stack b { color: #1f4e79; font-weight: 600; }
+
+  ul.bullets {
+    list-style: none;
+    padding-left: 2px;
+  }
+
+  ul.bullets li {
+    position: relative;
+    padding-left: 14px;
+    margin-bottom: 3px;
+    text-align: justify;
+  }
+
+  ul.bullets li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 9px;
+    width: 4px;
+    height: 4px;
+    background: #1f4e79;
+    border-radius: 50%;
+  }
+
+  /* 数字/成果高亮 */
+  .hl { color: #1f4e79; font-weight: 600; }
+
+  /* ============ 技能表 ============ */
+  .skill-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 5px;
+    align-items: flex-start;
+  }
+
+  .skill-label {
+    flex: 0 0 108px;
+    font-weight: 700;
+    color: #1f4e79;
+    font-size: 12.5px;
+    text-align: justify;
+    text-align-last: justify;
+  }
+
+  .skill-value {
+    flex: 1;
+    font-size: 12.8px;
+    color: #444;
+    text-align: justify;
+  }
+
+  /* ============ 自我评价 ============ */
+  .summary p { text-align: justify; margin-bottom: 4px; }
+
+  /* ============ 打印 ============ */
+  @page { size: A4; margin: 0; }
+
+  @media print {
+    body {
+      background: #fff;
+      padding: 0;
+      font-size: 12.5px;
+    }
+    .toolbar { display: none !important; }
+    .resume {
+      width: 100%;
+      min-height: auto;
+      box-shadow: none;
+      padding: 12mm 13mm;
+    }
+    .entry { page-break-inside: avoid; }
+  }
+
+  @media screen and (max-width: 800px) {
+    .toolbar,
+    .resume { width: 100%; }
+    .toolbar { padding: 0 16px; }
+    .resume { padding: 20px 16px; min-height: auto; }
+    .entry-head { flex-direction: column; gap: 2px; }
+    .skill-row { flex-direction: column; gap: 2px; }
+    .skill-label { flex: none; text-align: left; text-align-last: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span class="placeholder-count" id="placeholder-count">正在检查占位符…</span>
+  <button type="button" onclick="window.print()">打印 / 保存为 PDF</button>
+</div>
+
+<div class="resume">
+
+  <!-- ==================== 头部 ==================== -->
+  <header>
+    <h1>{{姓名}}</h1>
+    <span class="job-target">{{目标岗位}}</span>
+    <div class="contact">
+      <span>📱 {{手机号}}</span>
+      <span>✉️ {{邮箱}}</span>
+      <span>📍 {{所在城市}}</span>
+      <!-- 可选：如有 GitHub / 个人主页，取消注释并填写真实链接
+      <span>💻 GitHub 链接</span>
+      <span>🔗 个人主页</span>
+      -->
+    </div>
+  </header>
+
+  <!-- ==================== 专业技能 ==================== -->
+  <div class="section-title">专业技能</div>
+
+  <div class="skill-row">
+    <div class="skill-label">{{技能1-类别}}</div>
+    <div class="skill-value">{{技能1-内容}}</div>
+  </div>
+
+  <div class="skill-row">
+    <div class="skill-label">{{技能2-类别}}</div>
+    <div class="skill-value">{{技能2-内容}}</div>
+  </div>
+
+  <div class="skill-row">
+    <div class="skill-label">{{技能3-类别}}</div>
+    <div class="skill-value">{{技能3-内容}}</div>
+  </div>
+
+  <div class="skill-row">
+    <div class="skill-label">{{技能4-类别}}</div>
+    <div class="skill-value">{{技能4-内容}}</div>
+  </div>
+
+  <!-- ==================== 教育背景 ==================== -->
+  <div class="section-title">教育背景</div>
+  <div class="entry">
+    <div class="entry-head">
+      <div class="entry-title">{{教育-学校}}
+        <span class="entry-sub">{{教育-专业}} · {{教育-学历}}</span>
+      </div>
+      <div class="entry-date">{{教育-起止时间}}</div>
+    </div>
+    <ul class="bullets">
+      <li>主修课程：{{教育-主修课程}}</li>
+      <li>荣誉 / 成绩：{{教育-荣誉或成绩}}</li>
+    </ul>
+  </div>
+
+  <!-- ==================== 工作经历 ==================== -->
+  <div class="section-title">工作经历</div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <div class="entry-title">{{工作1-公司名称}}
+        <span class="entry-sub">{{工作1-职位}}</span>
+      </div>
+      <div class="entry-date">{{工作1-起止时间}}</div>
+    </div>
+    <ul class="bullets">
+      <li>{{工作1-成果1}}</li>
+      <li>{{工作1-成果2}}</li>
+      <li>{{工作1-成果3}}</li>
+      <li>{{工作1-成果4}}</li>
+    </ul>
+  </div>
+
+  <!-- ==================== 项目经历 ==================== -->
+  <div class="section-title">项目经历</div>
+
+  <!-- 项目要点建议写成：<b>小标题：</b>动作 + 方法 + 结果；关键数字用 <span class="hl">...</span> 高亮 -->
+
+  <!-- 第一条项目：建议保留 5 条要点；不适用时删除多余 li -->
+  <div class="entry">
+    <div class="entry-head">
+      <div class="entry-title">{{项目1-名称}}
+        <span class="entry-sub">{{项目1-角色}}</span>
+      </div>
+      <div class="entry-date">{{项目1-起止时间}}</div>
+    </div>
+    <div class="tech-stack">
+      <b>技术栈：</b>{{项目1-技术栈}}
+    </div>
+    <ul class="bullets">
+      <li>{{项目1-成果1}}</li>
+      <li>{{项目1-成果2}}</li>
+      <li>{{项目1-成果3}}</li>
+      <li>{{项目1-成果4}}</li>
+      <li>{{项目1-成果5}}</li>
+    </ul>
+  </div>
+
+  <!-- 第二条项目：建议保留 4 条要点 -->
+  <div class="entry">
+    <div class="entry-head">
+      <div class="entry-title">{{项目2-名称}}
+        <span class="entry-sub">{{项目2-角色}}</span>
+      </div>
+      <div class="entry-date">{{项目2-起止时间}}</div>
+    </div>
+    <div class="tech-stack">
+      <b>技术栈：</b>{{项目2-技术栈}}
+    </div>
+    <ul class="bullets">
+      <li>{{项目2-成果1}}</li>
+      <li>{{项目2-成果2}}</li>
+      <li>{{项目2-成果3}}</li>
+      <li>{{项目2-成果4}}</li>
+    </ul>
+  </div>
+
+  <!-- 第三条项目：建议保留 2 条要点 -->
+  <div class="entry">
+    <div class="entry-head">
+      <div class="entry-title">{{项目3-名称}}
+        <span class="entry-sub">{{项目3-角色}}</span>
+      </div>
+      <div class="entry-date">{{项目3-起止时间}}</div>
+    </div>
+    <div class="tech-stack">
+      <b>技术栈：</b>{{项目3-技术栈}}
+    </div>
+    <ul class="bullets">
+      <li>{{项目3-成果1}}</li>
+      <li>{{项目3-成果2}}</li>
+    </ul>
+  </div>
+
+  <!-- ==================== 自我评价 ==================== -->
+  <div class="section-title">自我评价</div>
+  <div class="summary">
+    <ul class="bullets">
+      <li>{{自我评价1}}</li>
+      <li>{{自我评价2}}</li>
+      <li>{{自我评价3}}</li>
+      <li>{{自我评价4}}</li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var root = document.querySelector('.resume');
+  var countEl = document.getElementById('placeholder-count');
+  if (!root || !countEl) return;
+
+  var tokens = (root.innerText + ' ' + document.title).match(/\{\{[^{}]+\}\}/g) || [];
+  var unique = new Set(tokens);
+  countEl.textContent = unique.size
+    ? '草稿：还有 ' + unique.size + ' 类占位符待补全'
+    : '占位符已全部补全';
+})();
+</script>
+</body>
+</html>
