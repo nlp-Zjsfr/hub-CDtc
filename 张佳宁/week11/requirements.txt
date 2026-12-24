@@ -1,0 +1,4 @@
+openai>=1.50.0
+numpy>=1.26.0
+python-dotenv>=1.0.0
+# 如需本地 BGE 向量与精排，使用已安装的 torch + transformers 即可自动加速

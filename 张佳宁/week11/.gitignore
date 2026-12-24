@@ -1,0 +1,14 @@
+.env
+.env.local
+__pycache__/
+*.py[cod]
+data/index/
+data/logs/*.jsonl
+data/outputs/*.md
+.DS_Store
+.idea/
+.vscode/
+*.pt
+*.pth
+*.bin
+*.safetensors
