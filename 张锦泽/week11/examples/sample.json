@@ -1,0 +1,26 @@
+{
+  "demo": true,
+  "threshold_percent": 3,
+  "baseline": {
+    "version": "v1.0.0",
+    "device": "Galaxy A05",
+    "scenario": "固定流程10分钟",
+    "memory_scope": "PSS",
+    "jank_scope": "per_10min",
+    "metrics": {
+      "first_launch": 15.0, "cold_launch": 12.0, "fps": 55.0,
+      "jank": 40, "big_jank": 10, "avg_memory": 500, "peak_memory": 550
+    }
+  },
+  "candidate": {
+    "version": "v1.1.0",
+    "device": "Galaxy A05",
+    "scenario": "固定流程10分钟",
+    "memory_scope": "PSS",
+    "jank_scope": "per_10min",
+    "metrics": {
+      "first_launch": 14.2, "cold_launch": 12.1, "fps": 58.0,
+      "jank": 25, "big_jank": 13, "avg_memory": 470, "peak_memory": 545
+    }
+  }
+}
