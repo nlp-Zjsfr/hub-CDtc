@@ -1,0 +1,50 @@
+[
+  {
+    "question": "BlackScholesPricer 的 priceValue 里，变量 spot 从哪来？",
+    "skills_hit": [
+      "risk_data_lineage"
+    ],
+    "skills_injected": true,
+    "step_count": 1,
+    "tools": [
+      "joern_dataflow"
+    ],
+    "final_answer": "范围：市场风险源码\n对象：`BlackScholesPricer.priceValue.spot`\n\n| from | to | 关系 | 证据 | 出处 |\n|---|---|---|---|---|\n| `priceValue` 参数 `market` | `market.spot` | 读到的路径 | joern_dataflow | local-def-use |\n| `market.spot.amount.toDouble()` | `spot` | 赋值 | joern_dataflow | local-def-use |\n| `spot` | `d1` | 被下游引用 | joern_dataflow | local-def-use |\n| `spot` | `price` | 被下游引用 | joern_dataflow | local-def-use |\n\n结论：`spot` 在本方法内不来自 `option`，而是由入参 `market` 的 `spot.amount` 转成 `Double` 得到：\n`变量 spot = market.spot.amount.toDouble()`。随后 `spot` 进入 `d1` 和 `price`（`price` 是 `$return` 用到的返回名）。\n\n引擎说明：本次引擎是 `local-def-use`（本机 PATH / JOERN_HOME 找不到 joern，未执行 Joern），是 Kotlin 赋值的过程内 def-use，不是 CPG/DDG。若必须要 Joern 结论，安装并设置 `JOERN_HOME` 后用同一 `class_name` 重跑。\n\n未证实：方法体之外的链路（`market.spot` 在调用方是如何装填的、`spot.amount` 的上游来源）——`joern_dataflow` 只做过程内切片，工具返回里没有这些边，不补。\n\n边界：以上只是源码变量流；没有涉及任何风险数字改动或监管报送结论。",
+    "trace": "C:\\Users\\Qiany\\hub-CDtc\\张倩瑜\\week11\\outputs\\harness_20261224_225312_q1.json"
+  },
+  {
+    "question": "贷款 EAD 和 Black-Scholes 期权价格是不是同一个业务对象？先做语义召回，再用判定工具。不要因为词表里有 EAD 就说源码里有这个 class。",
+    "skills_hit": [
+      "risk_data_lineage"
+    ],
+    "skills_injected": true,
+    "step_count": 3,
+    "tools": [
+      "semantic_embed",
+      "semantic_embed",
+      "verify_dependency"
+    ],
+    "final_answer": "范围：信用风险词表条目与市场风险源码方法各一项。\n对象：`business-glossary` 的 `glossary:ead`（贷款 EAD）与 `BlackScholesPricer.price`（期权价格）\n\n| from | to | 关系 | 证据 | 出处 |\n|---|---|---|---|---|\n| loan Exposure At Default (EAD) | glossary:ead | 词表条目（不是源码 class） | semantic_embed | 余弦 0.9248（过阈值 0.6300） |\n| Black-Scholes option price | code:BlackScholesPricer.price | 源码方法候选 | semantic_embed | 余弦 0.8674（过阈值 0.6300） |\n| loan EAD | Black-Scholes option price | 负类：按该模型既不是同一业务对象，也看不出依赖 | verify_dependency | P(正类) 0.0001 / P(负类) 0.9999 |\n\n**结论**：不是同一个业务对象。CrossEncoder 将这一对判为负类，P(正类) 0.0001。这两条召回还出现过 `glossary:lgd`（0.8188 和 0.8424 两次），它明确写着「Not Black-Scholes price」，这是另一条词表条目，同样只是候选，并不是源码。\n\n未证实：\n- 这两者之间没有血缘边。我没有调用 `joern_dataflow` 查询 `BlackScholesPricer` 的内部变量流，因为本次问题只是判断「是否同一对象」，不是判断源码赋值；如需要，可以再查这个 class。\n- 本次只做了 2 次 `semantic_embed` 和 1 次 `verify_dependency`，没有出现 empty / timeout / exec_error。\n\n边界：`glossary:ead` 是 `business-glossary` 词表条目，检索返回明确标注「This term is not a class in the equity-option risk engine」，因此仓库里没有 EAD class。召回过阈值只是候选（多条同时过线，且阈值不是为全库检索标定的），所以不能当成依赖。CrossEncoder 分数只是这个模型的分类结果，不是监管报送结论。",
+    "trace": "C:\\Users\\Qiany\\hub-CDtc\\张倩瑜\\week11\\outputs\\harness_20261224_225312_q2.json"
+  },
+  {
+    "question": "VaR 和 Expected Shortfall 在市场风险监管里分别对应哪条计量要求？",
+    "skills_hit": [
+      "risk_data_lineage"
+    ],
+    "skills_injected": true,
+    "step_count": 8,
+    "tools": [
+      "query_graph",
+      "search_regulation",
+      "search_regulation",
+      "search_regulation",
+      "search_regulation",
+      "query_graph",
+      "query_graph",
+      "query_graph"
+    ],
+    "final_answer": "## 范围与对象\n\n**范围：监管口径**（BIS Basel MAR 已下载章节，生效日期 2023-01-01），不是源码。\n\n**对象：** VaR 与 Expected Shortfall 在市场风险监管中的计量要求。本次没有调用 `joern_dataflow`、`extract_code_entities`、`semantic_embed` 或 `verify_dependency`，因此**源码侧没有证据**：仓库里没有任何 class 或变量被本次工具返回证实与下列法条存在血缘。\n\n## 监管证据清单\n\n| from | to | 关系 | 证据 | 出处 |\n|---|---|---|---|---|\n| Expected Shortfall | 置信水平计量要求 | 定义/参数 | `search_regulation`：「In calculating ES, a bank must use a 97.5th percentile, one-tailed confidence level.」 | mar33 33.3，生效 2023-01-01 |\n| Expected Shortfall | 流动性期限缩放 | 定义/参数 | `search_regulation`：ES 须反映 MAR33.12 的流动性期限；基础期限（base horizon）T = 10 天，并在该结果上做缩放；Table 1 的 LHj 为 10 / 20 / 40 / 60 / 120 | mar33 33.4，生效 2023-01-01 |\n| Expected Shortfall | 风险因子分档 n | 定义/参数 | `search_regulation`：n 按风险因子大类（Table 2）确定，逐 desk 可上调，上调后须为 20、40、60 或 120 天，并且流动性期限以相关工具到期日为上限（capped at the maturity of the related instrument） | mar33 33.12，生效 2023-01-01 |\n| 违约风险资本要求（IMA 侧） | VaR 模型 | 计量要求 | `search_regulation`：「Default risk must be measured using a value-at-risk (VaR) model.」使用含压力期的 10 年数据、一年流动性期限（one-year liquidity horizon） | mar33 33.20，生效 2023-01-01 |\n| SBM、DRC_SA、RRAO | FRTB_SA | COMPONENT_OF | `query_graph` components：三个组件全集（incoming）；依据「the capital requirement under the sensitivities-based method, the default risk capital (DRC) requirement and the residual risk add-on (RRAO)」 | mar20 20.4，抽法 rule / mar20-three-components |\n\n## 回答要点\n\n- **ES** 对应 **MAR33「Calculation of expected shortfall」**：需要按 97.5th percentile 单尾置信水平计算（33.3），基础期限为 10 天，再按流动性期限缩放（33.4），流动性期限 n 按风险因子分档（33.12，Table 2），LHj 长度为 10/20/40/60/120（33.4 Table 1）。\n- **VaR** 在本次返回中出现于 **MAR33.20**，也就是内部模型法下的**违约风险资本要求**，该项要求「违约风险必须用 VaR 模型计量」，使用 10 年数据和一年流动性期限。\n- **FRTB_SA** 由 SBM、DRC_SA、RRAO 三块组成（mar20 20.4），组件中没有 VaR 或 ES 节点。\n\n## 未证实\n\n- 未返回最经典的 **99% / 10 天持有期 VaR（及 stressed VaR）** 条款段落。我已用「value at risk 99th percentile ten day holding period internal model」和「stressed value at risk 10 day 99% holding period additional capital」检索，返回的是 mar11.x、mar30.x、mar33.20 等段落，**没有**该条定义。检索只返回最相似的几段，所以这不能说明「监管里没有这条」。\n- **ES 节点在图谱里的组件关系**：`query_graph`（node=ES, COMPONENT_OF）返回「暂无数据 / 没有查到 ES 上的 COMPONENT_OF」；这是**范围内没有命中（empty）**，不是程序故障。请不要把它写成「ES 没有上游依赖」。\n- **调用失败（不是 empty）**：`query_graph` 的 node=`MAR33` 两次均返回「无法唯一解析 MAR33，不在图的节点里」，建议改用节点 id（ES、CRE32、FRTB SA 等）。按「同组参数失败两次就停」已停止，**不据此写成关系不存在**。\n\n## 边界\n\n- 本次只引用已下载 Basel MAR 章节的原文数字（97.5th percentile、10 天基础期限、LHj 10/20/40/60/120、一年流动性期限、mar20 20.4），没有改动任何风险数字，也没有推算资本要求。\n- 图谱中没有的边已写明「图里没有返回这条边 / 解析失败」，没有补边。\n- 以上是监管条文归属，不是对 `damianhoward/risk-engine` 中任何 `valueAtRisk` 计算实现的赋值或调用结论；参数法与历史模拟法各自的 `valueAtRisk` 若要追溯赋值，需要另行带 `class_name` 调 `joern_dataflow`。",
+    "trace": "C:\\Users\\Qiany\\hub-CDtc\\张倩瑜\\week11\\outputs\\harness_20261224_225312_q3.json"
+  }
+]
