@@ -1,0 +1,159 @@
+{
+  "question": "VaR 和 Expected Shortfall 在市场风险监管里分别对应哪条计量要求？",
+  "mode": "function_call",
+  "steps": [
+    {
+      "step": 1,
+      "thought": "**范围：监管口径（Basel MAR / OSFI CAR 市场风险章节），非源码。**\n\n我先查看监管关系图上的组件关系和法条原文。",
+      "tool": "query_graph",
+      "args": {
+        "op": "components",
+        "node": "FRTB SA",
+        "rel": "COMPONENT_OF"
+      },
+      "observation": "【图谱】FRTB_SA 的 COMPONENT_OF 全集。\n共 3 个，方向 incoming：SBM、DRC_SA、RRAO\nSBM -[COMPONENT_OF]-> FRTB_SA\n   依据 mar20 20.4 https://www.bis.org/committees/bcbs/basel-framework/standard/mar/20/inforce/2023-01-01/published/2020-03-27#20.4\n   「The standardised approach capital requirement is the simple sum of three components: the capital requirement under the sensitivities-based method, the default risk capital (DRC) requirement and the residual risk add-on (RRAO)」\n   抽法 rule / mar20-three-components\nDRC_SA -[COMPONENT_OF]-> FRTB_SA\n   依据 mar20 20.4 https://www.bis.org/committees/bcbs/basel-framework/standard/mar/20/inforce/2023-01-01/published/2020-03-27#20.4\n   「The standardised approach capital requirement is the simple sum of three components: the capital requirement under the sensitivities-based method, the default risk capital (DRC) requirement and the residual risk add-on (RRAO)」\n   抽法 rule / mar20-three-components\nRRAO -[COMPONENT_OF]-> FRTB_SA\n   依据 mar20 20.4 https://www.bis.org/committees/bcbs/basel-framework/standard/mar/20/inforce/2023-01-01/published/2020-03-27#20.4\n   「The standardised approach capital requirement is the simple sum of three components: the capital requirement under the sensitivities-based method, the default risk capital (DRC) requirement and the residual risk add-on (RRAO)」\n   抽法 rule / mar20-three-components\n来源：data/reg/graph。每条边带 url 和抽法。",
+      "ok": true,
+      "error_type": null,
+      "latency_ms": 3,
+      "tokens": {
+        "prompt": 3287,
+        "completion": 473
+      }
+    },
+    {
+      "step": 2,
+      "thought": "**范围：监管口径（Basel MAR / OSFI CAR 市场风险章节），非源码。**\n\n我先查看监管关系图上的组件关系和法条原文。",
+      "tool": "search_regulation",
+      "args": {
+        "query": "expected shortfall 97.5% confidence level liquidity horizons",
+        "family": "market_ima",
+        "top_k": 5
+      },
+      "observation": "【检索】hybrid 返回 5 段。向量路是 Qwen3-Embedding + FAISS IndexFlatIP，关键词路是 BM25，hybrid 用 RRF。\n改写后的查询：expected shortfall 97.5% confidence level liquidity horizons\n1. [mar33 33.4] Calculation of expected shortfall\n   生效 2023-01-01  https://www.bis.org/committees/bcbs/basel-framework/standard/mar/33/inforce/2023-01-01/published/2020-06-05#33.4\n   【mar33 33.4】 Calculation of expected shortfall LHj is the liquidity horizon j, with lengths in the following table: Liquidity horizons, j | Table 1 j | LHj 1 | 10 2 | 20 3 | 40 4 | 60 5 | 120\n2. [mar33 33.3] Calculation of expected shortfall\n   生效 2023-01-01  https://www.bis.org/committees/bcbs/basel-framework/standard/mar/33/inforce/2023-01-01/published/2020-06-05#33.3\n   【mar33 33.3】 Calculation of expected shortfall In calculating ES, a bank must use a 97.5th percentile, one-tailed confidence level.\n3. [mar33 33.4] Calculation of expected shortfall\n   生效 2023-01-01  https://www.bis.org/committees/bcbs/basel-framework/standard/mar/33/inforce/2023-01-01/published/2020-06-05#33.4\n   【mar33 33.4】 Calculation of expected shortfall In calculating ES, the liquidity horizons described in MAR33.12 must be reflected by scaling an ES calculated on a base horizon. The ES for a liquidity horizon must be calculated from an ES at a base liquidity horizon of 10 days with scaling applied to this base horizon result as expressed below, where: ES is the regulatory liquidity-adjusted ES; T is the length of the base horizon, ie 10 days; EST(P) is the ES at horizon T of a portfolio with positions P = (pi) with respect to shocks to all risk factors that the positions P are exposed to; EST(P, j) is the ES at horizon T of a portfolio with positions P = (pi) with respect to shocks for each po…\n4. [mar33 33.12] Calculation of expected shortfall\n   生效 2023-01-01  https://www.bis.org/committees/bcbs/basel-framework/standard/mar/33/inforce/2023-01-01/published/2020-06-05#33.12\n   【mar33 33.12】 Calculation of expected shortfall n is determined for each broad category of risk factor as set out in Table 2. However, on a desk-by-desk basis, n can be increased relative to the values in the table below (ie the liquidity horizon specified below can be treated as a floor). Where n is increased, the increased horizon must be 20, 40, 60 or 120 days and the rationale must be documented and be subject to supervisory approval. Furthermore, liquidity horizons should be capped at the maturity of the related instrument. Liquidity horizon n by risk factor | Table 2 Risk factor category | n | | Risk factor category | n Interest rate: specified currencies - EUR, USD, GBP, AUD, JPY, SEK…\n5. [mar33 33.12] Calculation of expected shortfall\n   生效 2023-01-01  https://www.bis.org/committees/bcbs/basel-framework/standard/mar/33/inforce/2023-01-01/published/2020-06-05#33.12\n   【mar33 33.12】 Calculation of expected shortfall As set out in MAR33.4, a scaled ES must be calculated based on the liquidity horizon n defined below. n is calculated per the following conditions: Banks must map each risk factor on to one of the risk factor categories shown below using consistent and clearly documented procedures. The mapping of risk factors must be: set out in writing; validated by the bank’s risk management; made available to supervisors; and subject to internal audit. set out in writing; validated by the bank’s risk management; made available to supervisors; and subject to internal audit.\n来源：BIS / OSFI 已下载章节。数字只引用上面出现过的原文。",
+      "ok": true,
+      "error_type": null,
+      "latency_ms": 1857,
+      "tokens": {
+        "prompt": 3287,
+        "completion": 473
+      }
+    },
+    {
+      "step": 3,
+      "thought": "**范围：监管口径（Basel MAR / OSFI CAR 市场风险章节），非源码。**\n\n我先查看监管关系图上的组件关系和法条原文。",
+      "tool": "search_regulation",
+      "args": {
+        "query": "value at risk 99% 10 day holding period stressed VaR",
+        "family": "market_framework",
+        "top_k": 5
+      },
+      "observation": "【检索】hybrid 返回 5 段。向量路是 Qwen3-Embedding + FAISS IndexFlatIP，关键词路是 BM25，hybrid 用 RRF。\n改写后的查询：value at risk 99% 10 day holding period stressed VaR\n1. [mar11 11.5] Definition and scope of application\n   生效 2023-01-01  https://www.bis.org/committees/bcbs/basel-framework/standard/mar/11/inforce/2023-01-01/published/2020-03-27#11.5\n   【mar11 11.5】 Definition and scope of application Holdings of capital instruments that are deducted from a bank’s capital or risk weighted at 1250% are not allowed to be included in the market risk framework. This includes: holdings of the bank’s own eligible regulatory capital instruments; and holdings of other banks’, securities firms’ and other financial entities’ eligible regulatory capital instruments, as well as intangible assets, where the national supervisor requires that such assets are deducted from capital. Where a bank demonstrates that it is an active market-maker, then a national supervisor may establish a dealer exception for holdings of other banks’, securities firms’, and oth…\n2. [mar11 11.2] Definition and scope of application\n   生效 2023-01-01  https://www.bis.org/committees/bcbs/basel-framework/standard/mar/11/inforce/2023-01-01/published/2020-03-27#11.2\n   【mar11 11.2】 Definition and scope of application All transactions, including forward sales and purchases, shall be included in the calculation of capital requirements as of the date on which they were entered into. Although regular reporting will in principle take place only at intervals (quarterly in most countries), banks are expected to manage their market risk in such a way that the capital requirements are being met on a continuous basis, including at the close of each business day. Supervisory authorities have at their disposal a number of effective measures to ensure that banks do not window-dress by showing significantly lower market risk positions on reporting dates. Banks will also…\n3. [mar11 11.9] Methods of measuring market risk\n   生效 2023-01-01  https://www.bis.org/committees/bcbs/basel-framework/standard/mar/11/inforce/2023-01-01/published/2020-03-27#11.9\n   【mar11 11.9】 Methods of measuring market risk All banks must calculate the market risk capital requirement using the standardised approach for the following: securitisation exposures; and equity investments in funds that cannot be looked through but are assigned to the trading book in accordance to the conditions set out in RBC25.8(5)(b).\n4. [mar11 11.3] Definition and scope of application\n   生效 2023-01-01  https://www.bis.org/committees/bcbs/basel-framework/standard/mar/11/inforce/2023-01-01/published/2020-03-27#11.3\n   【mar11 11.3】 Definition and scope of application A matched currency risk position will protect a bank against loss from movements in exchange rates, but will not necessarily protect its capital adequacy ratio. If a bank has its capital denominated in its domestic currency and has a portfolio of foreign currency assets and liabilities that is completely matched, its capital/asset ratio will fall if the domestic currency depreciates. By running a short risk position in the domestic currency, the bank can protect its capital adequacy ratio, although the risk position would lead to a loss if the domestic currency were to appreciate. Supervisory authorities are free to allow banks to protect thei…\n5. [mar11 11.1] Definition and scope of application\n   生效 2023-01-01  https://www.bis.org/committees/bcbs/basel-framework/standard/mar/11/inforce/2023-01-01/published/2020-03-27#11.1\n   【mar11 11.1】 Definition and scope of application Market risk is defined as the risk of losses arising from movements in market prices. The risks subject to market risk capital requirements include but are not limited to: default risk, interest rate risk, credit spread risk, equity risk, foreign exchange (FX) risk and commodities risk for trading book instruments; and FX risk and commodities risk for banking book instruments.\n来源：BIS / OSFI 已下载章节。数字只引用上面出现过的原文。",
+      "ok": true,
+      "error_type": null,
+      "latency_ms": 30,
+      "tokens": {
+        "prompt": 3287,
+        "completion": 473
+      }
+    },
+    {
+      "step": 4,
+      "thought": "FRTB SA 的组件是 SBM、DRC_SA、RRAO，共三块，没有 VaR 或 ES 节点，所以 VaR 和 ES 更可能落在内部模型法一侧。接下来我会核对 VaR 的原文出处。",
+      "tool": "search_regulation",
+      "args": {
+        "query": "value at risk 99th percentile ten day holding period internal model",
+        "family": "market_ima",
+        "top_k": 5
+      },
+      "observation": "【检索】hybrid 返回 5 段。向量路是 Qwen3-Embedding + FAISS IndexFlatIP，关键词路是 BM25，hybrid 用 RRF。\n改写后的查询：value at risk 99th percentile ten day holding period internal model\n1. [mar30 30.10] Qualitative standards\n   生效 2023-01-01  https://www.bis.org/committees/bcbs/basel-framework/standard/mar/30/inforce/2023-01-01/published/2024-07-05#30.10\n   【mar30 30.10】 Qualitative standards Internal models used to determine market risk capital requirements are likely to differ from those used by a bank in its day-to-day internal risk management functions. Nevertheless, the core design elements of both the market risk capital requirement model and the internal risk management model should be the same. Valuation models that are a feature of both models should be similar. These valuation models must be an integral part of the internal identification, measurement, management and internal reporting of price risks within the bank’s trading desks. Internal risk management models should, at a minimum, be used to assess the risk of the positions that …\n2. [mar33 33.20] Calculation of default risk capital requirement\n   生效 2023-01-01  https://www.bis.org/committees/bcbs/basel-framework/standard/mar/33/inforce/2023-01-01/published/2020-06-05#33.20\n   【mar33 33.20】 Calculation of default risk capital requirement Default risk must be measured using a value-at-risk (VaR) model. Banks must use a default simulation model with two types of systematic risk factors. Default correlations must be based on credit spreads or on listed equity prices. Correlations must be based on data covering a period of 10 years that includes a period of stress as defined in MAR33.5 and based on a one-year liquidity horizon. Banks must have clear policies and procedures that describe the correlation calibration process, documenting in particular in which cases credit spreads or equity prices are used. Banks have the discretion to apply a minimum liquidity horizon o…\n3. [mar30 30.16] Qualitative standards\n   生效 2023-01-01  https://www.bis.org/committees/bcbs/basel-framework/standard/mar/30/inforce/2023-01-01/published/2024-07-05#30.16\n   【mar30 30.16】 Qualitative standards At a minimum, the scope of the independent review must include the following: the organisation of the risk control unit; the adequacy of the documentation of the risk management model and process; the accuracy and appropriateness of market risk management models (including any significant changes); the verification of the consistency, timeliness and reliability of data sources used to run internal models, including the independence of such data sources; the approval process for risk pricing models and valuation systems used by the bank’s front- and back-office personnel; the scope of market risks reflected in the trading desk risk management models; the in…\n4. [mar30 30.8] Qualitative standards\n   生效 2023-01-01  https://www.bis.org/committees/bcbs/basel-framework/standard/mar/30/inforce/2023-01-01/published/2024-07-05#30.8\n   【mar30 30.8】 Qualitative standards A distinct unit of the bank that is separate from the unit that designs and implements the internal models must conduct the initial and ongoing validation of all internal models used to determine market risk capital requirements. The model validation unit must validate all internal models used for purposes of the IMA on at least an annual basis.\n5. [mar30 30.17] Model validation standards\n   生效 2023-01-01  https://www.bis.org/committees/bcbs/basel-framework/standard/mar/30/inforce/2023-01-01/published/2024-07-05#30.17\n   【mar30 30.17】 Model validation standards Banks must maintain a process to ensure that their internal models have been adequately validated by suitably qualified parties independent of the model development process to ensure that each model is conceptually sound and adequately reflects all material risks. Model validation must be conducted both when the model is initially developed and when any significant changes are made to the model. The bank must revalidate its models periodically, particularly when there have been significant structural changes in the market or changes to the composition of the bank’s portfolio that might lead to the models no longer being adequate. Model validation must…\n来源：BIS / OSFI 已下载章节。数字只引用上面出现过的原文。",
+      "ok": true,
+      "error_type": null,
+      "latency_ms": 49,
+      "tokens": {
+        "prompt": 6197,
+        "completion": 706
+      }
+    },
+    {
+      "step": 5,
+      "thought": "FRTB SA 的组件是 SBM、DRC_SA、RRAO，共三块，没有 VaR 或 ES 节点，所以 VaR 和 ES 更可能落在内部模型法一侧。接下来我会核对 VaR 的原文出处。",
+      "tool": "search_regulation",
+      "args": {
+        "query": "stressed value at risk 10 day 99% holding period additional capital",
+        "family": "market_framework",
+        "top_k": 5
+      },
+      "observation": "【检索】hybrid 返回 5 段。向量路是 Qwen3-Embedding + FAISS IndexFlatIP，关键词路是 BM25，hybrid 用 RRF。\n改写后的查询：stressed value at risk 10 day 99% holding period additional capital\n1. [mar11 11.5] Definition and scope of application\n   生效 2023-01-01  https://www.bis.org/committees/bcbs/basel-framework/standard/mar/11/inforce/2023-01-01/published/2020-03-27#11.5\n   【mar11 11.5】 Definition and scope of application Holdings of capital instruments that are deducted from a bank’s capital or risk weighted at 1250% are not allowed to be included in the market risk framework. This includes: holdings of the bank’s own eligible regulatory capital instruments; and holdings of other banks’, securities firms’ and other financial entities’ eligible regulatory capital instruments, as well as intangible assets, where the national supervisor requires that such assets are deducted from capital. Where a bank demonstrates that it is an active market-maker, then a national supervisor may establish a dealer exception for holdings of other banks’, securities firms’, and oth…\n2. [mar11 11.2] Definition and scope of application\n   生效 2023-01-01  https://www.bis.org/committees/bcbs/basel-framework/standard/mar/11/inforce/2023-01-01/published/2020-03-27#11.2\n   【mar11 11.2】 Definition and scope of application All transactions, including forward sales and purchases, shall be included in the calculation of capital requirements as of the date on which they were entered into. Although regular reporting will in principle take place only at intervals (quarterly in most countries), banks are expected to manage their market risk in such a way that the capital requirements are being met on a continuous basis, including at the close of each business day. Supervisory authorities have at their disposal a number of effective measures to ensure that banks do not window-dress by showing significantly lower market risk positions on reporting dates. Banks will also…\n3. [mar11 11.4] Definition and scope of application\n   生效 2023-01-01  https://www.bis.org/committees/bcbs/basel-framework/standard/mar/11/inforce/2023-01-01/published/2020-03-27#11.4\n   【mar11 11.4】 Definition and scope of application No FX risk capital requirement need apply to positions related to items that are deducted from a bank’s capital when calculating its capital base.\n4. [mar11 11.8] Methods of measuring market risk\n   生效 2023-01-01  https://www.bis.org/committees/bcbs/basel-framework/standard/mar/11/inforce/2023-01-01/published/2020-03-27#11.8\n   【mar11 11.8】 Methods of measuring market risk This will: serve as an indication of the fallback capital requirement for those desks that fail the eligibility criteria for inclusion in the bank’s internal model as outlined in MAR30, MAR32 and MAR33; generate information on the capital outcomes of the internal models relative to a consistent benchmark and facilitate comparison in implementation between banks and/or across jurisdictions; monitor over time the relative calibration of standardised and modelled approaches, facilitating adjustments as needed; and provide macroprudential insight in an ex ante consistent format. serve as an indication of the fallback capital requirement for those des…\n5. [mar11 11.3] Definition and scope of application\n   生效 2023-01-01  https://www.bis.org/committees/bcbs/basel-framework/standard/mar/11/inforce/2023-01-01/published/2020-03-27#11.3\n   【mar11 11.3】 Definition and scope of application A matched currency risk position will protect a bank against loss from movements in exchange rates, but will not necessarily protect its capital adequacy ratio. If a bank has its capital denominated in its domestic currency and has a portfolio of foreign currency assets and liabilities that is completely matched, its capital/asset ratio will fall if the domestic currency depreciates. By running a short risk position in the domestic currency, the bank can protect its capital adequacy ratio, although the risk position would lead to a loss if the domestic currency were to appreciate. Supervisory authorities are free to allow banks to protect thei…\n来源：BIS / OSFI 已下载章节。数字只引用上面出现过的原文。",
+      "ok": true,
+      "error_type": null,
+      "latency_ms": 48,
+      "tokens": {
+        "prompt": 6197,
+        "completion": 706
+      }
+    },
+    {
+      "step": 6,
+      "thought": "",
+      "tool": "query_graph",
+      "args": {
+        "op": "components",
+        "node": "MAR33",
+        "rel": "CALCULATES"
+      },
+      "observation": "【图谱·调用失败】无法唯一解析「MAR33」。\n为什么：「MAR33」不在图的节点里。\n下一步：改用节点 id，例如 CCR、CRE20、CRE32、CRE32_2023、CRE32_2028、CRE50、CURVATURE、D457、DELTA、DRC_SA、EAD、ES；不要把这个解析失败写成「关系不存在」。\n注意：这是调用失败。不要据此写成「条文里没有」或「条文里有」。",
+      "ok": false,
+      "error_type": "exec_error",
+      "latency_ms": 926,
+      "tokens": {
+        "prompt": 8944,
+        "completion": 885
+      }
+    },
+    {
+      "step": 7,
+      "thought": "",
+      "tool": "query_graph",
+      "args": {
+        "op": "exists",
+        "src": "expected shortfall",
+        "dst": "MAR33",
+        "rel": "CALCULATES"
+      },
+      "observation": "【图谱·调用失败】无法唯一解析「MAR33」。\n为什么：「MAR33」不在图的节点里。\n下一步：改用节点 id，例如 CCR、CRE20、CRE32、CRE32_2023、CRE32_2028、CRE50、CURVATURE、D457、DELTA、DRC_SA、EAD、ES；不要把这个解析失败写成「关系不存在」。\n注意：这是调用失败。不要据此写成「条文里没有」或「条文里有」。",
+      "ok": false,
+      "error_type": "exec_error",
+      "latency_ms": 922,
+      "tokens": {
+        "prompt": 8944,
+        "completion": 885
+      }
+    },
+    {
+      "step": 8,
+      "thought": "",
+      "tool": "query_graph",
+      "args": {
+        "op": "components",
+        "node": "ES"
+      },
+      "observation": "【图谱·暂无数据】没有查到 ES 上的 COMPONENT_OF。这是范围内没有命中，不是程序故障。\n可能原因：这个关系下没有组件。\n下一步：IRB 的四个风险成分用 rel=CALCULATES、node=CRE32；市场风险标准法的三块用默认 COMPONENT_OF、node=FRTB SA。\n注意：没有命中就不要补监管数字或关系。检索没返回，不等于这张图里「没有这条边」。",
+      "ok": true,
+      "error_type": "empty",
+      "latency_ms": 915,
+      "tokens": {
+        "prompt": 10057,
+        "completion": 417
+      }
+    }
+  ],
+  "final_answer": "## 范围与对象\n\n**范围：监管口径**（BIS Basel MAR 已下载章节，生效日期 2023-01-01），不是源码。\n\n**对象：** VaR 与 Expected Shortfall 在市场风险监管中的计量要求。本次没有调用 `joern_dataflow`、`extract_code_entities`、`semantic_embed` 或 `verify_dependency`，因此**源码侧没有证据**：仓库里没有任何 class 或变量被本次工具返回证实与下列法条存在血缘。\n\n## 监管证据清单\n\n| from | to | 关系 | 证据 | 出处 |\n|---|---|---|---|---|\n| Expected Shortfall | 置信水平计量要求 | 定义/参数 | `search_regulation`：「In calculating ES, a bank must use a 97.5th percentile, one-tailed confidence level.」 | mar33 33.3，生效 2023-01-01 |\n| Expected Shortfall | 流动性期限缩放 | 定义/参数 | `search_regulation`：ES 须反映 MAR33.12 的流动性期限；基础期限（base horizon）T = 10 天，并在该结果上做缩放；Table 1 的 LHj 为 10 / 20 / 40 / 60 / 120 | mar33 33.4，生效 2023-01-01 |\n| Expected Shortfall | 风险因子分档 n | 定义/参数 | `search_regulation`：n 按风险因子大类（Table 2）确定，逐 desk 可上调，上调后须为 20、40、60 或 120 天，并且流动性期限以相关工具到期日为上限（capped at the maturity of the related instrument） | mar33 33.12，生效 2023-01-01 |\n| 违约风险资本要求（IMA 侧） | VaR 模型 | 计量要求 | `search_regulation`：「Default risk must be measured using a value-at-risk (VaR) model.」使用含压力期的 10 年数据、一年流动性期限（one-year liquidity horizon） | mar33 33.20，生效 2023-01-01 |\n| SBM、DRC_SA、RRAO | FRTB_SA | COMPONENT_OF | `query_graph` components：三个组件全集（incoming）；依据「the capital requirement under the sensitivities-based method, the default risk capital (DRC) requirement and the residual risk add-on (RRAO)」 | mar20 20.4，抽法 rule / mar20-three-components |\n\n## 回答要点\n\n- **ES** 对应 **MAR33「Calculation of expected shortfall」**：需要按 97.5th percentile 单尾置信水平计算（33.3），基础期限为 10 天，再按流动性期限缩放（33.4），流动性期限 n 按风险因子分档（33.12，Table 2），LHj 长度为 10/20/40/60/120（33.4 Table 1）。\n- **VaR** 在本次返回中出现于 **MAR33.20**，也就是内部模型法下的**违约风险资本要求**，该项要求「违约风险必须用 VaR 模型计量」，使用 10 年数据和一年流动性期限。\n- **FRTB_SA** 由 SBM、DRC_SA、RRAO 三块组成（mar20 20.4），组件中没有 VaR 或 ES 节点。\n\n## 未证实\n\n- 未返回最经典的 **99% / 10 天持有期 VaR（及 stressed VaR）** 条款段落。我已用「value at risk 99th percentile ten day holding period internal model」和「stressed value at risk 10 day 99% holding period additional capital」检索，返回的是 mar11.x、mar30.x、mar33.20 等段落，**没有**该条定义。检索只返回最相似的几段，所以这不能说明「监管里没有这条」。\n- **ES 节点在图谱里的组件关系**：`query_graph`（node=ES, COMPONENT_OF）返回「暂无数据 / 没有查到 ES 上的 COMPONENT_OF」；这是**范围内没有命中（empty）**，不是程序故障。请不要把它写成「ES 没有上游依赖」。\n- **调用失败（不是 empty）**：`query_graph` 的 node=`MAR33` 两次均返回「无法唯一解析 MAR33，不在图的节点里」，建议改用节点 id（ES、CRE32、FRTB SA 等）。按「同组参数失败两次就停」已停止，**不据此写成关系不存在**。\n\n## 边界\n\n- 本次只引用已下载 Basel MAR 章节的原文数字（97.5th percentile、10 天基础期限、LHj 10/20/40/60/120、一年流动性期限、mar20 20.4），没有改动任何风险数字，也没有推算资本要求。\n- 图谱中没有的边已写明「图里没有返回这条边 / 解析失败」，没有补边。\n- 以上是监管条文归属，不是对 `damianhoward/risk-engine` 中任何 `valueAtRisk` 计算实现的赋值或调用结论；参数法与历史模拟法各自的 `valueAtRisk` 若要追溯赋值，需要另行带 `class_name` 调 `joern_dataflow`。",
+  "total_ms": 30894,
+  "total_tokens": {},
+  "step_count": 8,
+  "error_count": 2,
+  "skills_hit": [
+    "risk_data_lineage"
+  ],
+  "skills_injected": true
+}
