@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Example AI News</title>
+    <link>https://a.example/</link>
+    <description>Fixture feed for offline tests</description>
+    <item>
+      <title>OpenAI launches GPT-6 model</title>
+      <link>https://a.example/news/gpt6?utm_source=rss&amp;utm_medium=feed</link>
+      <description><![CDATA[<p>OpenAI <b>launches</b> &amp; ships GPT-6 &nbsp; today.</p>]]></description>
+      <pubDate>Mon, 21 Dec 2026 08:30:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Old news should be filtered</title>
+      <link>https://a.example/news/old</link>
+      <description>Old item</description>
+      <pubDate>Fri, 18 Dec 2026 08:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Undated item</title>
+      <link>https://a.example/news/undated</link>
+      <description>No date</description>
+    </item>
+    <item>
+      <title>Duplicate via tracking URL</title>
+      <link>https://a.example/news/gpt6/</link>
+      <pubDate>Mon, 21 Dec 2026 08:30:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Nvidia raises $5B funding for AI chips</title>
+      <link>https://a.example/news/nvidia-funding</link>
+      <description><![CDATA[<p>Series C round led by new investors.</p>]]></description>
+      <pubDate>Mon, 21 Dec 2026 10:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <description>Missing title should be skipped</description>
+      <link>https://a.example/news/no-title</link>
+      <pubDate>Mon, 21 Dec 2026 10:00:00 +0000</pubDate>
+    </item>
+  </channel>
+</rss>
