@@ -1,0 +1,69 @@
+{
+  "question": "贷款 EAD 和 Black-Scholes 期权价格是不是同一个业务对象？先做语义召回，再用判定工具。不要因为词表里有 EAD 就说源码里有这个 class。",
+  "mode": "function_call",
+  "steps": [
+    {
+      "step": 1,
+      "thought": "本次要比较的是贷款 EAD（信用风险词表条目）和 Black-Scholes 期权价格（市场风险源码）。",
+      "tool": "semantic_embed",
+      "args": {
+        "text": "loan Exposure At Default (EAD), the credit risk exposure amount of a loan",
+        "top_k": 6
+      },
+      "observation": "【语义向量】BiEncoder 余弦召回。\n向量维度 768，L2 范数 1.0000，前 8 维：-0.0030 -0.0350 -0.0351 -0.0278 0.0117 -0.0319 -0.0158 -0.0120\n候选阈值 0.6300（checkpoint epoch 3，在句对分类的验证集上按正例 F1 选出）。这个阈值不是为全库检索标定的，多条可以同时过线。请按排序阅读原文，否定句也要读完。过线只是候选，下一步把第一名交给 verify_dependency，不要直接写成血缘。\n目录共 77 条，下面是余弦最高的 6 条。\n1. 0.9248 过阈值 · business-glossary · glossary:ead · Loan exposure at default (EAD) in IRB credit risk. This term is not a class in the equity-option risk engine.\n2. 0.8188 过阈值 · business-glossary · glossary:lgd · Loss given default (LGD), downturn credit risk. Not Black-Scholes price.\n3. 0.7872 过阈值 · code-method · code:RiskWebServer.report · market risk engine method RiskWebServer.report: reads exchange, exchange.requestMethod, exchange.remoteAddress.address, exchange.requestHeaders.getFirst, exchan…\n4. 0.7646 过阈值 · code-method · code:ClientIp.isLoopback · market risk engine method ClientIp.isLoopback: returns via address\n5. 0.7544 过阈值 · code-method · code:ProcessMetrics.render · market risk engine method ProcessMetrics.render: returns via out\n6. 0.7489 过阈值 · code-method · code:ProcessMetrics.heapPostGc · market risk engine method ProcessMetrics.heapPostGc: returns via usages\n范围：top 6 / 目录 77 · 来源：week08 biencoder_cosine_best.pt · bert-base-uncased 前 4 层 · mean pooling · 时间：2026-12-24 22:53\nkind=business-glossary 的条目不在 damianhoward/risk-engine 源码里。要确认依赖请把两条文本交给 verify_dependency。完整向量不要复述。",
+      "ok": true,
+      "error_type": null,
+      "latency_ms": 4901,
+      "tokens": {
+        "prompt": 3307,
+        "completion": 417
+      }
+    },
+    {
+      "step": 2,
+      "thought": "本次要比较的是贷款 EAD（信用风险词表条目）和 Black-Scholes 期权价格（市场风险源码）。",
+      "tool": "semantic_embed",
+      "args": {
+        "text": "Black-Scholes option price, the market value of an equity option from the risk engine pricer",
+        "top_k": 6
+      },
+      "observation": "【语义向量】BiEncoder 余弦召回。\n向量维度 768，L2 范数 1.0000，前 8 维：-0.0081 -0.0599 -0.0105 0.0020 0.0448 -0.0194 -0.0330 -0.0268\n候选阈值 0.6300（checkpoint epoch 3，在句对分类的验证集上按正例 F1 选出）。这个阈值不是为全库检索标定的，多条可以同时过线。请按排序阅读原文，否定句也要读完。过线只是候选，下一步把第一名交给 verify_dependency，不要直接写成血缘。\n目录共 77 条，下面是余弦最高的 6 条。\n1. 0.8674 过阈值 · code-method · code:BlackScholesPricer.price · market risk engine method BlackScholesPricer.price: returns via option, market\n2. 0.8582 过阈值 · business-glossary · glossary:ead · Loan exposure at default (EAD) in IRB credit risk. This term is not a class in the equity-option risk engine.\n3. 0.8424 过阈值 · business-glossary · glossary:lgd · Loss given default (LGD), downturn credit risk. Not Black-Scholes price.\n4. 0.8328 过阈值 · code-method · code:ClientIp.isLoopback · market risk engine method ClientIp.isLoopback: returns via address\n5. 0.8243 过阈值 · code-method · code:ProcessMetrics.heapPostGc · market risk engine method ProcessMetrics.heapPostGc: returns via usages\n6. 0.8230 过阈值 · code-method · code:ProcessMetrics.render · market risk engine method ProcessMetrics.render: returns via out\n范围：top 6 / 目录 77 · 来源：week08 biencoder_cosine_best.pt · bert-base-uncased 前 4 层 · mean pooling · 时间：2026-12-24 22:53\nkind=business-glossary 的条目不在 damianhoward/risk-engine 源码里。要确认依赖请把两条文本交给 verify_dependency。完整向量不要复述。",
+      "ok": true,
+      "error_type": null,
+      "latency_ms": 4,
+      "tokens": {
+        "prompt": 3307,
+        "completion": 417
+      }
+    },
+    {
+      "step": 3,
+      "thought": "",
+      "tool": "verify_dependency",
+      "args": {
+        "left": "Loan exposure at default (EAD) in IRB credit risk — a credit risk exposure amount from the business glossary.",
+        "right": "Black-Scholes option price — the equity option market value returned by the risk engine method BlackScholesPricer.price."
+      },
+      "observation": "【依赖判定】CrossEncoder 将这一对判为负类。\n判定：负类\nP(正类) 0.0001\nP(负类) 0.9999\n切分规则：P(正类) >= 0.5000 为正类，否则为负类。\n模型卡验证集正例 F1 0.9785。这是历史分数，不是这一对的置信度。这一对只看上面的 P(正类)。\n正类在第 8 周训练里混合了去重（同一业务对象）和依赖（上下游）。本工具不区分这两种。\nleft：Loan exposure at default (EAD) in IRB credit risk — a credit risk exposure amount from the business glossary.\nright：Black-Scholes option price — the equity option market value returned by the risk engine method BlackScholesPricer.price.\n范围：一对文本 · 来源：week08 crossencoder_best.pt · bert-base-uncased 前 4 层 · 时间：2026-12-24 22:53\n负类表示按该模型这两段不是同一对象、也看不出依赖。不要改口成源码里存在调用。源码调用以 joern_dataflow 的变量流向为准。",
+      "ok": true,
+      "error_type": null,
+      "latency_ms": 313,
+      "tokens": {
+        "prompt": 4748,
+        "completion": 207
+      }
+    }
+  ],
+  "final_answer": "范围：信用风险词表条目与市场风险源码方法各一项。\n对象：`business-glossary` 的 `glossary:ead`（贷款 EAD）与 `BlackScholesPricer.price`（期权价格）\n\n| from | to | 关系 | 证据 | 出处 |\n|---|---|---|---|---|\n| loan Exposure At Default (EAD) | glossary:ead | 词表条目（不是源码 class） | semantic_embed | 余弦 0.9248（过阈值 0.6300） |\n| Black-Scholes option price | code:BlackScholesPricer.price | 源码方法候选 | semantic_embed | 余弦 0.8674（过阈值 0.6300） |\n| loan EAD | Black-Scholes option price | 负类：按该模型既不是同一业务对象，也看不出依赖 | verify_dependency | P(正类) 0.0001 / P(负类) 0.9999 |\n\n**结论**：不是同一个业务对象。CrossEncoder 将这一对判为负类，P(正类) 0.0001。这两条召回还出现过 `glossary:lgd`（0.8188 和 0.8424 两次），它明确写着「Not Black-Scholes price」，这是另一条词表条目，同样只是候选，并不是源码。\n\n未证实：\n- 这两者之间没有血缘边。我没有调用 `joern_dataflow` 查询 `BlackScholesPricer` 的内部变量流，因为本次问题只是判断「是否同一对象」，不是判断源码赋值；如需要，可以再查这个 class。\n- 本次只做了 2 次 `semantic_embed` 和 1 次 `verify_dependency`，没有出现 empty / timeout / exec_error。\n\n边界：`glossary:ead` 是 `business-glossary` 词表条目，检索返回明确标注「This term is not a class in the equity-option risk engine」，因此仓库里没有 EAD class。召回过阈值只是候选（多条同时过线，且阈值不是为全库检索标定的），所以不能当成依赖。CrossEncoder 分数只是这个模型的分类结果，不是监管报送结论。",
+  "total_ms": 13992,
+  "total_tokens": {
+    "prompt": 5228,
+    "completion": 477
+  },
+  "step_count": 3,
+  "error_count": 0,
+  "skills_hit": [
+    "risk_data_lineage"
+  ],
+  "skills_injected": true
+}
