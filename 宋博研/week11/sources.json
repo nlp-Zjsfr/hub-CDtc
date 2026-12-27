@@ -1,0 +1,81 @@
+{
+  "timezone": "Asia/Shanghai",
+  "window_hours": 24,
+  "limit_per_source": 20,
+  "timeout": 15,
+  "sources": [
+    {
+      "id": "openai",
+      "name": "OpenAI News",
+      "url": "https://openai.com/news/rss.xml",
+      "kind": "official",
+      "weight": 100,
+      "language": "en"
+    },
+    {
+      "id": "deepmind",
+      "name": "Google DeepMind Blog",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "kind": "official",
+      "weight": 95,
+      "language": "en"
+    },
+    {
+      "id": "qbitai",
+      "name": "量子位",
+      "url": "https://www.qbitai.com/feed",
+      "kind": "media",
+      "weight": 85,
+      "language": "zh"
+    },
+    {
+      "id": "techcrunch_ai",
+      "name": "TechCrunch AI",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "kind": "media",
+      "weight": 75,
+      "language": "en"
+    },
+    {
+      "id": "theverge_ai",
+      "name": "The Verge AI",
+      "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+      "kind": "media",
+      "weight": 70,
+      "language": "en"
+    },
+    {
+      "id": "mit_tr_ai",
+      "name": "MIT Technology Review AI",
+      "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed/",
+      "kind": "media",
+      "weight": 70,
+      "language": "en"
+    },
+    {
+      "id": "arstechnica_ai",
+      "name": "Ars Technica AI",
+      "url": "https://arstechnica.com/ai/feed/",
+      "kind": "media",
+      "weight": 65,
+      "language": "en"
+    },
+    {
+      "id": "wired_ai",
+      "name": "WIRED AI",
+      "url": "https://www.wired.com/feed/tag/ai/latest/rss",
+      "kind": "media",
+      "weight": 60,
+      "language": "en"
+    },
+    {
+      "id": "marktechpost",
+      "name": "MarkTechPost",
+      "url": "https://www.marktechpost.com/feed/",
+      "kind": "media",
+      "weight": 45,
+      "language": "en",
+      "limit": 10
+    }
+  ]
+}

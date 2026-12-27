@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Example Atom Feed</title>
+  <link href="https://b.example/" rel="self"/>
+  <entry>
+    <title>EU regulators open investigation into AI model providers</title>
+    <link rel="alternate" href="https://b.example/eu-probe"/>
+    <link rel="self" href="https://b.example/feed/entry/1"/>
+    <published>2026-12-21T09:15:00+08:00</published>
+    <updated>2026-12-21T10:00:00+08:00</updated>
+    <summary type="html">&lt;p&gt;Antitrust probe &lt;em&gt;opens&lt;/em&gt; today.&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>New open-source agent framework ships</title>
+    <link href="https://b.example/agent-framework"/>
+    <updated>2026-12-21T02:00:00Z</updated>
+    <summary>No published field, falls back to updated.</summary>
+  </entry>
+  <entry>
+    <title>Future dated entry</title>
+    <link href="https://b.example/future"/>
+    <published>2026-12-25T00:00:00Z</published>
+    <summary>Clock is wrong.</summary>
+  </entry>
+  <entry>
+    <title>OpenAI launches GPT-6 model</title>
+    <link href="https://b.example/openai-gpt6"/>
+    <published>2026-12-21T09:00:00Z</published>
+    <summary>Same story reported by another source.</summary>
+  </entry>
+</feed>
