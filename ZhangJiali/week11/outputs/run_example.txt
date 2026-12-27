@@ -1,0 +1,89 @@
+=== 提供给模型的技能清单（仅 name + description） ===
+- 12306-skill: 12306 火车票查询工具。当用户需要查询火车余票、票价、中转方案或车站信息时使用此技能。支持车票、票价、中转方案查询以及车站代码搜索。
+
+=== 提供给模型的工具 ===
+- load_skill: 按名称加载某个技能的完整 SKILL.md。只有清单匹配后才调用。
+  参数：{'name': '技能名，例如 12306-skill'}
+- run_skill_cli: 按已加载技能正文里的命令格式，执行对应 CLI。
+  参数：{'skill_name': '技能名', 'args': '传给 scripts/cli.py 的参数列表'}
+
+=== 用户问题 ===
+查询明天北京到上海的火车票
+
+=== 第 1 步：模型决策（模拟） ===
+思考：用户要查火车票。清单里的 12306-skill 描述匹配，先加载完整技能说明。
+类型：action
+调用：load_skill {'name': '12306-skill'}
+观察：
+{
+  "ok": true,
+  "name": "12306-skill",
+  "description": "12306 火车票查询工具。当用户需要查询火车余票、票价、中转方案或车站信息时使用此技能。支持车票、票价、中转方案查询以及车站代码搜索。",
+  "body": "# 12306 Skill\n\n## 简介\n本技能封装了 12306 官方接口，允许 Agent 通过命令行调用 Python 脚本来获取实时火车票数据。\n\n## 适用场景\n当用户询问以下内容时使用此技能：\n- \"查询从北京到上海的火车票\"\n- \"G1 次列车的票价是多少\"\n- \"怎么从北京中转去厦门\"\n- \"查询某个车站的代码\"\n\n## 调用指南\n本技能通过执行 `python scripts/cli.py` 运行。请根据用户意图选择合适的子命令。\n\n### 1. 查询余票 (query-tickets)\n**用途**：查询指定日期往返两地的车次及余票信息。\n**命令格式**：\n```bash\npython scripts/cli.py query-tickets --from <出发站> --to <到达站> --date <日期>\n```\n**参数说明**：\n- `--from`: 出...",
+  "path": "F:\\BDHW\\hub-CDtc\\ZhangJiali\\week11\\skills\\12306-skill",
+  "kind": "skill",
+  "note": "完整 SKILL.md 已加载，这里只打印前 400 字。"
+}
+
+=== 第 2 步：模型决策（模拟） ===
+思考：技能正文要求日期写成 YYYY-MM-DD。先按技能命令取当前日期，再换算明天。
+类型：action
+调用：run_skill_cli {'skill_name': '12306-skill', 'args': ['get-current-time']}
+观察：
+{
+  "ok": true,
+  "command": "python scripts/cli.py get-current-time",
+  "output": "2026-12-24",
+  "stderr": "",
+  "kind": "time"
+}
+
+=== 第 3 步：模型决策（模拟） ===
+思考：已读到技能里的 query-tickets 命令，按出发站、到达站和日期查询余票。
+类型：action
+调用：run_skill_cli {'skill_name': '12306-skill', 'args': ['query-tickets', '--from', '北京', '--to', '上海', '--date', '2026-12-25']}
+观察：
+{
+  "ok": true,
+  "command": "python scripts/cli.py query-tickets --from 北京 --to 上海 --date 2026-12-25",
+  "output": "=== 北京 -> 上海 (2026-12-25) ===\n[G531] 06:08 -> 12:04 (05:56)\n  Seats: business: 5, first_class: 无, second_class: 无, no_seat: 无\n------------------------------\n[G547] 06:18 -> 12:11 (05:53)\n  Seats: business: 16, first_class: 有, second_class: 无, no_seat: 有\n------------------------------\n[G1] 06:30 -> 11:24 (04:54)\n  Seats: business: 16, first_class: 有, second_class: 有, no_seat: 有\n------------------------------\n[G3] 06:52 -> 11:33 (04:41)\n  Seats: business: 17, first_class: 12, second_class: 有, no_seat: 有\n------------------------------\n[G565] 07:07 -> 13:12 (06:05)\n  Seats: business: 有, first_class: 有, second_class: 有, no_seat: 有\n------------------------------\n[G549] 07:13 -> 13:03 (05:50)\n  Seats: business: 有, first_class: 有, second_class: 有, no_seat: 有\n------------------------------\n[G5] 07:40 -> 12:32 (04:52)\n  Seats: business: 6, first_class: 20, second_class: 有, no_seat: 有\n------------------------------\n[G597] 07:42 -> 13:49 (06:07)\n  Seats: business: 12, first_class: 有, second_class: 有, no_seat: 有\n------------------------------\n... 其余车次已省略。",
+  "stderr": "",
+  "kind": "tickets",
+  "note": "完整余票已返回，这里只打印前若干趟。"
+}
+
+=== 第 4 步：模型决策（模拟） ===
+思考：已经拿到技能命令返回的余票，可以据此整理回答。
+类型：finish
+
+=== 最终回答 ===
+已按 12306-skill 查询「查询明天北京到上海的火车票」。下面是部分实时余票：
+
+=== 北京 -> 上海 (2026-12-25) ===
+[G531] 06:08 -> 12:04 (05:56)
+  Seats: business: 5, first_class: 无, second_class: 无, no_seat: 无
+------------------------------
+[G547] 06:18 -> 12:11 (05:53)
+  Seats: business: 16, first_class: 有, second_class: 无, no_seat: 有
+------------------------------
+[G1] 06:30 -> 11:24 (04:54)
+  Seats: business: 16, first_class: 有, second_class: 有, no_seat: 有
+------------------------------
+[G3] 06:52 -> 11:33 (04:41)
+  Seats: business: 17, first_class: 12, second_class: 有, no_seat: 有
+------------------------------
+[G565] 07:07 -> 13:12 (06:05)
+  Seats: business: 有, first_class: 有, second_class: 有, no_seat: 有
+------------------------------
+[G549] 07:13 -> 13:03 (05:50)
+  Seats: business: 有, first_class: 有, second_class: 有, no_seat: 有
+------------------------------
+[G5] 07:40 -> 12:32 (04:52)
+  Seats: business: 6, first_class: 20, second_class: 有, no_seat: 有
+------------------------------
+[G597] 07:42 -> 13:49 (06:07)
+  Seats: business: 12, first_class: 有, second_class: 有, no_seat: 有
+------------------------------
+... 其余车次已省略。
+
+以上结果来自本次技能命令输出，余票以 12306 当时数据为准。
