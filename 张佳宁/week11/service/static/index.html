@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人复习知识 RAG + Skill Harness 工作台</title>
+<style>
+  :root{
+    --bg:#F5F7FB; --panel:#FFFFFF; --panel2:#F8FAFC; --line:#E2E8F0;
+    --text:#1E293B; --muted:#64748B; --primary:#2563EB; --primary2:#1E3A8A;
+    --ok:#15803D; --okbg:#DCFCE7; --warn:#B45309; --warnbg:#FEF3C7;
+    --err:#B91C1C; --errbg:#FEE2E2; --shadow:0 1px 3px rgba(15,23,42,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
+  .layout{display:grid;grid-template-columns:340px 1fr;min-height:100vh}
+  @media(max-width:960px){.layout{grid-template-columns:1fr}}
+  aside{background:var(--panel);border-right:1px solid var(--line);padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+  h1{font-size:16.5px;margin:0 0 4px;color:var(--primary2)}
+  .sub{font-size:12px;color:var(--muted);margin:0}
+  .card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 13px}
+  .card-title{font-size:12.5px;font-weight:700;color:var(--primary2);margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}
+  input[type=text],select,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit;color:var(--text);background:#fff}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+  .btn{padding:8px 14px;border-radius:8px;border:none;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:var(--primary2)}
+  .btn-soft{background:#EFF6FF;color:var(--primary);border:1px solid #BFDBFE}
+  .btn-soft:hover{background:#DBEAFE}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .pill{font-size:11.5px;padding:3px 8px;border-radius:6px;display:inline-block}
+  .pill-ok{background:var(--okbg);color:var(--ok)}
+  .pill-warn{background:var(--warnbg);color:var(--warn)}
+  .pill-err{background:var(--errbg);color:var(--err)}
+  .skill-preview{margin-top:8px;max-height:170px;overflow:auto;font-size:12px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:8px;white-space:pre-wrap;color:#334155}
+  .switch-row{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;margin-top:8px}
+  main{padding:22px 26px 64px;max-width:1100px;width:100%;margin:0 auto}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);margin-bottom:16px}
+  .stepper{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+  @media(max-width:720px){.stepper{grid-template-columns:1fr}}
+  .node{border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:8px 10px}
+  .node .idx{font-size:11px;font-weight:700;color:var(--muted)}
+  .node .name{font-size:12.5px;font-weight:600}
+  .node .desc{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .node.active{border-color:#0284C7;background:#F0F9FF}
+  .node.active .idx{color:#0284C7}
+  .node.done{border-color:#86EFAC;background:#F0FDF4}
+  .node.done .idx{color:var(--ok)}
+  .node.error{border-color:#FCA5A5;background:#FEF2F2}
+  .outline-box{max-height:220px;overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12.5px;white-space:pre-wrap;color:#334155}
+  .trace-list{display:flex;flex-direction:column;gap:10px}
+  .step-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow)}
+  .step-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .badge{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:10px;background:#EFF6FF;color:var(--primary);border:1px solid #BFDBFE}
+  .badge-skill{background:#F5F3FF;color:#6D28D9;border-color:#DDD6FE}
+  .badge-rag{background:#ECFDF5;color:#047857;border-color:#A7F3D0}
+  .ms{margin-left:auto;font-size:12px;color:var(--muted)}
+  .codebar{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin-bottom:6px;overflow-x:auto}
+  .obs{font-size:12.5px;background:#FAFCFF;border:1px solid var(--line);border-radius:7px;padding:8px 10px;max-height:190px;overflow:auto;white-space:pre-wrap}
+  .final-card{background:linear-gradient(180deg,#EFF6FF 0%,#FFFFFF 32%);border:1px solid #93C5FD;border-radius:12px;padding:18px 20px;box-shadow:var(--shadow);margin-top:14px}
+  .final-body h1,.final-body h2,.final-body h3,.final-body h4{font-size:14.5px;margin:10px 0 6px;color:var(--primary2)}
+  .final-body p{margin:6px 0}
+  .final-body ul{margin:6px 0;padding-left:20px}
+  .final-body code{background:#F1F5F9;padding:1px 5px;border-radius:4px;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div>
+      <h1>个人复习 RAG + Skill Harness</h1>
+      <p class="sub">指定本地路径 → 清洗提炼大纲 → 加载 Skill 生成</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">1. 本地复习资料路径</div>
+      <input type="text" id="notes-path" placeholder="粘贴本地笔记文件夹或单文件路径">
+      <button class="btn btn-soft" id="btn-ingest" style="width:100%;margin-top:8px">扫描清洗 · 分块 · 提炼大纲</button>
+      <div id="ingest-msg" style="font-size:12px;color:var(--muted);margin-top:6px"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">2. 选择 Skill 技能包 <span id="skill-count" style="font-weight:400;color:var(--muted)"></span></div>
+      <select id="skill-select">
+        <option value="">自动（由大模型按描述自主挑选）</option>
+      </select>
+      <div class="switch-row">
+        <span>启用 Skill（关掉即 --no-skills 对照）</span>
+        <input type="checkbox" id="enable-skills" checked>
+      </div>
+      <div class="skill-preview" id="skill-preview">选中某个 Skill 可在这里预览其 SKILL.md 指令内容。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">3. 运行状态</div>
+      <div id="key-status" class="pill pill-warn">检测 API Key 中…</div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="box">
+      <div class="card-title">已提炼的知识大纲（data/outline.md）<span id="outline-stat" style="font-weight:400;color:var(--muted)"></span></div>
+      <div class="outline-box" id="outline-box">加载中…</div>
+    </div>
+
+    <div class="box">
+      <textarea id="question" rows="3" placeholder="输入你的复习指令，例如：根据大纲和我的 Skill，针对 RAG 双路召回与精排生成一份复习简报和自测题"></textarea>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:10px">
+        <button class="btn btn-primary" id="btn-run">运行 Harness 生成回复</button>
+        <span id="run-status" style="font-size:12.5px;color:var(--muted);margin-left:auto">就绪</span>
+      </div>
+      <div class="stepper">
+        <div class="node" id="n1"><div class="idx">STEP 1</div><div class="name">载入大纲</div><div class="desc" id="d1">全局结构</div></div>
+        <div class="node" id="n2"><div class="idx">STEP 2</div><div class="name">模型决策</div><div class="desc" id="d2">匹配 Skill</div></div>
+        <div class="node" id="n3"><div class="idx">STEP 3</div><div class="name">加载 Skill</div><div class="desc" id="d3">读 SKILL.md</div></div>
+        <div class="node" id="n4"><div class="idx">STEP 4</div><div class="name">RAG 检笔记</div><div class="desc" id="d4">双路+精排</div></div>
+        <div class="node" id="n5"><div class="idx">STEP 5</div><div class="name">按规范生成</div><div class="desc" id="d5">输出并留痕</div></div>
+      </div>
+    </div>
+
+    <div class="trace-list" id="trace-list"></div>
+    <div id="final-wrap"></div>
+  </main>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let skillsMap = {};
+
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function renderMd(md){
+  const lines = String(md||'').split('\n');
+  let out=[], inUl=false;
+  for(const raw of lines){
+    const l = raw.trimEnd();
+    if(/^[-*]\s+/.test(l)){ if(!inUl){out.push('<ul>');inUl=true;} out.push('<li>'+inlineMd(l.replace(/^[-*]\s+/,''))+'</li>'); continue; }
+    if(inUl){out.push('</ul>');inUl=false;}
+    if(/^###\s+/.test(l)) out.push('<h4>'+inlineMd(l.slice(4))+'</h4>');
+    else if(/^##\s+/.test(l)) out.push('<h3>'+inlineMd(l.slice(3))+'</h3>');
+    else if(/^#\s+/.test(l)) out.push('<h2>'+inlineMd(l.slice(2))+'</h2>');
+    else if(l==='') out.push('');
+    else out.push('<p>'+inlineMd(l)+'</p>');
+  }
+  if(inUl) out.push('</ul>');
+  return out.join('\n');
+}
+function inlineMd(s){
+  return esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+}
+
+async function init(){
+  const sr = await fetch('/api/skills');
+  const sd = await sr.json();
+  $('notes-path').value = sd.default_notes_dir || '';
+  $('skill-count').textContent = `共 ${sd.skills.length} 个`;
+  const sel = $('skill-select');
+  sd.skills.forEach(sk => {
+    skillsMap[sk.name] = sk;
+    const opt = document.createElement('option');
+    opt.value = sk.name;
+    opt.textContent = `${sk.name}`;
+    sel.appendChild(opt);
+  });
+  const ks = $('key-status');
+  if(sd.api_key_configured){ ks.className='pill pill-ok'; ks.textContent='DeepSeek API Key 已就绪'; }
+  else { ks.className='pill pill-warn'; ks.textContent='未检测到 DEEPSEEK_API_KEY（仍可先测试本地入库与大纲提炼）'; }
+  await loadOutline();
+}
+
+async function loadOutline(){
+  const r = await fetch('/api/outline');
+  const d = await r.json();
+  if(!d.exists){
+    $('outline-box').textContent = '尚未提炼大纲，请在左侧填入本地路径后点击「扫描清洗 · 分块 · 提炼大纲」。';
+    $('outline-stat').textContent = '';
+    return;
+  }
+  $('outline-box').textContent = d.outline_md;
+  if(d.data){
+    $('outline-stat').textContent = `${d.data.doc_count} 份文档 · ${d.data.total_chars} 字 · ${d.data.chunk_count} 条分块`;
+  }
+}
+
+$('skill-select').addEventListener('change', () => {
+  const name = $('skill-select').value;
+  if(!name) $('skill-preview').textContent = '自动模式：大模型将根据 skills/ 下所有技能的 description 自主决定调用哪个。';
+  else $('skill-preview').textContent = `【${name}】\n${skillsMap[name].description}\n\n${skillsMap[name].body}`;
+});
+
+$('btn-ingest').addEventListener('click', async () => {
+  const p = $('notes-path').value.trim();
+  if(!p) return alert('请先填写本地文件夹或单文件路径');
+  $('btn-ingest').disabled = true;
+  $('ingest-msg').textContent = '正在扫描清洗、重建索引并提炼大纲…';
+  try{
+    const r = await fetch('/api/ingest', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({path:p})});
+    const d = await r.json();
+    if(d.ok){
+      $('ingest-msg').textContent = `完成：${d.doc_count} 份文档（${d.total_chars} 字）→ ${d.chunk_count} 条分块`;
+      await loadOutline();
+    } else {
+      $('ingest-msg').textContent = '失败：' + (d.error || '未知错误');
+    }
+  } finally {
+    $('btn-ingest').disabled = false;
+  }
+});
+
+function resetNodes(){ for(let i=1;i<=5;i++) $('n'+i).className='node'; }
+function setNode(i, cls, desc){ $('n'+i).className='node '+cls; if(desc) $('d'+i).textContent=desc; }
+
+$('btn-run').addEventListener('click', async () => {
+  const q = $('question').value.trim();
+  if(!q) return alert('请输入你的复习需求或问题');
+  resetNodes();
+  $('trace-list').innerHTML = '';
+  $('final-wrap').innerHTML = '';
+  $('btn-run').disabled = true;
+  $('run-status').textContent = '运行中…';
+  setNode(1, 'active', '建立流式连接');
+
+  try{
+    const resp = await fetch('/api/chat', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        question: q,
+        skill: $('skill-select').value,
+        enable_skills: $('enable-skills').checked,
+        max_steps: 8,
+      })
+    });
+    const reader = resp.body.getReader();
+    const dec = new TextDecoder('utf-8');
+    let buf = '';
+    while(true){
+      const {value, done} = await reader.read();
+      if(done) break;
+      buf += dec.decode(value, {stream:true});
+      const parts = buf.split('\n\n'); buf = parts.pop() || '';
+      for(const part of parts){
+        const line = part.trim();
+        if(!line.startsWith('data:')) continue;
+        const ev = JSON.parse(line.slice(5).trim());
+        onEvent(ev);
+      }
+    }
+  } finally {
+    $('btn-run').disabled = false;
+    $('run-status').textContent = '完成';
+  }
+});
+
+function onEvent(ev){
+  if(ev.type==='stage'){
+    if(ev.stage==='start'){ setNode(1,'done','大纲与技能已就绪'); setNode(2,'active','分析需求中'); }
+    else if(ev.stage==='thinking'){ setNode(2,'active',`第 ${ev.round} 轮推理`); }
+  } else if(ev.type==='tool_start'){
+    setNode(2,'done','已决定调用工具');
+    if(ev.tool==='load_skill') setNode(3,'active',ev.args?.skill_name || '加载中');
+    if(ev.tool==='search_review_notes') setNode(4,'active','检索笔记中');
+    const card = document.createElement('div');
+    card.className = 'step-card';
+    card.id = 'sc-' + ev.step;
+    const bcls = ev.tool==='load_skill' ? 'badge badge-skill' : (ev.tool==='search_review_notes' ? 'badge badge-rag' : 'badge');
+    card.innerHTML = `<div class="step-head"><span class="${bcls}">第 ${ev.step} 步 · ${esc(ev.tool)}</span><span class="ms">执行中…</span></div>
+      <div class="codebar">入参：${esc(JSON.stringify(ev.args||{}))}</div><div class="obs">等待返回…</div>`;
+    $('trace-list').appendChild(card);
+  } else if(ev.type==='tool_result'){
+    if(ev.tool==='load_skill') setNode(3,'done',ev.args?.skill_name || '已加载');
+    if(ev.tool==='search_review_notes') setNode(4,'done',`命中 ${ev.result?.hit_count || 0} 条`);
+    const card = $('sc-' + ev.step);
+    if(card){
+      card.querySelector('.ms').textContent = `${ev.latency_ms} ms`;
+      const obs = card.querySelector('.obs');
+      if(ev.tool==='load_skill') obs.textContent = ev.result?.ok ? ev.result.instructions : (ev.result?.error || '');
+      else if(ev.tool==='search_review_notes'){
+        const hits = ev.result?.hits || [];
+        obs.textContent = hits.map((h,i)=>`#${i+1} [${h.rerank_mode||'rrf'}=${h.rerank_score ?? h.rrf_score}] ${h.title} > ${h.section}\n${h.text}`).join('\n\n---\n\n') || '无命中';
+      } else {
+        obs.textContent = JSON.stringify(ev.result, null, 2).slice(0, 1800);
+      }
+    }
+  } else if(ev.type==='final'){
+    setNode(5,'done',`${ev.total_ms} ms`);
+    $('final-wrap').innerHTML = `<div class="final-card">
+      <div class="card-title">最终生成结果 <span>${ev.step_count} 步 · ${ev.total_ms} ms</span></div>
+      <div class="final-body">${renderMd(ev.answer)}</div>
+    </div>`;
+  } else if(ev.type==='error'){
+    setNode(2,'error','出错');
+    $('final-wrap').innerHTML = `<div class="final-card" style="border-color:#FCA5A5;background:#FEF2F2"><span class="pill pill-err">${esc(ev.message)}</span></div>`;
+  }
+}
+
+init();
+</script>
+</body>
+</html>
