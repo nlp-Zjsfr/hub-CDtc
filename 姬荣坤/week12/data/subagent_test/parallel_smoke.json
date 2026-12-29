@@ -1,0 +1,1183 @@
+{
+  "question": "请一次性并行派三个子agent：在第一轮同时发出三个 subagent 工具调用，每个子agent用 parse_pptx(mode=outline) 解析一个文件，只返回课件标题和总页数。\n\nA = D:\\deeplearning\\week12\\week12-开源Harness对比\\week12_开源Harness对比.pptx\nB = D:\\deeplearning\\week9\\第九周 Agent与工具\\week9-Agent与工具\\week9-Agent与工具\\week9_Agent与工具.pptx\nC = D:\\deeplearning\\week8\\week8-文本匹配\\week8-文本匹配\\week8_去重与相似.pptx\n\n主agent不要自己解析；不要调用 search_knowledge。",
+  "answer": "三个子agent已在同一轮并行完成解析，每个子agent都只调用了一次 parse_pptx(mode=outline)。结果如下：\n\n| 子agent | 文件 | 课件标题 | 总页数 |\n|---|---|---|---|\n| A | week12_开源Harness对比.pptx | 第 12 周 · Agent 与 Harness | 40 |\n| B | week9_Agent与工具.pptx | 第 9 周 · Agent 与工具 | 52 |\n| C | week8_去重与相似.pptx | 去重与相似 | 50 |\n\n执行情况：三个子agent各调用 1 步 parse_pptx，耗时分别为 2.50s、2.21s、2.40s；并行执行的总耗时接近最慢的 A（约 2.5s），并非三者相加。子agent 侧 tokens 分别为 A 2881（prompt 2770 + completion 111）、B 3424（3303 + 121）、C 3273（3165 + 108）。主agent 本轮未自行解析，也未调用 search_knowledge。",
+  "steps": 3,
+  "elapsed_s": 10.334,
+  "usage": {
+    "prompt": 15575,
+    "completion": 1056
+  },
+  "forced_summary": false,
+  "retrieval": {
+    "ok": true,
+    "mode": "search",
+    "query": "",
+    "count": 0,
+    "total_slides": null,
+    "hint": "",
+    "retrieval": "bm25",
+    "recall_per_route": null,
+    "fusion": {},
+    "routes": {},
+    "bm25": {},
+    "biencoder": {},
+    "warning": "",
+    "results": []
+  },
+  "max_subagents": 3,
+  "subagent_traces": {
+    "sa-02": [
+      {
+        "type": "start",
+        "data": {
+          "role": "subagent",
+          "model": "deepseek-flash",
+          "question": "请用 parse_pptx 工具，以 mode=\"outline\" 解析文件：D:\\deeplearning\\week9\\第九周 Agent与工具\\week9-Agent与工具\\week9-Agent与工具\\week9_Agent与工具.pptx\n\n任务目标：只获取该课件的标题和总页数。\n输出格式（只输出这两项，不要输出目录、章节或任何其他内容）：\n标题：<课件标题>\n总页数：<数字>\n另外附上你调用 parse_pptx 的步数。",
+          "max_steps": 3,
+          "tools": [
+            "parse_pptx"
+          ],
+          "date": "2026-12-29",
+          "top_k": 0,
+          "auto_top_k": 0,
+          "auto_retrieve": false,
+          "slides": 0,
+          "kb_title": null,
+          "max_subagents": 0
+        },
+        "ts": 1798547600.873
+      },
+      {
+        "type": "tool_start",
+        "step": 1,
+        "data": {
+          "tool": "parse_pptx",
+          "arguments": {
+            "pptx_path": "D:\\deeplearning\\week9\\第九周 Agent与工具\\week9-Agent与工具\\week9-Agent与工具\\week9_Agent与工具.pptx",
+            "mode": "outline"
+          },
+          "call_id": "call_00_w8nOofjQBobSYJlyRyh82168"
+        },
+        "ts": 1798547602.051
+      },
+      {
+        "type": "tool_result",
+        "step": 1,
+        "data": {
+          "tool": "parse_pptx",
+          "arguments": {
+            "pptx_path": "D:\\deeplearning\\week9\\第九周 Agent与工具\\week9-Agent与工具\\week9-Agent与工具\\week9_Agent与工具.pptx",
+            "mode": "outline"
+          },
+          "result": {
+            "ok": true,
+            "tool": "parse_pptx",
+            "pptx_path": "D:\\deeplearning\\week9\\第九周 Agent与工具\\week9-Agent与工具\\week9-Agent与工具\\week9_Agent与工具.pptx",
+            "title": "第 9 周 · Agent 与工具",
+            "slide_count": 52,
+            "outline": [
+              {
+                "slide": 1,
+                "section": "课程导入",
+                "title": "第 9 周 · Agent 与工具"
+              },
+              {
+                "slide": 2,
+                "section": "课程内容",
+                "title": "开场 · 它的局限"
+              },
+              {
+                "slide": 3,
+                "section": "课程内容",
+                "title": "开场 · 什么是 Agent"
+              },
+              {
+                "slide": 4,
+                "section": "课程内容",
+                "title": "开场 · 三种形态"
+              },
+              {
+                "slide": 5,
+                "section": "课程内容",
+                "title": "开场 · 引入 harness"
+              },
+              {
+                "slide": 6,
+                "section": "课程内容",
+                "title": "路线"
+              },
+              {
+                "slide": 7,
+                "section": "01 · 最小循环",
+                "title": "最小循环"
+              },
+              {
+                "slide": 8,
+                "section": "01 · 结构",
+                "title": "循环一共四步：想 → 做 → 看 → 再想"
+              },
+              {
+                "slide": 9,
+                "section": "01 · 代码",
+                "title": "核心就这几行：工具清单进、结果回填、没有调用就收尾"
+              },
+              {
+                "slide": 10,
+                "section": "01 · 细节",
+                "title": "三个必须提前知道的坑"
+              },
+              {
+                "slide": 11,
+                "section": "01 · 真实轨迹",
+                "title": "跑通一次：同一个问题，装上工具就答出来了"
+              },
+              {
+                "slide": 12,
+                "section": "01 · 借轨迹讲概念",
+                "title": "ReAct 不是新概念：它就是刚才那条日志的三个字段"
+              },
+              {
+                "slide": 13,
+                "section": "01 · 两种实现",
+                "title": "同一条循环，两种实现：手写 Prompt 解析 vs 原生 tool_calls"
+              },
+              {
+                "slide": 14,
+                "section": "01 · 循环的出口",
+                "title": "循环怎么停：没有上限的循环会一直花钱"
+              },
+              {
+                "slide": 15,
+                "section": "02 · 常见问题",
+                "title": "常见问题"
+              },
+              {
+                "slide": 16,
+                "section": "02 · 四类病",
+                "title": "四类病"
+              },
+              {
+                "slide": 17,
+                "section": "02 · 复现",
+                "title": "病 1 · 乱选工具：工具的 description 就是提示词"
+              },
+              {
+                "slide": 18,
+                "section": "02 · 真实轨迹",
+                "title": "病 2 · 原样重试：错误消息只说「失败」，它就只会再试一次"
+              },
+              {
+                "slide": 19,
+                "section": "02 · 对照组真实输出",
+                "title": "病 3 · 编造：最危险的一类，因为看不出来"
+              },
+              {
+                "slide": 20,
+                "section": "02 · 实测长度",
+                "title": "病 4 · 上下文膨胀：一次返回 20 条新闻，窗口就少一块"
+              },
+              {
+                "slide": 21,
+                "section": "02 · 失败三态",
+                "title": "同一个「失败」，其实是三件不同的事"
+              },
+              {
+                "slide": 22,
+                "section": "02 · 路线图",
+                "title": "这四类病，后面几讲各补一块 —— 今天只立「可见、可量」"
+              },
+              {
+                "slide": 23,
+                "section": "03 · 三种接法",
+                "title": "三种接法"
+              },
+              {
+                "slide": 24,
+                "section": "03 · 结构",
+                "title": "不是三选一，是三层：谁会想、谁接线、谁执行"
+              },
+              {
+                "slide": 25,
+                "section": "03 · 契约",
+                "title": "一个契约，三个实现：差异被关在三十行里"
+              },
+              {
+                "slide": 26,
+                "section": "03 · FC",
+                "title": "Function Calling：模型看到一份结构化的工具清单"
+              },
+              {
+                "slide": 27,
+                "section": "03 · FC",
+                "title": "Function Calling：注册 → 返回调用 → 执行回填"
+              },
+              {
+                "slide": 28,
+                "section": "03 · FC · 优缺点",
+                "title": "Function Calling 的性价比：最快、最稳，但清单进 prompt"
+              },
+              {
+                "slide": 29,
+                "section": "03 · FC · 报文",
+                "title": "一次真实调用长什么样：模型只吐结构化字段"
+              },
+              {
+                "slide": 30,
+                "section": "03 · CLI",
+                "title": "CLI：只给模型一个工具 —— run_cli(command)"
+              },
+              {
+                "slide": 31,
+                "section": "03 · CLI · 管道",
+                "title": "CLI 的看家本事：一条命令就能串起多个工具"
+              },
+              {
+                "slide": 32,
+                "section": "03 · CLI · 安全",
+                "title": "CLI 的安全边界：白名单 + 不走 shell + 超时"
+              },
+              {
+                "slide": 33,
+                "section": "03 · CLI · 优缺点",
+                "title": "CLI 的性价比：生态无穷，但没有 schema 兜底"
+              },
+              {
+                "slide": 34,
+                "section": "03 · MCP",
+                "title": "MCP 解决的是「集成爆炸」：M × N 个适配变成 M + N"
+              },
+              {
+                "slide": 35,
+                "section": "03 · MCP",
+                "title": "MCP 客户端：连上就问「你能做什么」，工具不再写进 prompt"
+              },
+              {
+                "slide": 36,
+                "section": "03 · MCP · 优缺点",
+                "title": "MCP 的性价比：加工具的改动恒定，但多一层协议"
+              },
+              {
+                "slide": 37,
+                "section": "03 · 并排",
+                "title": "同一道题，三种接法：分数接近，轨迹不同"
+              },
+              {
+                "slide": 38,
+                "section": "03 · 对比",
+                "title": "九个维度上，三者到底差在哪"
+              },
+              {
+                "slide": 39,
+                "section": "03 · 选型",
+                "title": "选型：先 FC 起步，工具多了上 MCP，系统操作走 CLI"
+              },
+              {
+                "slide": 40,
+                "section": "04 · 返回内容就是提示词",
+                "title": "返回内容就是提示词"
+              },
+              {
+                "slide": 41,
+                "section": "04 · 核心认知",
+                "title": "工具的返回值不是日志，是提示词"
+              },
+              {
+                "slide": 42,
+                "section": "04 · 规则",
+                "title": "四条硬规则：违反哪一条，模型就在哪一步出错"
+              },
+              {
+                "slide": 43,
+                "section": "04 · 报文",
+                "title": "「查不到」和「接口坏了」：两段真实报文，两种下一步"
+              },
+              {
+                "slide": 44,
+                "section": "04 · 报文",
+                "title": "参数错误：只说「格式错了」，等于让它猜"
+              },
+              {
+                "slide": 45,
+                "section": "04 · 报文",
+                "title": "成功消息缺一样元信息，模型就自己补一样"
+              },
+              {
+                "slide": 46,
+                "section": "04 · 实现",
+                "title": "落到实现：六道工具共用四个构造函数"
+              },
+              {
+                "slide": 47,
+                "section": "05 · 评测",
+                "title": "评测"
+              },
+              {
+                "slide": 48,
+                "section": "05 · 设计",
+                "title": "评测按「一条题要跨过的坎」分四级，不按话题分"
+              },
+              {
+                "slide": 49,
+                "section": "05 · 指标",
+                "title": "双轨指标：过程看轨迹，结果看答案"
+              },
+              {
+                "slide": 50,
+                "section": "05 · 指标",
+                "title": "溯源率：把「不要编造」变成能打分的数"
+              },
+              {
+                "slide": 51,
+                "section": "05 · 结果",
+                "title": "基线"
+              },
+              {
+                "slide": 52,
+                "section": "05 · 收口",
+                "title": "收口：今天点亮了两块，剩下的在图上等着"
+              }
+            ],
+            "mode": "parse",
+            "parse_mode": "outline",
+            "effective_args": {
+              "pptx_path": "D:\\deeplearning\\week9\\第九周 Agent与工具\\week9-Agent与工具\\week9-Agent与工具\\week9_Agent与工具.pptx",
+              "mode": "outline"
+            },
+            "elapsed_ms": 399.57
+          },
+          "ok": true,
+          "call_id": "call_00_w8nOofjQBobSYJlyRyh82168"
+        },
+        "elapsed_s": 0.3995778560638428,
+        "ts": 1798547602.451
+      },
+      {
+        "type": "final",
+        "data": {
+          "answer": "标题：第 9 周 · Agent 与工具\n总页数：52\n调用 parse_pptx 步数：1",
+          "steps": 1,
+          "usage": {
+            "prompt": 3303,
+            "completion": 121
+          },
+          "forced_summary": false
+        },
+        "elapsed_s": 2.21335768699646,
+        "ts": 1798547603.086
+      }
+    ],
+    "sa-03": [
+      {
+        "type": "start",
+        "data": {
+          "role": "subagent",
+          "model": "deepseek-flash",
+          "question": "请用 parse_pptx 工具，以 mode=\"outline\" 解析文件：D:\\deeplearning\\week8\\week8-文本匹配\\week8-文本匹配\\week8_去重与相似.pptx\n\n任务目标：只获取该课件的标题和总页数。\n输出格式（只输出这两项，不要输出目录、章节或任何其他内容）：\n标题：<课件标题>\n总页数：<数字>\n另外附上你调用 parse_pptx 的步数。",
+          "max_steps": 3,
+          "tools": [
+            "parse_pptx"
+          ],
+          "date": "2026-12-29",
+          "top_k": 0,
+          "auto_top_k": 0,
+          "auto_retrieve": false,
+          "slides": 0,
+          "kb_title": null,
+          "max_subagents": 0
+        },
+        "ts": 1798547600.875
+      },
+      {
+        "type": "tool_start",
+        "step": 1,
+        "data": {
+          "tool": "parse_pptx",
+          "arguments": {
+            "pptx_path": "D:\\deeplearning\\week8\\week8-文本匹配\\week8-文本匹配\\week8_去重与相似.pptx",
+            "mode": "outline"
+          },
+          "call_id": "call_00_fSrVgXUjfub8ufnP22MJ5081"
+        },
+        "ts": 1798547601.488
+      },
+      {
+        "type": "tool_result",
+        "step": 1,
+        "data": {
+          "tool": "parse_pptx",
+          "arguments": {
+            "pptx_path": "D:\\deeplearning\\week8\\week8-文本匹配\\week8-文本匹配\\week8_去重与相似.pptx",
+            "mode": "outline"
+          },
+          "result": {
+            "ok": true,
+            "tool": "parse_pptx",
+            "pptx_path": "D:\\deeplearning\\week8\\week8-文本匹配\\week8-文本匹配\\week8_去重与相似.pptx",
+            "title": "去重与相似",
+            "slide_count": 50,
+            "outline": [
+              {
+                "slide": 1,
+                "section": "课程导入",
+                "title": "去重与相似"
+              },
+              {
+                "slide": 2,
+                "section": "课程内容",
+                "title": "开场 · 上一讲的缺口"
+              },
+              {
+                "slide": 3,
+                "section": "课程内容",
+                "title": "开场 · 本讲位置"
+              },
+              {
+                "slide": 4,
+                "section": "课程内容",
+                "title": "开场 · 方法清单"
+              },
+              {
+                "slide": 5,
+                "section": "01 · 应用场景与任务定义",
+                "title": "应用场景与任务定义"
+              },
+              {
+                "slide": 6,
+                "section": "01 · 任务定义",
+                "title": "文本匹配是什么：两段文本，判四类关系"
+              },
+              {
+                "slide": 7,
+                "section": "01 · 应用场景",
+                "title": "应用场景全景：不止「语义相似」这一件事"
+              },
+              {
+                "slide": 8,
+                "section": "01 · 任务形态",
+                "title": "场景拆解：三种输出，三种形态"
+              },
+              {
+                "slide": 9,
+                "section": "01 · 数据格式",
+                "title": "一条数据长什么样：两套数据，两种字段"
+              },
+              {
+                "slide": 10,
+                "section": "01 · EDA",
+                "title": "数据探索：四个数字决定超参和指标"
+              },
+              {
+                "slide": 11,
+                "section": "01 · 评测",
+                "title": "评测口径：决定后面所有数字可不可比"
+              },
+              {
+                "slide": 12,
+                "section": "02 · 两大范式：表示型 vs 交互型",
+                "title": "两大范式：表示型 vs 交互型"
+              },
+              {
+                "slide": 13,
+                "section": "02 · 架构",
+                "title": "双塔 vs 交互：一张图看懂两种架构"
+              },
+              {
+                "slide": 14,
+                "section": "02 · 效率",
+                "title": "O(1) vs O(N)：架构决定了能不能上规模"
+              },
+              {
+                "slide": 15,
+                "section": "02 · 原理",
+                "title": "精度与效率的取舍：不是模型好坏"
+              },
+              {
+                "slide": 16,
+                "section": "02 · 系统范式",
+                "title": "两阶段：召回 → 精排"
+              },
+              {
+                "slide": 17,
+                "section": "02 · 选型",
+                "title": "选型：什么时候用 Bi，什么时候用 Cross"
+              },
+              {
+                "slide": 18,
+                "section": "03 · BiEncoder 的训练",
+                "title": "BiEncoder 的训练"
+              },
+              {
+                "slide": 19,
+                "section": "03 · 数据组织",
+                "title": "训练数据怎么组织"
+              },
+              {
+                "slide": 20,
+                "section": "03 · 损失函数",
+                "title": "训练目标一：CosineEmbeddingLoss"
+              },
+              {
+                "slide": 21,
+                "section": "03 · 损失函数",
+                "title": "训练目标二：TripletLoss 与难负例"
+              },
+              {
+                "slide": 22,
+                "section": "03 · 数据组织",
+                "title": "难负例挖掘：比换模型更值钱"
+              },
+              {
+                "slide": 23,
+                "section": "03 · 工程细节",
+                "title": "池化与归一化：两个小决定，影响很大"
+              },
+              {
+                "slide": 24,
+                "section": "03 · 实测",
+                "title": "实测：Cosine vs Triplet，以及逐 epoch 曲线"
+              },
+              {
+                "slide": 25,
+                "section": "04 · CrossEncoder 的训练",
+                "title": "CrossEncoder 的训练"
+              },
+              {
+                "slide": 26,
+                "section": "04 · 数据组织",
+                "title": "训练数据怎么组织：同一份成对数据，换成分类任务"
+              },
+              {
+                "slide": 27,
+                "section": "04 · 损失函数",
+                "title": "训练目标：二分类交叉熵"
+              },
+              {
+                "slide": 28,
+                "section": "04 · 训练",
+                "title": "训练与退化：为什么不能只跑 1 epoch"
+              },
+              {
+                "slide": 29,
+                "section": "04 · 实测",
+                "title": "实测：Acc 最高 ≠ F1 最高"
+              },
+              {
+                "slide": 30,
+                "section": "05 · 补充：词面方法还能干什么",
+                "title": "补充：词面方法还能干什么"
+              },
+              {
+                "slide": 31,
+                "section": "05 · 补充",
+                "title": "编辑距离 / TF-IDF / BM25：三条老路"
+              },
+              {
+                "slide": 32,
+                "section": "05 · 公式",
+                "title": "BM25 对 TF-IDF 改了什么：两个公式，两个旋钮"
+              },
+              {
+                "slide": 33,
+                "section": "05 · 定位",
+                "title": "BM25 在匹配里的位置：另一路信号，不是备胎"
+              },
+              {
+                "slide": 34,
+                "section": "05 · 选型",
+                "title": "实测：BM25 vs Bi vs Cross，什么时候用谁"
+              },
+              {
+                "slide": 35,
+                "section": "06 · 大模型：可以了解，但别这么用",
+                "title": "大模型：可以了解，但别这么用"
+              },
+              {
+                "slide": 36,
+                "section": "06 · L3 Prompt",
+                "title": "LLM 直接判匹配：能跑通，但有三个硬伤"
+              },
+              {
+                "slide": 37,
+                "section": "06 · L3 定位",
+                "title": "LLM 的正确用法：当标注器，不当线上模型"
+              },
+              {
+                "slide": 38,
+                "section": "07 · L5 系统组合：一个底座，三种用法",
+                "title": "L5 系统组合：一个底座，三种用法"
+              },
+              {
+                "slide": 39,
+                "section": "07 · 总图",
+                "title": "一个底座，三种用法：去重 / 相似 / RAG"
+              },
+              {
+                "slide": 40,
+                "section": "07 · 去重",
+                "title": "用法一：去重 / 合并（离线批处理）"
+              },
+              {
+                "slide": 41,
+                "section": "07 · 相似",
+                "title": "用法二：相似召回（在线 Top-K）"
+              },
+              {
+                "slide": 42,
+                "section": "07 · RAG 接口",
+                "title": "用法三：给 RAG 用"
+              },
+              {
+                "slide": 43,
+                "section": "07 · 域内验收",
+                "title": "域内实测：15 份年报、10,353 chunks、20 题"
+              },
+              {
+                "slide": 44,
+                "section": "07 · 系统组合",
+                "title": "级联系统：每一层只干自己擅长的事"
+              },
+              {
+                "slide": 45,
+                "section": "08 · 评测、难点、简历与收口",
+                "title": "评测、难点、简历与收口"
+              },
+              {
+                "slide": 46,
+                "section": "08 · 评测",
+                "title": "评测清单：这一块怎么算做好了"
+              },
+              {
+                "slide": 47,
+                "section": "08 · 难点",
+                "title": "难点三连：现象 → 处方"
+              },
+              {
+                "slide": 48,
+                "section": "08 · 选型",
+                "title": "成本与选型：L0–L5 一张表"
+              },
+              {
+                "slide": 49,
+                "section": "08 · 简历",
+                "title": "简历口径：把「我做过」写成「我做成了什么」"
+              },
+              {
+                "slide": 50,
+                "section": "08 · 简历",
+                "title": "简历模板：可直接粘贴的一段话"
+              }
+            ],
+            "mode": "parse",
+            "parse_mode": "outline",
+            "effective_args": {
+              "pptx_path": "D:\\deeplearning\\week8\\week8-文本匹配\\week8-文本匹配\\week8_去重与相似.pptx",
+              "mode": "outline"
+            },
+            "elapsed_ms": 479.83
+          },
+          "ok": true,
+          "call_id": "call_00_fSrVgXUjfub8ufnP22MJ5081"
+        },
+        "elapsed_s": 0.47983837127685547,
+        "ts": 1798547601.968
+      },
+      {
+        "type": "final",
+        "data": {
+          "answer": "标题：去重与相似\n总页数：50\n调用 parse_pptx 步数：1",
+          "steps": 1,
+          "usage": {
+            "prompt": 3165,
+            "completion": 108
+          },
+          "forced_summary": false
+        },
+        "elapsed_s": 2.4035823345184326,
+        "ts": 1798547603.278
+      }
+    ],
+    "sa-01": [
+      {
+        "type": "start",
+        "data": {
+          "role": "subagent",
+          "model": "deepseek-flash",
+          "question": "请用 parse_pptx 工具，以 mode=\"outline\" 解析文件：D:\\deeplearning\\week12\\week12-开源Harness对比\\week12_开源Harness对比.pptx\n\n任务目标：只获取该课件的标题和总页数。\n输出格式（只输出这两项，不要输出目录、章节或任何其他内容）：\n标题：<课件标题>\n总页数：<数字>\n另外附上你调用 parse_pptx 的步数。",
+          "max_steps": 3,
+          "tools": [
+            "parse_pptx"
+          ],
+          "date": "2026-12-29",
+          "top_k": 0,
+          "auto_top_k": 0,
+          "auto_retrieve": false,
+          "slides": 0,
+          "kb_title": null,
+          "max_subagents": 0
+        },
+        "ts": 1798547600.871
+      },
+      {
+        "type": "tool_start",
+        "step": 1,
+        "data": {
+          "tool": "parse_pptx",
+          "arguments": {
+            "pptx_path": "D:\\deeplearning\\week12\\week12-开源Harness对比\\week12_开源Harness对比.pptx",
+            "mode": "outline"
+          },
+          "call_id": "call_00_fQf5n4aqk7bZm25FNF0X4956"
+        },
+        "ts": 1798547601.837
+      },
+      {
+        "type": "tool_result",
+        "step": 1,
+        "data": {
+          "tool": "parse_pptx",
+          "arguments": {
+            "pptx_path": "D:\\deeplearning\\week12\\week12-开源Harness对比\\week12_开源Harness对比.pptx",
+            "mode": "outline"
+          },
+          "result": {
+            "ok": true,
+            "tool": "parse_pptx",
+            "pptx_path": "D:\\deeplearning\\week12\\week12-开源Harness对比\\week12_开源Harness对比.pptx",
+            "title": "第 12 周 · Agent 与 Harness",
+            "slide_count": 40,
+            "outline": [
+              {
+                "slide": 1,
+                "section": "课程导入",
+                "title": "第 12 周 · Agent 与 Harness"
+              },
+              {
+                "slide": 2,
+                "section": "01 · 开场",
+                "title": "五家开源 harness 的源码对比"
+              },
+              {
+                "slide": 3,
+                "section": "01 · 开场",
+                "title": "怎么读：只认源码"
+              },
+              {
+                "slide": 4,
+                "section": "02 · 工具调用与上下文",
+                "title": "工具调用与上下文"
+              },
+              {
+                "slide": 5,
+                "section": "02 · 工具调用",
+                "title": "大家都有的工具：按功能看，不按名字看"
+              },
+              {
+                "slide": 6,
+                "section": "02 · 工具调用",
+                "title": "各自较为独特的工具"
+              },
+              {
+                "slide": 7,
+                "section": "02 · 工具调用",
+                "title": "失败、超时、并行"
+              },
+              {
+                "slide": 8,
+                "section": "02 · 上下文管理",
+                "title": "工具结果太长怎么办：截断还是存文件"
+              },
+              {
+                "slide": 9,
+                "section": "02 · 上下文管理",
+                "title": "规则文件：去哪找、放不下怎么裁"
+              },
+              {
+                "slide": 10,
+                "section": "03 · 压缩与记忆",
+                "title": "压缩与记忆"
+              },
+              {
+                "slide": 11,
+                "section": "03 · 压缩",
+                "title": "什么时候压缩：怎么判断「快满了」"
+              },
+              {
+                "slide": 12,
+                "section": "03 · 压缩",
+                "title": "先裁剪，再摘要"
+              },
+              {
+                "slide": 13,
+                "section": "03 · 压缩",
+                "title": "写摘要：提什么要求、派哪个模型"
+              },
+              {
+                "slide": 14,
+                "section": "03 · 压缩",
+                "title": "压缩之后：原来的对话还在不在？"
+              },
+              {
+                "slide": 15,
+                "section": "03 · 记忆",
+                "title": "记忆：存在哪、存多少、默认开不开"
+              },
+              {
+                "slide": 16,
+                "section": "03 · 记忆",
+                "title": "记忆：谁来写、怎么读"
+              },
+              {
+                "slide": 17,
+                "section": "04 · 子代理与权限",
+                "title": "子代理与权限"
+              },
+              {
+                "slide": 18,
+                "section": "04 · 子代理",
+                "title": "子代理：六个问题"
+              },
+              {
+                "slide": 19,
+                "section": "04 · 子代理",
+                "title": "子代理：开工知道多少背景？干完怎么交差？"
+              },
+              {
+                "slide": 20,
+                "section": "04 · 子代理",
+                "title": "子代理能派几层、用什么工具、多大权限"
+              },
+              {
+                "slide": 21,
+                "section": "04 · 子代理",
+                "title": "子代理干完交什么回来、在哪跑"
+              },
+              {
+                "slide": 22,
+                "section": "04 · 子代理",
+                "title": "工作树：给每个干活的子代理单独切一份代码"
+              },
+              {
+                "slide": 23,
+                "section": "05 · 协议、定时与扩展",
+                "title": "协议、定时与扩展"
+              },
+              {
+                "slide": 24,
+                "section": "05 · 协议",
+                "title": "三层协议地图：谁和谁说话"
+              },
+              {
+                "slide": 25,
+                "section": "05 · 定时",
+                "title": "定时任务：怎么写时间规则、到点谁来接"
+              },
+              {
+                "slide": 26,
+                "section": "05 · 定时",
+                "title": "定时任务：怕漏跑、怕重复跑、怕乱给权限"
+              },
+              {
+                "slide": 27,
+                "section": "05 · 定时",
+                "title": "什么是「心跳」：定时叫醒模型看一眼"
+              },
+              {
+                "slide": 28,
+                "section": "05 · 定时",
+                "title": "心跳现在还在吗：五家谁留着、谁换掉了"
+              },
+              {
+                "slide": 29,
+                "section": "05 · 扩展",
+                "title": "什么是 hook：在主循环的固定位置留一个插手点"
+              },
+              {
+                "slide": 30,
+                "section": "05 · 扩展",
+                "title": "例子：参数修复插件挂在哪、做了什么（OpenCode）"
+              },
+              {
+                "slide": 31,
+                "section": "05 · 扩展",
+                "title": "扩展：技能"
+              },
+              {
+                "slide": 32,
+                "section": "06 · 常用功能实现逻辑",
+                "title": "常用功能实现逻辑"
+              },
+              {
+                "slide": 33,
+                "section": "06 · /goal",
+                "title": "/goal：让 agent 围绕目标接着干，直到完成或到限"
+              },
+              {
+                "slide": 34,
+                "section": "06 · /dream",
+                "title": "/dream：把记忆整理挪到后台，不占在线回复"
+              },
+              {
+                "slide": 35,
+                "section": "06 · 代码模式",
+                "title": "代码模式 / PTC：让模型写代码调工具"
+              },
+              {
+                "slide": 36,
+                "section": "06 · 小改动大收益",
+                "title": "大输出怎么省：直接截断，还是存成文件"
+              },
+              {
+                "slide": 37,
+                "section": "07 · 收束",
+                "title": "收束"
+              },
+              {
+                "slide": 38,
+                "section": "07 · 产出",
+                "title": "设计 harness 的清单（一）：工具到技能"
+              },
+              {
+                "slide": 39,
+                "section": "07 · 产出",
+                "title": "设计 harness 的清单（二）：子代理到评测"
+              },
+              {
+                "slide": 40,
+                "section": "课程内容",
+                "title": "三句收束"
+              }
+            ],
+            "mode": "parse",
+            "parse_mode": "outline",
+            "effective_args": {
+              "pptx_path": "D:\\deeplearning\\week12\\week12-开源Harness对比\\week12_开源Harness对比.pptx",
+              "mode": "outline"
+            },
+            "elapsed_ms": 320.43
+          },
+          "ok": true,
+          "call_id": "call_00_fQf5n4aqk7bZm25FNF0X4956"
+        },
+        "elapsed_s": 0.32044434547424316,
+        "ts": 1798547602.158
+      },
+      {
+        "type": "final",
+        "data": {
+          "answer": "标题：第 12 周 · Agent 与 Harness\n总页数：40\n调用 parse_pptx 步数：1",
+          "steps": 1,
+          "usage": {
+            "prompt": 2770,
+            "completion": 111
+          },
+          "forced_summary": false
+        },
+        "elapsed_s": 2.4952569007873535,
+        "ts": 1798547603.366
+      }
+    ]
+  },
+  "trace": [
+    {
+      "type": "start",
+      "data": {
+        "role": "main",
+        "model": "deepseek-flash",
+        "question": "请一次性并行派三个子agent：在第一轮同时发出三个 subagent 工具调用，每个子agent用 parse_pptx(mode=outline) 解析一个文件，只返回课件标题和总页数。\n\nA = D:\\deeplearning\\week12\\week12-开源Harness对比\\week12_开源Harness对比.pptx\nB = D:\\deeplearning\\week9\\第九周 Agent与工具\\week9-Agent与工具\\week9-Agent与工具\\week9_Agent与工具.pptx\nC = D:\\deeplearning\\week8\\week8-文本匹配\\week8-文本匹配\\week8_去重与相似.pptx\n\n主agent不要自己解析；不要调用 search_knowledge。",
+        "max_steps": 6,
+        "tools": [
+          "search_knowledge",
+          "parse_pptx",
+          "subagent"
+        ],
+        "date": "2026-12-29",
+        "top_k": 10,
+        "auto_top_k": 10,
+        "auto_retrieve": false,
+        "slides": 42,
+        "kb_title": "记忆与技能",
+        "max_subagents": 3
+      },
+      "ts": 1798547598.95
+    },
+    {
+      "type": "tool_start",
+      "step": 1,
+      "data": {
+        "tool": "subagent",
+        "arguments": {
+          "task": "请用 parse_pptx 工具，以 mode=\"outline\" 解析文件：D:\\deeplearning\\week12\\week12-开源Harness对比\\week12_开源Harness对比.pptx\n\n任务目标：只获取该课件的标题和总页数。\n输出格式（只输出这两项，不要输出目录、章节或任何其他内容）：\n标题：<课件标题>\n总页数：<数字>\n另外附上你调用 parse_pptx 的步数。",
+          "label": "A-week12-Harness"
+        },
+        "call_id": "call_00_v08qbVOwOWEOyuiQ84TH0550"
+      },
+      "ts": 1798547600.871
+    },
+    {
+      "type": "tool_start",
+      "step": 2,
+      "data": {
+        "tool": "subagent",
+        "arguments": {
+          "task": "请用 parse_pptx 工具，以 mode=\"outline\" 解析文件：D:\\deeplearning\\week9\\第九周 Agent与工具\\week9-Agent与工具\\week9-Agent与工具\\week9_Agent与工具.pptx\n\n任务目标：只获取该课件的标题和总页数。\n输出格式（只输出这两项，不要输出目录、章节或任何其他内容）：\n标题：<课件标题>\n总页数：<数字>\n另外附上你调用 parse_pptx 的步数。",
+          "label": "B-week9-Agent"
+        },
+        "call_id": "call_01_eDctUpbJHQiMZy4zfawy9054"
+      },
+      "ts": 1798547600.871
+    },
+    {
+      "type": "tool_start",
+      "step": 3,
+      "data": {
+        "tool": "subagent",
+        "arguments": {
+          "task": "请用 parse_pptx 工具，以 mode=\"outline\" 解析文件：D:\\deeplearning\\week8\\week8-文本匹配\\week8-文本匹配\\week8_去重与相似.pptx\n\n任务目标：只获取该课件的标题和总页数。\n输出格式（只输出这两项，不要输出目录、章节或任何其他内容）：\n标题：<课件标题>\n总页数：<数字>\n另外附上你调用 parse_pptx 的步数。",
+          "label": "C-week8-去重"
+        },
+        "call_id": "call_02_fj2sOy899g2E6arY3yAj2216"
+      },
+      "ts": 1798547600.871
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "data": {
+        "tool": "subagent",
+        "arguments": {
+          "task": "请用 parse_pptx 工具，以 mode=\"outline\" 解析文件：D:\\deeplearning\\week9\\第九周 Agent与工具\\week9-Agent与工具\\week9-Agent与工具\\week9_Agent与工具.pptx\n\n任务目标：只获取该课件的标题和总页数。\n输出格式（只输出这两项，不要输出目录、章节或任何其他内容）：\n标题：<课件标题>\n总页数：<数字>\n另外附上你调用 parse_pptx 的步数。",
+          "label": "B-week9-Agent"
+        },
+        "result": {
+          "ok": true,
+          "mode": "subagent",
+          "tool": "subagent",
+          "subagent_id": "sa-02",
+          "label": "B-week9-Agent",
+          "task": "请用 parse_pptx 工具，以 mode=\"outline\" 解析文件：D:\\deeplearning\\week9\\第九周 Agent与工具\\week9-Agent与工具\\week9-Agent与工具\\week9_Agent与工具.pptx\n\n任务目标：只获取该课件的标题和总页数。\n输出格式（只输出这两项，不要输出目录、章节或任何其他内容）：\n标题：<课件标题>\n总页数：<数字>\n另外附上你调用 parse_pptx 的步数。",
+          "answer": "标题：第 9 周 · Agent 与工具\n总页数：52\n调用 parse_pptx 步数：1",
+          "steps": 1,
+          "elapsed_s": 2.213,
+          "started_at": 1798547600.8729658,
+          "finished_at": 1798547603.0863717,
+          "usage": {
+            "prompt": 3303,
+            "completion": 121
+          },
+          "forced_summary": false,
+          "depth": 1,
+          "max_depth": 1,
+          "tools": [
+            "parse_pptx"
+          ],
+          "can_spawn_subagent": false,
+          "max_children": 3,
+          "used": 2,
+          "remaining": 1
+        },
+        "ok": true,
+        "call_id": "call_01_eDctUpbJHQiMZy4zfawy9054"
+      },
+      "elapsed_s": 2.2134389877319336,
+      "ts": 1798547603.086
+    },
+    {
+      "type": "tool_result",
+      "step": 3,
+      "data": {
+        "tool": "subagent",
+        "arguments": {
+          "task": "请用 parse_pptx 工具，以 mode=\"outline\" 解析文件：D:\\deeplearning\\week8\\week8-文本匹配\\week8-文本匹配\\week8_去重与相似.pptx\n\n任务目标：只获取该课件的标题和总页数。\n输出格式（只输出这两项，不要输出目录、章节或任何其他内容）：\n标题：<课件标题>\n总页数：<数字>\n另外附上你调用 parse_pptx 的步数。",
+          "label": "C-week8-去重"
+        },
+        "result": {
+          "ok": true,
+          "mode": "subagent",
+          "tool": "subagent",
+          "subagent_id": "sa-03",
+          "label": "C-week8-去重",
+          "task": "请用 parse_pptx 工具，以 mode=\"outline\" 解析文件：D:\\deeplearning\\week8\\week8-文本匹配\\week8-文本匹配\\week8_去重与相似.pptx\n\n任务目标：只获取该课件的标题和总页数。\n输出格式（只输出这两项，不要输出目录、章节或任何其他内容）：\n标题：<课件标题>\n总页数：<数字>\n另外附上你调用 parse_pptx 的步数。",
+          "answer": "标题：去重与相似\n总页数：50\n调用 parse_pptx 步数：1",
+          "steps": 1,
+          "elapsed_s": 2.404,
+          "started_at": 1798547600.874798,
+          "finished_at": 1798547603.2784162,
+          "usage": {
+            "prompt": 3165,
+            "completion": 108
+          },
+          "forced_summary": false,
+          "depth": 1,
+          "max_depth": 1,
+          "tools": [
+            "parse_pptx"
+          ],
+          "can_spawn_subagent": false,
+          "max_children": 3,
+          "used": 3,
+          "remaining": 0
+        },
+        "ok": true,
+        "call_id": "call_02_fj2sOy899g2E6arY3yAj2216"
+      },
+      "elapsed_s": 2.4036500453948975,
+      "ts": 1798547603.279
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "data": {
+        "tool": "subagent",
+        "arguments": {
+          "task": "请用 parse_pptx 工具，以 mode=\"outline\" 解析文件：D:\\deeplearning\\week12\\week12-开源Harness对比\\week12_开源Harness对比.pptx\n\n任务目标：只获取该课件的标题和总页数。\n输出格式（只输出这两项，不要输出目录、章节或任何其他内容）：\n标题：<课件标题>\n总页数：<数字>\n另外附上你调用 parse_pptx 的步数。",
+          "label": "A-week12-Harness"
+        },
+        "result": {
+          "ok": true,
+          "mode": "subagent",
+          "tool": "subagent",
+          "subagent_id": "sa-01",
+          "label": "A-week12-Harness",
+          "task": "请用 parse_pptx 工具，以 mode=\"outline\" 解析文件：D:\\deeplearning\\week12\\week12-开源Harness对比\\week12_开源Harness对比.pptx\n\n任务目标：只获取该课件的标题和总页数。\n输出格式（只输出这两项，不要输出目录、章节或任何其他内容）：\n标题：<课件标题>\n总页数：<数字>\n另外附上你调用 parse_pptx 的步数。",
+          "answer": "标题：第 12 周 · Agent 与 Harness\n总页数：40\n调用 parse_pptx 步数：1",
+          "steps": 1,
+          "elapsed_s": 2.495,
+          "started_at": 1798547600.8710032,
+          "finished_at": 1798547603.3662949,
+          "usage": {
+            "prompt": 2770,
+            "completion": 111
+          },
+          "forced_summary": false,
+          "depth": 1,
+          "max_depth": 1,
+          "tools": [
+            "parse_pptx"
+          ],
+          "can_spawn_subagent": false,
+          "max_children": 3,
+          "used": 1,
+          "remaining": 2
+        },
+        "ok": true,
+        "call_id": "call_00_v08qbVOwOWEOyuiQ84TH0550"
+      },
+      "elapsed_s": 2.4953343868255615,
+      "ts": 1798547603.366
+    },
+    {
+      "type": "final",
+      "data": {
+        "answer": "三个子agent已在同一轮并行完成解析，每个子agent都只调用了一次 parse_pptx(mode=outline)。结果如下：\n\n| 子agent | 文件 | 课件标题 | 总页数 |\n|---|---|---|---|\n| A | week12_开源Harness对比.pptx | 第 12 周 · Agent 与 Harness | 40 |\n| B | week9_Agent与工具.pptx | 第 9 周 · Agent 与工具 | 52 |\n| C | week8_去重与相似.pptx | 去重与相似 | 50 |\n\n执行情况：三个子agent各调用 1 步 parse_pptx，耗时分别为 2.50s、2.21s、2.40s；并行执行的总耗时接近最慢的 A（约 2.5s），并非三者相加。子agent 侧 tokens 分别为 A 2881（prompt 2770 + completion 111）、B 3424（3303 + 121）、C 3273（3165 + 108）。主agent 本轮未自行解析，也未调用 search_knowledge。",
+        "steps": 3,
+        "usage": {
+          "prompt": 15575,
+          "completion": 1056
+        },
+        "forced_summary": false
+      },
+      "elapsed_s": 10.33405876159668,
+      "ts": 1798547609.284
+    }
+  ]
+}

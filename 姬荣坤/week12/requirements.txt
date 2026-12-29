@@ -1,0 +1,10 @@
+# Week11 RAG 课件问答（本地图文索引 + FastAPI 网页）
+#   pip install -r requirements.txt
+openai>=1.40
+fastapi>=0.110
+uvicorn>=0.27
+python-pptx>=1.0.0
+numpy>=1.26
+torch>=2.1
+transformers>=4.51
+pywin32>=306; sys_platform == "win32"

@@ -1,0 +1,14 @@
+{
+  "model_name": "Qwen3-Embedding-0.6B",
+  "model_path": "D:\\deeplearning\\week10\\homework\\qianwen",
+  "dimension": 1024,
+  "doc_count": 42,
+  "corpus_sha256": "8e2b5c3bab56847e59f1c96352265305197947fd9cce1c79c83b4b8d48bb4039",
+  "normalized": true,
+  "device": "cuda",
+  "dtype": "torch.float16",
+  "max_length": 2048,
+  "query_instruction": "Given a web search query, retrieve relevant passages that answer the query",
+  "generated_at": "2026-12-22T14:17:38",
+  "elapsed_s": 1.45
+}

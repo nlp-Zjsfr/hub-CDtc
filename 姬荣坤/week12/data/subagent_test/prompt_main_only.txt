@@ -1,0 +1,13 @@
+请你自己解析以下三个 PPTX。不要派生子agent，不要调用 search_knowledge。
+必须依次对每个文件调用 parse_pptx(mode=full)，不能只凭文件名猜。
+
+A = D:\deeplearning\week12\week12-开源Harness对比\week12_开源Harness对比.pptx
+B = D:\deeplearning\week9\第九周 Agent与工具\week9-Agent与工具\week9-Agent与工具\week9_Agent与工具.pptx
+C = D:\deeplearning\week8\week8-文本匹配\week8-文本匹配\week8_去重与相似.pptx
+
+对每个文件返回：
+- 课件标题、总页数
+- 按 section 分组的章节目录（标注页码范围）
+- 5条核心内容摘要（每条标注（第X页））
+
+最后对三个文件做简要比较。

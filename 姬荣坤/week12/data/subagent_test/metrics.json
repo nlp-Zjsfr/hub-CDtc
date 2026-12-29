@@ -1,0 +1,193 @@
+{
+  "model": "deepseek-flash",
+  "temperature": 0,
+  "parallel": true,
+  "with_subagents": {
+    "steps": 6,
+    "elapsed_s": 30.809,
+    "usage": {
+      "prompt": 185972,
+      "completion": 8531,
+      "total": 194503
+    },
+    "tool_sequence": [
+      "subagent",
+      "subagent",
+      "subagent",
+      "parse_pptx",
+      "parse_pptx",
+      "parse_pptx"
+    ],
+    "children": {
+      "prompt": 51966,
+      "completion": 4341,
+      "elapsed_s": 20.631,
+      "subagents": [
+        {
+          "id": "sa-03",
+          "label": "C-week8-去重与相似",
+          "steps": 1,
+          "prompt": 16836,
+          "completion": 1176,
+          "elapsed_s": 4.908,
+          "started_at": 1798547640.5917006,
+          "finished_at": 1798547645.499416,
+          "tools": [
+            "parse_pptx"
+          ],
+          "can_spawn_subagent": false,
+          "depth": 1,
+          "remaining": 0
+        },
+        {
+          "id": "sa-01",
+          "label": "A-week12-Harness",
+          "steps": 1,
+          "prompt": 17373,
+          "completion": 1399,
+          "elapsed_s": 6.991,
+          "started_at": 1798547640.5882711,
+          "finished_at": 1798547647.5788438,
+          "tools": [
+            "parse_pptx"
+          ],
+          "can_spawn_subagent": false,
+          "depth": 1,
+          "remaining": 2
+        },
+        {
+          "id": "sa-02",
+          "label": "B-week9-Agent与工具",
+          "steps": 1,
+          "prompt": 17757,
+          "completion": 1766,
+          "elapsed_s": 8.732,
+          "started_at": 1798547640.59021,
+          "finished_at": 1798547649.3218012,
+          "tools": [
+            "parse_pptx"
+          ],
+          "can_spawn_subagent": false,
+          "depth": 1,
+          "remaining": 1
+        }
+      ],
+      "total": 56307
+    },
+    "main_remainder": {
+      "prompt": 134006,
+      "completion": 4190,
+      "total": 138196
+    },
+    "subagent_phase_wall_s": 8.734,
+    "answer_chars": 5084
+  },
+  "with_subagents_serial": {
+    "steps": 6,
+    "elapsed_s": 37.661,
+    "usage": {
+      "prompt": 200361,
+      "completion": 13945,
+      "total": 214306
+    },
+    "tool_sequence": [
+      "subagent",
+      "subagent",
+      "subagent",
+      "parse_pptx",
+      "parse_pptx",
+      "parse_pptx"
+    ],
+    "children": {
+      "prompt": 52152,
+      "completion": 4879,
+      "elapsed_s": 13.881,
+      "subagents": [
+        {
+          "id": "sa-01",
+          "label": "subagent-A",
+          "steps": 1,
+          "prompt": 17435,
+          "completion": 1394,
+          "elapsed_s": 4.373,
+          "started_at": null,
+          "finished_at": null,
+          "tools": [
+            "parse_pptx"
+          ],
+          "can_spawn_subagent": false,
+          "depth": 1,
+          "remaining": 2
+        },
+        {
+          "id": "sa-02",
+          "label": "subagent-B",
+          "steps": 1,
+          "prompt": 17819,
+          "completion": 1942,
+          "elapsed_s": 5.142,
+          "started_at": null,
+          "finished_at": null,
+          "tools": [
+            "parse_pptx"
+          ],
+          "can_spawn_subagent": false,
+          "depth": 1,
+          "remaining": 1
+        },
+        {
+          "id": "sa-03",
+          "label": "subagent-C",
+          "steps": 1,
+          "prompt": 16898,
+          "completion": 1543,
+          "elapsed_s": 4.366,
+          "started_at": null,
+          "finished_at": null,
+          "tools": [
+            "parse_pptx"
+          ],
+          "can_spawn_subagent": false,
+          "depth": 1,
+          "remaining": 0
+        }
+      ],
+      "total": 57031
+    },
+    "main_remainder": {
+      "prompt": 148209,
+      "completion": 9066,
+      "total": 157275
+    },
+    "subagent_phase_wall_s": 15.965,
+    "answer_chars": 12694
+  },
+  "main_only": {
+    "steps": 3,
+    "elapsed_s": 15.139,
+    "usage": {
+      "prompt": 102952,
+      "completion": 3286,
+      "total": 106238
+    },
+    "tool_sequence": [
+      "parse_pptx",
+      "parse_pptx",
+      "parse_pptx"
+    ],
+    "children": {
+      "prompt": 0,
+      "completion": 0,
+      "elapsed_s": 0.0,
+      "subagents": [],
+      "total": 0
+    },
+    "main_remainder": {
+      "prompt": 102952,
+      "completion": 3286,
+      "total": 106238
+    },
+    "subagent_phase_wall_s": null,
+    "answer_chars": 5118
+  }
+}

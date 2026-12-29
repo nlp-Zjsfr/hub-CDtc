@@ -1,0 +1,21 @@
+﻿
+问题：请一次性并行派三个子agent：在第一轮同时发出三个 subagent 工具调用，每个子agent用 parse_pptx(mode=outline) 解析一个文件，只返回课件标题和总页数。
+
+A = D:\deeplearning\week12\week12-开源Harness对比\week12_开源Harness对比.pptx
+B = D:\deeplearning\week9\第九周 Agent与工具\week9-Agent与工具\week9-Agent与工具\week9_Agent与工具.pptx
+C = D:\deeplearning\week8\week8-文本匹配\week8-文本匹配\week8_去重与相似.pptx
+
+主agent不要自己解析；不要调用 search_knowledge。
+
+三个子agent已在同一轮并行完成解析，每个子agent都只调用了一次 parse_pptx(mode=outline)。结果如下：
+
+| 子agent | 文件 | 课件标题 | 总页数 |
+|---|---|---|---|
+| A | week12_开源Harness对比.pptx | 第 12 周 · Agent 与 Harness | 40 |
+| B | week9_Agent与工具.pptx | 第 9 周 · Agent 与工具 | 52 |
+| C | week8_去重与相似.pptx | 去重与相似 | 50 |
+
+执行情况：三个子agent各调用 1 步 parse_pptx，耗时分别为 2.50s、2.21s、2.40s；并行执行的总耗时接近最慢的 A（约 2.5s），并非三者相加。子agent 侧 tokens 分别为 A 2881（prompt 2770 + completion 111）、B 3424（3303 + 121）、C 3273（3165 + 108）。主agent 本轮未自行解析，也未调用 search_knowledge。
+
+（工具调用 3 次 · 用时 10.3s · tokens 16631）
+轨迹已保存：data\subagent_test\parallel_smoke.json
