@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>研究台 · 多智能体投研协作</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0b0d10; --bg-2:#0e1115; --panel:#13171c; --panel-hi:#181d24;
+    --line:#232a33; --line-2:#2f3843;
+    --text:#e9edf2; --muted:#93a0af; --dim:#5f6b7a;
+    --amber:#e6b455; --cyan:#63c7dd; --green:#58d29a; --violet:#a48bf0; --red:#ef6f6f;
+    --ok:#58d29a; --fail:#ef6f6f; --hue:var(--amber);
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --serif:"Fraunces","Songti SC",Georgia,serif;
+    --r:3px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; color:var(--text); font-family:var(--sans); font-size:14px; line-height:1.55;
+    background:
+      radial-gradient(1100px 560px at 12% -12%, rgba(230,180,85,.07), transparent 62%),
+      radial-gradient(900px 500px at 102% -6%, rgba(99,199,221,.055), transparent 58%),
+      var(--bg);
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{ /* 网格 */
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+    background-size:44px 44px; mask-image:radial-gradient(ellipse 80% 70% at 50% 0%,#000 30%,transparent 100%);
+  }
+  body::after{ /* 颗粒 */
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:1; opacity:.04; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .app{position:relative; z-index:2; display:flex; flex-direction:column; min-height:100vh}
+
+  /* ── 顶栏 ─────────────────────────────────────────── */
+  .topbar{
+    display:flex; align-items:center; gap:22px; flex-wrap:wrap;
+    padding:16px 26px; border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(19,23,28,.92),rgba(11,13,16,.72));
+    backdrop-filter:blur(8px); position:sticky; top:0; z-index:5;
+  }
+  .brand{display:flex; align-items:center; gap:14px; min-width:260px}
+  .mark{
+    width:34px; height:34px; display:grid; place-items:center; border:1px solid var(--line-2);
+    color:var(--amber); font-size:16px; border-radius:var(--r);
+    background:radial-gradient(circle at 30% 20%,rgba(230,180,85,.18),transparent 70%);
+  }
+  .brand h1{margin:0; font-family:var(--serif); font-weight:900; font-size:19px; letter-spacing:.02em; line-height:1}
+  .brand p{margin:3px 0 0; font-size:11px; color:var(--dim); letter-spacing:.14em; text-transform:uppercase}
+  .chips{display:flex; align-items:center; gap:8px; margin-left:auto; flex-wrap:wrap}
+  .chip{
+    display:inline-flex; align-items:center; gap:7px; padding:5px 11px; border:1px solid var(--line-2);
+    border-radius:999px; font-family:var(--mono); font-size:11px; color:var(--muted); letter-spacing:.04em;
+    background:var(--panel); white-space:nowrap;
+  }
+  .chip b{color:var(--text); font-weight:600}
+  .chip .k{color:var(--dim); text-transform:uppercase; font-size:9.5px; letter-spacing:.16em}
+  .status .dot{width:7px;height:7px;border-radius:50%;background:var(--dim);box-shadow:0 0 0 0 rgba(0,0,0,0)}
+  .status[data-s=idle] .dot{background:var(--dim)}
+  .status[data-s=running] .dot{background:var(--amber); animation:pulse 1.1s ease-in-out infinite}
+  .status[data-s=done] .dot{background:var(--ok)}
+  .status[data-s=error] .dot{background:var(--fail)}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(230,180,85,.5)}50%{box-shadow:0 0 0 6px rgba(230,180,85,0)}}
+
+  /* ── 布局 ─────────────────────────────────────────── */
+  .grid{display:grid; grid-template-columns:352px 1fr; gap:0; flex:1; min-height:0}
+  .rail{border-right:1px solid var(--line); padding:22px; display:flex; flex-direction:column; gap:20px; min-width:0}
+  .board{padding:22px 26px 40px; min-width:0; display:flex; flex-direction:column; gap:18px}
+
+  .panel{border:1px solid var(--line); border-radius:var(--r); background:linear-gradient(180deg,var(--panel),var(--bg-2)); padding:16px}
+  .panel h2{
+    margin:0 0 14px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--muted); display:flex; align-items:center; gap:9px;
+  }
+  .panel h2::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--line),transparent)}
+  .panel h2 .count{color:var(--amber); font-variant-numeric:tabular-nums}
+
+  label.micro{display:block; font-family:var(--mono); font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--dim); margin-bottom:8px}
+  textarea{
+    width:100%; min-height:112px; resize:vertical; padding:12px; border:1px solid var(--line-2); border-radius:var(--r);
+    background:#0c0f13; color:var(--text); font-family:var(--sans); font-size:13.5px; line-height:1.6; outline:none;
+    transition:border-color .18s, box-shadow .18s;
+  }
+  textarea:focus{border-color:var(--amber); box-shadow:0 0 0 3px rgba(230,180,85,.1)}
+  .actions{display:flex; gap:9px; margin-top:11px}
+  button{
+    font-family:var(--mono); font-size:12px; letter-spacing:.06em; cursor:pointer; border-radius:var(--r);
+    padding:10px 15px; border:1px solid var(--line-2); background:var(--panel-hi); color:var(--text);
+    transition:transform .12s, border-color .18s, background .18s;
+  }
+  button:hover{border-color:var(--amber)}
+  button:active{transform:translateY(1px)}
+  .btn-run{flex:1; background:linear-gradient(180deg,#f0c777,#e29c33); color:#20160a; font-weight:600; border-color:#f0c777}
+  .btn-run:hover{background:linear-gradient(180deg,#f6d089,#e8a63e)}
+  .btn-run:disabled{opacity:.45; cursor:not-allowed; background:var(--panel-hi); color:var(--muted); border-color:var(--line-2)}
+  .hint{margin-top:10px; font-size:11px; color:var(--dim); line-height:1.6}
+  .hint kbd{font-family:var(--mono); font-size:10px; border:1px solid var(--line-2); border-radius:3px; padding:1px 5px; color:var(--muted)}
+
+  /* 名册 */
+  .roster{display:flex; flex-direction:column; gap:9px}
+  .agent{
+    border:1px solid var(--line); border-left:2px solid var(--ac,var(--muted)); border-radius:var(--r);
+    padding:10px 12px; background:#0e1216; transition:background .18s, transform .12s;
+  }
+  .agent:hover{background:#12171d; transform:translateX(2px)}
+  .agent .row{display:flex; align-items:baseline; gap:8px}
+  .agent .nm{font-family:var(--mono); font-size:12px; color:var(--text); font-weight:600}
+  .agent .role{font-size:10.5px; color:var(--dim); letter-spacing:.04em}
+  .agent .desc{font-size:11.5px; color:var(--muted); margin-top:4px; line-height:1.5}
+  .agent .tools{margin-top:7px; display:flex; flex-wrap:wrap; gap:5px}
+  .agent .tools span{font-family:var(--mono); font-size:9.5px; color:var(--dim); border:1px solid var(--line); border-radius:2px; padding:1px 6px}
+
+  /* ── 看板 ─────────────────────────────────────────── */
+  .board-head{display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+  .board-head h2{margin:0; font-family:var(--serif); font-weight:700; font-size:22px; letter-spacing:.01em}
+  .board-head .sub{font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--dim)}
+  .board-head .live{margin-left:auto; font-family:var(--mono); font-size:11px; color:var(--muted); display:flex; gap:14px; align-items:center}
+  .board-head .live b{color:var(--amber); font-variant-numeric:tabular-nums}
+
+  #lanes{display:flex; flex-direction:column; gap:14px}
+  .empty{
+    border:1px dashed var(--line-2); border-radius:var(--r); padding:56px 20px; text-align:center;
+    color:var(--dim); font-family:var(--mono); font-size:12px; letter-spacing:.05em;
+    background:radial-gradient(circle at 50% 0%,rgba(230,180,85,.04),transparent 70%);
+  }
+
+  .lane{
+    --hue:var(--amber);
+    border:1px solid var(--line); border-radius:var(--r); background:linear-gradient(180deg,var(--panel),var(--bg-2));
+    animation:rise .38s cubic-bezier(.2,.7,.3,1) both; overflow:hidden;
+  }
+  .lane-sub{margin-left:26px; position:relative}
+  .lane-sub::before{content:""; position:absolute; left:-26px; top:26px; bottom:26px; width:1px; background:linear-gradient(180deg,var(--hue),transparent)}
+  .lane-sub::after{content:""; position:absolute; left:-26px; top:26px; width:20px; height:1px; background:var(--hue); opacity:.55}
+  @keyframes rise{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
+
+  .lane-head{display:flex; align-items:center; gap:11px; padding:12px 15px; border-bottom:1px solid var(--line); background:rgba(255,255,255,.012)}
+  .lane-dot{width:8px;height:8px;border-radius:50%;background:var(--hue); box-shadow:0 0 10px -1px var(--hue); flex:none}
+  .lane.live .lane-dot{animation:pulse 1.1s ease-in-out infinite}
+  .lane-id{display:flex; align-items:baseline; gap:9px; min-width:0}
+  .lane-name{font-family:var(--mono); font-size:13px; font-weight:600; color:var(--text)}
+  .lane-role{font-size:10.5px; color:var(--dim); letter-spacing:.06em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .lane-tools{margin-left:auto; display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end}
+  .lane-tools span{font-family:var(--mono); font-size:9px; color:var(--dim); border:1px solid var(--line); border-radius:2px; padding:1px 5px; white-space:nowrap}
+  .lane-time{font-family:var(--mono); font-size:10.5px; color:var(--dim); font-variant-numeric:tabular-nums; white-space:nowrap}
+
+  .lane-brief{display:none; padding:10px 15px; border-bottom:1px solid var(--line); font-size:12px; color:var(--muted); background:rgba(0,0,0,.18)}
+  .lane-brief.show{display:block}
+  .lane-brief b{font-family:var(--mono); font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--hue); margin-right:8px}
+
+  .lane-steps{padding:8px 12px 12px; display:flex; flex-direction:column; gap:6px}
+  .step{display:flex; gap:11px; padding:9px 11px; border:1px solid var(--line); border-radius:var(--r); background:#0d1014; animation:rise .3s both}
+  .step.running{border-style:dashed; opacity:.85}
+  .step.ok{border-left:2px solid var(--ok)}
+  .step.fail{border-left:2px solid var(--fail)}
+  .step.is-dispatch{border-left:2px solid var(--hue); background:linear-gradient(90deg,rgba(230,180,85,.05),transparent)}
+  .step-idx{font-family:var(--mono); font-size:10.5px; color:var(--dim); padding-top:1px; font-variant-numeric:tabular-nums; flex:none}
+  .step-body{min-width:0; flex:1}
+  .step-tool{font-family:var(--mono); font-size:11.5px; display:flex; gap:8px; align-items:baseline; flex-wrap:wrap}
+  .tool-name{color:var(--text); font-weight:600}
+  .is-dispatch .tool-name{color:var(--hue)}
+  .tool-args{color:var(--dim); font-size:10.5px; word-break:break-all}
+  .step-obs{margin-top:5px; font-size:11.5px; color:var(--muted); white-space:pre-wrap; word-break:break-word; line-height:1.55; max-height:150px; overflow:auto}
+  .step.running .step-obs{color:var(--dim); font-family:var(--mono); font-size:10.5px}
+  .step.fail .step-obs{color:#e59a9a}
+
+  .lane-summary{display:none; margin:0 12px 12px; padding:11px 13px; border-radius:var(--r); font-size:12.5px; line-height:1.6;
+    background:linear-gradient(180deg,rgba(255,255,255,.03),transparent); border:1px solid var(--line); border-left:2px solid var(--hue); white-space:pre-wrap}
+  .lane-summary.show{display:block}
+  .lane-summary b{font-family:var(--mono); font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--hue); display:block; margin-bottom:6px}
+
+  /* 综述 */
+  .synthesis{
+    border:1px solid var(--line-2); border-radius:var(--r); padding:22px 24px; position:relative; overflow:hidden;
+    background:linear-gradient(180deg,rgba(230,180,85,.07),transparent 55%),linear-gradient(180deg,var(--panel),var(--bg-2));
+    animation:rise .45s both;
+  }
+  .synthesis::before{content:""; position:absolute; left:0; top:0; bottom:0; width:2px; background:linear-gradient(180deg,var(--amber),transparent)}
+  .synthesis h3{margin:0 0 6px; font-family:var(--serif); font-weight:900; font-size:20px; letter-spacing:.01em}
+  .synthesis .k{font-family:var(--mono); font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--amber)}
+  .synthesis .body{margin-top:14px; font-size:13.5px; line-height:1.75; white-space:pre-wrap; color:#dfe6ee}
+  .synthesis .foot{margin-top:16px; padding-top:12px; border-top:1px solid var(--line); display:flex; gap:16px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:10.5px; color:var(--dim)}
+  .synthesis .foot b{color:var(--muted); font-weight:500}
+
+  .banner{border:1px solid #55262a; background:rgba(239,111,111,.08); color:#f0b6b6; border-radius:var(--r);
+    padding:12px 15px; font-size:12.5px; font-family:var(--mono); animation:rise .3s both}
+  .banner b{color:var(--fail)}
+
+  .hidden{display:none !important}
+
+  @media (max-width:900px){
+    .grid{grid-template-columns:1fr}
+    .rail{border-right:none; border-bottom:1px solid var(--line)}
+    .lane-sub{margin-left:12px}
+    .lane-sub::before,.lane-sub::after{display:none}
+  }
+  ::-webkit-scrollbar{width:9px;height:9px}
+  ::-webkit-scrollbar-thumb{background:var(--line-2); border-radius:9px}
+  ::-webkit-scrollbar-track{background:transparent}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark">◈</span>
+      <div>
+        <h1>研究台 · RESEARCH DESK</h1>
+        <p>harness 派发 subagent · 多智能体投研协作</p>
+      </div>
+    </div>
+    <div class="chips">
+      <span class="chip"><span class="k">model</span> <b id="c-model">—</b></span>
+      <span class="chip"><span class="k">max steps</span> <b id="c-steps">—</b></span>
+      <span class="chip"><span class="k">agents</span> <b id="c-agents">—</b></span>
+      <span class="chip status" id="c-status" data-s="idle"><span class="dot"></span><span id="c-status-text">待命</span></span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <aside class="rail">
+      <section class="panel">
+        <h2>研究任务</h2>
+        <label class="micro" for="question">研究问题</label>
+        <textarea id="question">请评估海康威视（002415）当前是否值得关注：从基本面、消息面、行情面各给一个判断，并特别指出主要风险。最后给一段综述，区分事实与判断。</textarea>
+        <div class="actions">
+          <button class="btn-run" id="run">派发研究任务</button>
+          <button id="reset">清空</button>
+        </div>
+        <div class="hint">主 agent 会把互不依赖的调研<b>并行派发</b>给分析师，只回收结论。快捷键 <kbd>Ctrl</kbd>+<kbd>Enter</kbd> 派发。</div>
+      </section>
+
+      <section class="panel">
+        <h2>分析师名册 <span class="count" id="roster-count"></span></h2>
+        <div class="roster" id="roster">
+          <div class="hint">连接服务后显示（先运行 <b>python server.py</b>）。</div>
+        </div>
+      </section>
+    </aside>
+
+    <section class="board">
+      <div class="board-head">
+        <div>
+          <h2>派发看板</h2>
+          <div class="sub">Dispatch Board · 主 agent 与各 subagent 的独立上下文</div>
+        </div>
+        <div class="live">
+          <span>已派发 <b id="live-count">0</b></span>
+          <span>步数 <b id="live-steps">0</b></span>
+        </div>
+      </div>
+
+      <div id="lanes">
+        <div class="empty" id="empty">尚未开始 —— 在左侧输入问题并派发研究任务</div>
+      </div>
+
+      <div id="banner" class="hidden"></div>
+      <div id="synthesis" class="hidden"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+
+const AGENT_COLOR = {
+  "market-analyst": "#63c7dd",
+  "fundamentals-analyst": "#58d29a",
+  "news-analyst": "#a48bf0",
+  "risk-analyst": "#ef6f6f",
+};
+const MAIN_COLOR = "#e6b455";
+const ROLE = {};   // name -> 简介（来自 meta）
+
+const state = { running: false, lanes: new Map(), roster: [], steps: 0, dispatched: 0 };
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmtArgs = (a) => { try { return a && Object.keys(a).length ? JSON.stringify(a) : ""; } catch { return ""; } };
+
+function setStatus(s, text) {
+  $("#c-status").dataset.s = s;
+  $("#c-status-text").textContent = text || { idle: "待命", running: "运行中", done: "完成", error: "出错" }[s];
+}
+
+function ensureLane(key, opts = {}) {
+  if (state.lanes.has(key)) return state.lanes.get(key);
+  const isMain = key === "main";
+  const color = opts.hue || (isMain ? MAIN_COLOR : (AGENT_COLOR[key] || "#9aa7b4"));
+  const lane = document.createElement("article");
+  lane.className = "lane" + (isMain ? " lane-main" : " lane-sub") + " live";
+  lane.style.setProperty("--hue", color);
+  lane.innerHTML = `
+    <div class="lane-head">
+      <span class="lane-dot"></span>
+      <div class="lane-id">
+        <span class="lane-name">${esc(opts.name || key)}</span>
+        <span class="lane-role">${esc(opts.role || "")}</span>
+      </div>
+      <div class="lane-tools">${(opts.tools || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
+      <span class="lane-time"></span>
+    </div>
+    <div class="lane-brief"></div>
+    <div class="lane-steps"></div>
+    <div class="lane-summary"></div>`;
+  const ref = {
+    el: lane,
+    steps: lane.querySelector(".lane-steps"),
+    brief: lane.querySelector(".lane-brief"),
+    summary: lane.querySelector(".lane-summary"),
+    time: lane.querySelector(".lane-time"),
+    pending: [],
+  };
+  if (opts.brief) { ref.brief.innerHTML = `<b>brief</b>${esc(opts.brief)}`; ref.brief.classList.add("show"); }
+  state.lanes.set(key, ref);
+  $("#lanes").appendChild(lane);
+  return ref;
+}
+
+function pendingCard(lane, tool, args) {
+  const card = document.createElement("div");
+  card.className = "step running";
+  card.innerHTML = `
+    <span class="step-idx">··</span>
+    <div class="step-body">
+      <div class="step-tool"><span class="tool-name">${esc(tool)}</span><span class="tool-args">${esc(fmtArgs(args))}</span></div>
+      <div class="step-obs">执行中 …</div>
+    </div>`;
+  lane.steps.appendChild(card);
+  lane.pending.push(card);
+  state.steps++; $("#live-steps").textContent = state.steps;
+  return card;
+}
+
+function addStep(key, tool, args) {
+  const lane = ensureLane(key);
+  pendingCard(lane, tool, args);
+}
+
+function fillStep(key, step) {
+  const lane = state.lanes.get(key) || ensureLane(key);
+  let card = lane.pending.shift() || pendingCard(lane, step.tool, step.args);
+  card.classList.remove("running");
+  card.classList.add(step.ok ? "ok" : "fail");
+  card.querySelector(".step-idx").textContent = String(step.step).padStart(2, "0");
+  if (step.tool === "dispatch_subagent") {
+    const name = (step.args && step.args.agent) || "?";
+    card.classList.add("is-dispatch");
+    card.style.setProperty("--hue", AGENT_COLOR[name] || MAIN_COLOR);
+    card.querySelector(".tool-name").textContent = "派发 → " + name;
+    card.querySelector(".tool-args").textContent = "";
+  }
+  card.querySelector(".step-obs").textContent = step.observation || "（无输出）";
+}
+
+/* ── 事件处理 ─────────────────────────────────────────── */
+function onMeta(ev) {
+  $("#c-model").textContent = ev.model;
+  $("#c-steps").textContent = ev.max_steps + " 步";
+  $("#c-agents").textContent = (ev.agents || []).length;
+  renderRoster(ev.agents || []);
+}
+
+function renderRoster(agents) {
+  state.roster = agents;
+  agents.forEach(a => { ROLE[a.name] = a.when_to_use || a.description; });
+  $("#roster-count").textContent = agents.length ? "/ " + agents.length : "";
+  $("#roster").innerHTML = agents.map(a => `
+    <div class="agent" style="--ac:${AGENT_COLOR[a.name] || "var(--muted)"}">
+      <div class="row"><span class="nm">${esc(a.name)}</span><span class="role">${esc(a.description)}</span></div>
+      <div class="desc">${esc(a.when_to_use || "")}</div>
+      <div class="tools">${(a.tools || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
+    </div>`).join("");
+}
+
+function onEvent(ev) {
+  const key = ev.agent || "main";
+  switch (ev.type) {
+    case "meta": onMeta(ev); break;
+    case "start":
+      if (!ev.agent) ensureLane("main", { name: "研究主管", role: "MAIN AGENT · 派发协调", hue: MAIN_COLOR, tools: ev.tools });
+      break;
+    case "tool_start": addStep(key, ev.tool, ev.args); break;
+    case "step": fillStep(key, ev.step); break;
+    case "subagent_start": {
+      ensureLane(ev.agent, { name: ev.agent, role: ROLE[ev.agent] || "分析师", brief: ev.brief, tools: ev.tools });
+      state.dispatched++; $("#live-count").textContent = state.dispatched;
+      break;
+    }
+    case "subagent_end": {
+      const lane = state.lanes.get(ev.agent);
+      if (lane) {
+        lane.el.classList.remove("live");
+        lane.time.textContent = ev.ms + " ms";
+        if (ev.summary) { lane.summary.innerHTML = `<b>结论</b>${esc(ev.summary)}`; lane.summary.classList.add("show"); }
+      }
+      break;
+    }
+    case "final":
+      if (!ev.agent) onFinal(ev.trajectory);
+      break;
+    case "error":
+      showBanner("运行失败：" + (ev.message || "未知错误"));
+      break;
+  }
+}
+
+function onFinal(traj) {
+  const t = traj || {};
+  const main = state.lanes.get("main");
+  if (main) main.el.classList.remove("live");
+  const used = (t.steps || []).length;
+  const tokens = t.total_tokens || {};
+  const subs = t.subagents || [];
+  const swaps = subs.map(s => s.agent).join(" · ") || "（无）";
+  $("#synthesis").classList.remove("hidden");
+  $("#synthesis").innerHTML = `
+    <span class="k">研究主管综述</span>
+    <h3>综合结论</h3>
+    <div class="body">${esc(t.final_answer || "（模型未产出结论）")}</div>
+    <div class="foot">
+      <span><b>派发</b> ${esc(swaps)}</span>
+      <span><b>主 agent 步数</b> ${used}</span>
+      <span><b>耗时</b> ${(t.total_ms || 0)} ms</span>
+      <span><b>tokens</b> ${(tokens.prompt || 0) + (tokens.completion || 0)}</span>
+    </div>`;
+  setStatus("done");
+}
+
+function showBanner(msg) {
+  const b = $("#banner");
+  b.classList.remove("hidden");
+  b.innerHTML = `<b>!</b> ${esc(msg)}`;
+  setStatus("error");
+}
+
+/* ── 运行 ─────────────────────────────────────────────── */
+function reset() {
+  state.lanes.clear();
+  state.steps = 0; state.dispatched = 0;
+  $("#live-steps").textContent = "0";
+  $("#live-count").textContent = "0";
+  $("#lanes").innerHTML = "";
+  $("#banner").classList.add("hidden");
+  $("#synthesis").classList.add("hidden");
+}
+
+function handleFrame(payload) {
+  if (!payload) return;
+  let ev; try { ev = JSON.parse(payload); } catch { return; }
+  if (ev && ev.type) onEvent(ev);
+}
+
+async function startResearch() {
+  if (state.running) return;
+  const q = $("#question").value.trim();
+  if (!q) { showBanner("请先输入研究问题"); return; }
+
+  reset();
+  state.running = true;
+  $("#run").disabled = true;
+  setStatus("running");
+
+  try {
+    const resp = await fetch("/api/research?question=" + encodeURIComponent(q));
+    if (!resp.ok || !resp.body) throw new Error("服务返回 " + resp.status + "（是否已运行 python server.py？）");
+
+    const reader = resp.body.getReader();
+    const dec = new TextDecoder();
+    let buf = "";
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let i;
+      while ((i = buf.indexOf("\n\n")) >= 0) {
+        const frame = buf.slice(0, i); buf = buf.slice(i + 2);
+        const data = frame.split("\n").filter(l => l.startsWith("data:")).map(l => l.slice(5).trim()).join("\n");
+        handleFrame(data);
+      }
+    }
+  } catch (e) {
+    showBanner(e.message || String(e));
+  } finally {
+    state.running = false;
+    $("#run").disabled = false;
+    if ($("#c-status").dataset.s === "running") setStatus("done");
+  }
+}
+
+function setDefaultQuestionReset() {
+  $("#lanes").innerHTML = '<div class="empty" id="empty">尚未开始 —— 在左侧输入问题并派发研究任务</div>';
+  $("#banner").classList.add("hidden");
+  $("#synthesis").classList.add("hidden");
+  state.lanes.clear();
+  setStatus("idle");
+}
+
+$("#run").addEventListener("click", startResearch);
+$("#reset").addEventListener("click", () => { if (!state.running) { reset(); setDefaultQuestionReset(); } });
+$("#question").addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") startResearch(); });
+</script>
+</body>
+</html>
