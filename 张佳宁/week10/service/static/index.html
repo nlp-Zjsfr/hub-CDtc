@@ -429,7 +429,7 @@
 </head>
 <body>
 <div class="layout">
-  <!-- 左侧：知识库概览 + 可视化参数配置 -->
+  <!-- 左侧：知识库概览 -->
   <aside>
     <div class="brand">
       <h1>天津维修资金 RAG 工作台</h1>
@@ -446,55 +446,6 @@
       </div>
       <div class="key-pill key-miss" id="key-pill">检测 API Key 状态中…</div>
     </div>
-
-    <div class="card">
-      <div class="card-title">本地 RAG 检索参数</div>
-      <div class="ctrl">
-        <div class="ctrl-head"><span>精排返回条数 (top_k)</span><b id="v-topk">4</b></div>
-        <input type="range" id="p-topk" min="1" max="10" step="1" value="4">
-        <div class="ctrl-desc">最终送入大模型上下文的政策片段数量</div>
-      </div>
-      <div class="ctrl">
-        <div class="ctrl-head"><span>双路初筛候选数 (recall_k)</span><b id="v-recallk">8</b></div>
-        <input type="range" id="p-recallk" min="4" max="24" step="2" value="8">
-        <div class="ctrl-desc">RRF 融合后交给精排器的候选池大小</div>
-      </div>
-      <div class="ctrl">
-        <div class="ctrl-head"><span>RRF 平滑常数 (rrf_k)</span><b id="v-rrfk">60</b></div>
-        <input type="range" id="p-rrfk" min="10" max="120" step="10" value="60">
-        <div class="ctrl-desc">1/(k+rank)，越小越看重头部排名</div>
-      </div>
-      <div class="ctrl">
-        <div class="ctrl-head"><span>时效状态过滤 (only_active)</span></div>
-        <select id="p-active">
-          <option value="auto" selected>自动（由模型按问题决定）</option>
-          <option value="true">强制仅查现行有效 (ACTIVE)</option>
-          <option value="false">放开全部（含 DRAFT / EXPIRED）</option>
-        </select>
-      </div>
-      <div class="switch-row">
-        <span>开启 Rerank 精排</span>
-        <input type="checkbox" id="p-rerank" checked>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">Agent 推理与联网参数</div>
-      <div class="switch-row" style="margin-bottom:8px">
-        <span>允许 DeepSeek 联网搜索/抓取</span>
-        <input type="checkbox" id="p-web" checked>
-      </div>
-      <div class="ctrl">
-        <div class="ctrl-head"><span>最大推理步数 (max_steps)</span><b id="v-steps">5</b></div>
-        <input type="range" id="p-steps" min="1" max="8" step="1" value="5">
-      </div>
-      <div class="ctrl">
-        <div class="ctrl-head"><span>采样温度 (temperature)</span><b id="v-temp">0.0</b></div>
-        <input type="range" id="p-temp" min="0" max="1" step="0.1" value="0">
-      </div>
-    </div>
-
-    <button class="reset-btn" id="btn-reset">恢复默认参数</button>
   </aside>
 
   <!-- 右侧：问答输入 + 流程可视化 + 命中明细 + 最终回复 -->
@@ -548,28 +499,6 @@
 <script>
 const $ = id => document.getElementById(id);
 
-// 滑块同步显示
-function bindRange(id, labelId, fmt = v => v) {
-  const el = $(id), lbl = $(labelId);
-  el.addEventListener('input', () => { lbl.textContent = fmt(el.value); });
-}
-bindRange('p-topk', 'v-topk');
-bindRange('p-recallk', 'v-recallk');
-bindRange('p-rrfk', 'v-rrfk');
-bindRange('p-steps', 'v-steps');
-bindRange('p-temp', 'v-temp', v => Number(v).toFixed(1));
-
-$('btn-reset').addEventListener('click', () => {
-  $('p-topk').value = 4; $('v-topk').textContent = '4';
-  $('p-recallk').value = 8; $('v-recallk').textContent = '8';
-  $('p-rrfk').value = 60; $('v-rrfk').textContent = '60';
-  $('p-active').value = 'auto';
-  $('p-rerank').checked = true;
-  $('p-web').checked = true;
-  $('p-steps').value = 5; $('v-steps').textContent = '5';
-  $('p-temp').value = 0; $('v-temp').textContent = '0.0';
-});
-
 $('examples').addEventListener('click', e => {
   const chip = e.target.closest('.chip');
   if (chip) $('q').value = chip.textContent;
@@ -577,14 +506,14 @@ $('examples').addEventListener('click', e => {
 
 function getParams() {
   return {
-    top_k: Number($('p-topk').value),
-    recall_k: Number($('p-recallk').value),
-    rrf_k: Number($('p-rrfk').value),
-    only_active: $('p-active').value,
-    use_rerank: $('p-rerank').checked,
-    max_steps: Number($('p-steps').value),
-    temperature: Number($('p-temp').value),
-    enable_web_search: $('p-web').checked,
+    top_k: 4,
+    recall_k: 8,
+    rrf_k: 60,
+    only_active: 'auto',
+    use_rerank: true,
+    max_steps: 5,
+    temperature: 0,
+    enable_web_search: true,
   };
 }
 
