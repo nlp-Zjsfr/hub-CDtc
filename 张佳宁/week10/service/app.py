@@ -1,7 +1,8 @@
 """FastAPI + SSE 可视化服务：支持实时流程追踪、本地 RAG 调试、命中高亮与参数可视化配置。
 
-启动命令：
-  uvicorn service.app:app --host 127.0.0.1 --port 8022
+启动命令（支持同一局域网访问）：
+  uvicorn service.app:app --host 0.0.0.0 --port 8022
+  或直接运行：python service/app.py
 """
 
 import asyncio
@@ -156,3 +157,20 @@ async def chat_stream(req: ChatRequest):
         media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )
+
+
+if __name__ == "__main__":
+    import socket
+    import uvicorn
+
+    port = 8022
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.connect(("8.8.8.8", 80))
+            lan_ip = s.getsockname()[0]
+    except Exception:
+        lan_ip = "127.0.0.1"
+
+    print(f"\n本机访问：   http://127.0.0.1:{port}")
+    print(f"局域网访问： http://{lan_ip}:{port}\n")
+    uvicorn.run(app, host="0.0.0.0", port=port)
