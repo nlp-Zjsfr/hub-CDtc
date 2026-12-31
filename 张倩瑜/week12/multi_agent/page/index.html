@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多国 AI 动态调研：派生隔离 Subagent + 主 Agent 汇总对比</title>
+<style>
+  :root {
+    --paper: #f3f5f7; --card: #ffffff; --ink: #17212b; --ink2: #52606d; --line: #d5dde5;
+    --navy: #1e3a5f; --allow: #1f7a6b; --deny: #b3261e; --rewrite: #a86500; --observe: #6b7a88;
+    --serif: "Songti SC", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+    --sans: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+    --mono: "Cascadia Mono", Consolas, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.6 var(--sans); }
+  a { color: var(--navy); }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 28px 24px 64px; }
+
+  .eyebrow { margin: 0 0 6px; font-size: 12px; letter-spacing: .08em; color: var(--ink2); display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; background: #e9eef3; color: var(--navy); }
+  .pill.ok { background: #e4f4f1; color: var(--allow); }
+  .pill.warn { background: #fdf1f0; color: var(--deny); }
+  h1 { margin: 0 0 8px; font: 700 32px/1.25 var(--serif); color: var(--navy); }
+  .thesis { margin: 0 0 18px; max-width: 64em; font-size: 15px; color: var(--ink2); }
+
+  .ask { margin: 0 0 14px; }
+  .ask label { display: block; margin-bottom: 6px; font-size: 13px; color: var(--ink2); }
+  .ask textarea { width: 100%; min-height: 62px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); font: 14.5px/1.55 var(--sans); resize: vertical; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+  .chip { padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font: 12.5px var(--sans); cursor: pointer; }
+  .chip:hover { border-color: var(--navy); color: var(--navy); }
+  .chip.refuse { border-style: dashed; color: var(--deny); }
+
+  .countries-bar { margin: 0 0 16px; padding: 10px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; }
+  .countries-bar .bar-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12.5px; color: var(--ink2); }
+  .countries-bar .bar-actions { display: flex; gap: 8px; }
+  .link-btn { border: 0; background: none; color: var(--navy); font: 600 12px var(--sans); cursor: pointer; padding: 0; }
+  .cgrid { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cchip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 4px; font-size: 12.5px; cursor: pointer; background: #fafbfc; color: var(--ink2); user-select: none; }
+  .cchip input { margin: 0; accent-color: var(--navy); }
+  .cchip:has(input:checked) { background: #e9eef3; border-color: var(--navy); color: var(--navy); font-weight: 600; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin-bottom: 18px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; background: var(--card); overflow: hidden; }
+  .seg label { padding: 7px 14px; cursor: pointer; font-size: 13.5px; color: var(--ink2); border-left: 1px solid var(--line); }
+  .seg label:first-child { border-left: 0; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label:has(input:checked) { background: var(--navy); color: #fff; }
+  .btn { padding: 8px 22px; border: 0; border-radius: 6px; background: var(--navy); color: #fff; font: 600 14px var(--sans); cursor: pointer; }
+  .btn.ghost { background: transparent; color: var(--navy); border: 1px solid var(--navy); }
+  .btn:disabled { opacity: .5; cursor: progress; }
+  .status-line { font-size: 13px; color: var(--ink2); }
+
+  .notice { margin: 0 0 18px; padding: 12px 16px; border-left: 4px solid var(--deny); background: #fdf1f0; color: #6f1a15; font-size: 13.5px; }
+  .notice[hidden] { display: none; }
+
+  .board { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr); gap: 20px; align-items: start; }
+  .panel { min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+  .panel h2 { margin: 0 0 12px; font: 700 18px/1.3 var(--serif); color: var(--navy); }
+  .panel h2 small { margin-left: 8px; font: 400 12px var(--sans); color: var(--ink2); }
+
+  svg.graph { width: 100%; height: auto; display: block; }
+  .graph .edge { stroke: var(--line); stroke-width: 2; fill: none; }
+  .graph .edge.used { stroke: var(--navy); }
+  .graph .edge.loop { stroke-dasharray: 5 4; }
+  .graph .edge.loop.used { stroke: var(--deny); stroke-dasharray: none; }
+  .graph .elabel { font: 12px var(--sans); fill: var(--ink2); }
+  .graph .node rect { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+  .graph .node.done rect { stroke: var(--navy); }
+  .graph .node.now rect { fill: var(--navy); stroke: var(--navy); }
+  .graph .node text { font: 600 14px var(--sans); fill: var(--ink2); }
+  .graph .node.done text { fill: var(--navy); }
+  .graph .node.now text { fill: #fff; }
+  .graph .subbox { fill: #f7f9fb; stroke: #b8c7d6; stroke-dasharray: 6 4; stroke-width: 1.5; }
+  .graph .cnode rect { fill: #fff; stroke: var(--line); stroke-width: 1.2; }
+  .graph .cnode.active rect { stroke: var(--navy); fill: #eef4fa; }
+  .graph .cnode.done rect { stroke: var(--allow); fill: #e8f6f3; }
+  .graph .cnode.now rect { stroke: var(--navy); fill: var(--navy); }
+  .graph .cnode.err rect { stroke: var(--deny); fill: #fdf1f0; }
+  .graph .cnode text { font: 600 12px var(--sans); fill: var(--ink2); }
+  .graph .cnode.done text { fill: var(--allow); }
+  .graph .cnode.now text { fill: #fff; }
+  .graph .cnode.err text { fill: var(--deny); }
+
+  .timeline { margin: 16px 0 0; padding: 0; list-style: none; max-height: 360px; overflow-y: auto; }
+  .timeline li { display: flex; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 13px; }
+  .timeline li:first-child { border-top: 0; }
+  .timeline .no { flex: none; width: 1.7em; height: 1.7em; line-height: 1.7em; border-radius: 50%; background: #e9eef3; color: var(--navy); font: 700 11px/1.7 var(--mono); text-align: center; }
+  .timeline .who { flex: none; min-width: 7.5em; font-weight: 600; color: var(--navy); }
+  .timeline li.reject .who, .timeline li.reject .what { color: var(--deny); }
+  .timeline li.wait { opacity: .32; }
+
+  .field { padding: 12px 0; border-top: 1px solid var(--line); }
+  .field:first-of-type { border-top: 0; padding-top: 0; }
+  .field h3 { margin: 0 0 8px; font: 600 13.5px var(--sans); color: var(--ink2); }
+  .field h3 .by { margin-left: 8px; padding: 0 6px; border: 1px solid var(--line); border-radius: 3px; font: 400 11px var(--sans); color: var(--observe); }
+  .empty { margin: 0; font-size: 13px; color: var(--observe); }
+
+  .sub-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+  details.scard { border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; background: #fafbfc; font-size: 12.5px; }
+  details.scard[open] { grid-column: 1 / -1; background: #fff; }
+  details.scard summary { cursor: pointer; font-weight: 600; color: var(--navy); display: flex; justify-content: space-between; align-items: center; }
+  details.scard .meta { font-weight: 400; font-size: 11px; color: var(--ink2); }
+  details.scard.err { border-color: #e5b4b1; background: #fdf6f5; }
+  .scard-body { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+  .scard-body ul { margin: 4px 0 8px; padding-left: 1.2em; }
+  .scard-body li { margin: 2px 0; }
+  .cite-list { font-size: 11.5px; color: var(--ink2); }
+
+  .draft-box { padding: 14px 16px; background: #f8fafc; border: 1px solid var(--line); border-radius: 6px; font: 13.5px/1.7 var(--sans); overflow-x: auto; }
+  .draft-box.rejected { border-color: var(--deny); background: #fdf6f5; }
+  .draft-box h1, .draft-box h2, .draft-box h3 { color: var(--navy); margin: 12px 0 6px; font-family: var(--serif); }
+  .draft-box h1 { font-size: 19px; margin-top: 0; }
+  .draft-box h2 { font-size: 16px; }
+  .draft-box h3 { font-size: 14.5px; }
+  .draft-box ul { margin: 4px 0 8px; padding-left: 1.3em; }
+  .draft-box table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12px; background: #fff; }
+  .draft-box th, .draft-box td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .draft-box th { background: #eef3f8; color: var(--navy); font-weight: 600; }
+
+  .verdict { font-weight: 700; }
+  .verdict.pass { color: var(--allow); }
+  .verdict.fail { color: var(--deny); }
+  .issues { margin: 6px 0 0; padding-left: 1.3em; color: #6f1a15; font-size: 13px; }
+  .usage-row { font: 12px/1.6 var(--mono); color: var(--ink2); }
+
+  @media (max-width: 960px) {
+    .board { grid-template-columns: minmax(0, 1fr); }
+    h1 { font-size: 25px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">
+      <span>WEEK 12 · 多智能体 HARNESS · LANGGRAPH SEND 派生架构</span>
+      <span class="pill" id="llm-pill">检测 DeepSeek API 配置…</span>
+    </p>
+    <h1>全球 12 国 AI 动态调研：派生隔离 Subagent + 主 Agent 汇总对比</h1>
+    <p class="thesis">
+      主 Agent 规划任务后，通过 LangGraph <code>Send</code> 动态派生 12 个彼此完全隔离的国家 Subagent，各自独立检索 AI安全、AI国防应用、AI民生就业、AI建设四维公开新闻并默认调用 DeepSeek API 提炼结论与出处（互不影响）；主 Agent 汇合所有结构化结论进行跨国横向对比，并经确定性规则审查闭环。
+    </p>
+
+    <div class="ask">
+      <label for="q">调研问题（可直接点击下方示例或自由输入）</label>
+      <textarea id="q" rows="2" spellcheck="false"></textarea>
+      <div class="chips" id="chips" role="group" aria-label="示例问题"></div>
+    </div>
+
+    <div class="countries-bar">
+      <div class="bar-head">
+        <span>目标国家派生清单（默认全部 12 国并行派生，勾选可限定本次派生的国家子集）</span>
+        <span class="bar-actions">
+          <button class="link-btn" id="sel-all" type="button">全选 12 国</button>
+          <button class="link-btn" id="sel-none" type="button">清空（按问题自动识别）</button>
+        </span>
+      </div>
+      <div class="cgrid" id="cgrid"></div>
+    </div>
+
+    <div class="controls">
+      <div class="seg" role="radiogroup" aria-label="模式">
+        <label><input type="radio" name="mode" value="live" checked>DeepSeek API（默认）</label>
+        <label><input type="radio" name="mode" value="offline">离线规则汇总</label>
+      </div>
+      <button class="btn" id="run" type="button">派发 Subagent 并运行</button>
+      <button class="btn ghost" id="skip" type="button" hidden>立即显示全部</button>
+      <span class="status-line" id="status-line"></span>
+    </div>
+    <p class="notice" id="notice" role="alert" hidden></p>
+  </header>
+
+  <main class="board">
+    <section class="panel">
+      <h2>派生与汇合拓扑图<small>12 国 Subagent 上下文与故障严格隔离</small></h2>
+      <svg class="graph" id="graph" viewBox="0 0 760 450" role="img" aria-label="主Agent与12个国家Subagent拓扑图"></svg>
+      <h2 style="margin-top:16px">逐节点执行时间线</h2>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <section class="panel">
+      <h2>共享状态与汇总报告<small>Subagent 只回传结论 + 出处</small></h2>
+      <div id="ledger"><p class="empty">点击「派发 Subagent 并运行」开始调研…</p></div>
+    </section>
+  </main>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+const ALL_COUNTRIES = ["中国", "美国", "俄罗斯", "日本", "英国", "法国", "奥地利", "肯尼亚", "印度", "土耳其", "印度尼西亚", "阿联酋"];
+let timer = null;
+let currentRecord = null;
+
+function renderCountryCheckboxes(countries) {
+  const box = $("#cgrid");
+  box.innerHTML = countries.map((c) => `
+    <label class="cchip"><input type="checkbox" name="country" value="${esc(c)}" checked>${esc(c)}</label>
+  `).join("");
+}
+
+function getSelectedCountries() {
+  return [...document.querySelectorAll('input[name="country"]:checked')].map((el) => el.value);
+}
+
+function setSelectedCountries(list) {
+  const set = new Set(list || []);
+  document.querySelectorAll('input[name="country"]').forEach((el) => {
+    el.checked = set.has(el.value);
+  });
+}
+
+function renderMarkdown(md) {
+  if (!md) return '<p class="empty">尚无稿件</p>';
+  const lines = String(md).split(/\r?\n/);
+  let html = "";
+  let inUl = false;
+  let tableRows = [];
+
+  const flushUl = () => { if (inUl) { html += "</ul>"; inUl = false; } };
+  const flushTable = () => {
+    if (!tableRows.length) return;
+    const rows = tableRows.map((r) => r.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
+    if (rows.length >= 2 && rows[1].every((c) => /^:?-+:?$/.test(c))) {
+      html += "<table><thead><tr>" + rows[0].map((c) => `<th>${esc(c)}</th>`).join("") + "</tr></thead><tbody>";
+      for (let i = 2; i < rows.length; i++) {
+        html += "<tr>" + rows[i].map((c) => `<td>${esc(c)}</td>`).join("") + "</tr>";
+      }
+      html += "</tbody></table>";
+    } else {
+      html += "<p>" + tableRows.map(esc).join("<br>") + "</p>";
+    }
+    tableRows = [];
+  };
+  const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+
+  for (const raw of lines) {
+    const t = raw.trim();
+    if (t.startsWith("|") && t.endsWith("|")) {
+      flushUl();
+      tableRows.push(t);
+      continue;
+    }
+    flushTable();
+    if (!t) { flushUl(); continue; }
+    if (t.startsWith("### ")) { flushUl(); html += `<h3>${inline(t.slice(4))}</h3>`; }
+    else if (t.startsWith("## ")) { flushUl(); html += `<h2>${inline(t.slice(3))}</h2>`; }
+    else if (t.startsWith("# ")) { flushUl(); html += `<h1>${inline(t.slice(2))}</h1>`; }
+    else if (t.startsWith("- ")) {
+      if (!inUl) { html += "<ul>"; inUl = true; }
+      html += `<li>${inline(t.slice(2))}</li>`;
+    } else {
+      flushUl();
+      html += `<p>${inline(t)}</p>`;
+    }
+  }
+  flushUl();
+  flushTable();
+  return html;
+}
+
+function drawGraph(stepIdx, record) {
+  const svg = $("#graph");
+  const updates = record ? record.updates.slice(0, stepIdx + 1) : [];
+  const last = updates[updates.length - 1] || null;
+  const doneNodes = new Set(updates.map((u) => u.node));
+  const curNode = last ? last.node : null;
+  const curCountry = last ? last.country : null;
+
+  const state = last ? last.state : {};
+  const planned = new Set((state.scope && state.scope.countries) || ALL_COUNTRIES);
+  const repByCountry = {};
+  (state.subagent_reports || []).forEach((r) => { repByCountry[r.country] = r; });
+
+  const hasLoop = updates.some((u) => u.node === "reviewer" && u.delta.review && !u.delta.review.passed);
+  const passed = state.review && state.review.passed;
+
+  const nodeCls = (id) => (curNode === id ? "node now" : (doneNodes.has(id) ? "node done" : "node"));
+
+  let out = `
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a5f"/>
+      </marker>
+      <marker id="arr-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#b8c7d6"/>
+      </marker>
+      <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#b3261e"/>
+      </marker>
+    </defs>
+
+    <!-- START -> planner -->
+    <text x="20" y="42" class="elabel" font-family="monospace" font-weight="700">START</text>
+    <line x1="72" y1="38" x2="132" y2="38" class="edge ${doneNodes.has('planner') ? 'used' : ''}" marker-end="url(#${doneNodes.has('planner') ? 'arr' : 'arr-dim'})"/>
+
+    <g class="${nodeCls('planner')}">
+      <rect x="136" y="16" width="210" height="44" rx="8"/>
+      <text x="241" y="43" text-anchor="middle">主Agent · 规划与派发</text>
+    </g>
+
+    <!-- planner -> subagent box -->
+    <line x1="241" y1="60" x2="241" y2="96" class="edge ${doneNodes.has('country_subagent') ? 'used' : ''}" marker-end="url(#${doneNodes.has('country_subagent') ? 'arr' : 'arr-dim'})"/>
+    <text x="252" y="83" class="elabel">LangGraph Send 并行派生（各自私有 SubagentState）</text>
+
+    <!-- Subagent isolation container -->
+    <rect x="20" y="100" width="720" height="196" rx="10" class="subbox"/>
+    <text x="34" y="120" class="elabel">独立派生国家 Subagent 层（12 国并发检索新闻 + DeepSeek 提炼，互不影响）</text>
+  `;
+
+  // 4 cols x 3 rows for 12 countries
+  ALL_COUNTRIES.forEach((c, idx) => {
+    const col = idx % 4;
+    const row = Math.floor(idx / 4);
+    const x = 36 + col * 174;
+    const y = 132 + row * 50;
+    const rep = repByCountry[c];
+    let cls = "cnode";
+    let tag = planned.has(c) ? "待派生" : "未选中";
+    if (curNode === "country_subagent" && curCountry === c) {
+      cls = "cnode now";
+      tag = rep ? `${rep.news_count}条` : "运行中";
+    } else if (rep) {
+      cls = rep.status === "error" ? "cnode err" : "cnode done";
+      tag = rep.status === "error" ? "已隔离" : `${rep.news_count}条`;
+    } else if (doneNodes.has("planner") && planned.has(c)) {
+      cls = "cnode active";
+    }
+    out += `
+      <g class="${cls}">
+        <rect x="${x}" y="${y}" width="160" height="38" rx="6"/>
+        <text x="${x + 12}" y="${y + 24}">${esc(c)}</text>
+        <text x="${x + 148}" y="${y + 24}" text-anchor="end" font-size="11">${esc(tag)}</text>
+      </g>
+    `;
+  });
+
+  // Fan-in to aggregator -> reviewer -> END
+  const aggUsed = doneNodes.has("aggregator");
+  const revUsed = doneNodes.has("reviewer");
+  out += `
+    <line x1="241" y1="296" x2="241" y2="338" class="edge ${aggUsed ? 'used' : ''}" marker-end="url(#${aggUsed ? 'arr' : 'arr-dim'})"/>
+    <text x="252" y="322" class="elabel">全部汇合：仅回传结构化结论与出处</text>
+
+    <g class="${nodeCls('aggregator')}">
+      <rect x="120" y="342" width="242" height="46" rx="8"/>
+      <text x="241" y="370" text-anchor="middle">主Agent · 跨国汇总与对比</text>
+    </g>
+
+    <line x1="362" y1="365" x2="430" y2="365" class="edge ${revUsed ? 'used' : ''}" marker-end="url(#${revUsed ? 'arr' : 'arr-dim'})"/>
+
+    <g class="${nodeCls('reviewer')}">
+      <rect x="434" y="342" width="176" height="46" rx="8"/>
+      <text x="522" y="370" text-anchor="middle">主Agent · 规则审查</text>
+    </g>
+
+    <line x1="610" y1="365" x2="674" y2="365" class="edge ${passed ? 'used' : ''}" marker-end="url(#${passed ? 'arr' : 'arr-dim'})"/>
+    <text x="684" y="369" class="elabel" font-family="monospace" font-weight="700">END</text>
+
+    <!-- Conditional rewrite loop -->
+    <path d="M 522 388 C 522 434, 241 434, 241 392" class="edge loop ${hasLoop ? 'used' : ''}" marker-end="url(#${hasLoop ? 'arr-red' : 'arr-dim'})"/>
+    <text x="382" y="438" text-anchor="middle" class="elabel">不通过退回重写（最多 2 次）</text>
+  `;
+  svg.innerHTML = out;
+}
+
+function drawTimeline(stepIdx, record) {
+  const ol = $("#timeline");
+  ol.innerHTML = record.updates.map((u, i) => {
+    const label = u.country ? `Subagent·${u.country}` : ({
+      planner: "主Agent·规划",
+      aggregator: "主Agent·汇总",
+      reviewer: "主Agent·审查",
+    }[u.node] || u.node);
+    const isReject = u.node === "reviewer" && u.delta.review && !u.delta.review.passed;
+    const wait = i > stepIdx ? " wait" : "";
+    const text = (u.delta.log || []).join("；");
+    return `<li class="${isReject ? "reject" : ""}${wait}"><span class="no">${i + 1}</span><span class="who">${esc(label)}</span><span class="what">${esc(text)}</span></li>`;
+  }).join("");
+}
+
+function drawLedger(stepIdx, record) {
+  const u = record.updates[stepIdx];
+  const st = u ? u.state : {};
+  const scope = st.scope || {};
+  const reports = st.subagent_reports || [];
+  const review = st.review || {};
+  const tokens = st.token_usage || [];
+  const totalPrompt = tokens.reduce((a, b) => a + (b.prompt || 0), 0);
+  const totalComp = tokens.reduce((a, b) => a + (b.completion || 0), 0);
+
+  let html = "";
+
+  // 1. Scope & Telemetry
+  html += `<div class="field"><h3>范围与 DeepSeek 调用统计<span class="by">planner / all agents</span></h3>`;
+  if (scope.countries && scope.countries.length) {
+    html += `<p style="margin:0 0 6px;font-size:13px"><strong>派生国家（${scope.countries.length}）：</strong>${esc(scope.countries.join("、"))}</p>`;
+    html += `<p style="margin:0 0 6px;font-size:13px"><strong>关注维度：</strong>${esc((scope.focus_labels || []).join("、"))}</p>`;
+  } else {
+    html += `<p class="empty">等待规划…</p>`;
+  }
+  if (tokens.length) {
+    html += `<p class="usage-row">DeepSeek API 调用：${tokens.length} 次 · Prompt ${totalPrompt} + Completion ${totalComp} = ${totalPrompt + totalComp} tokens</p>`;
+  } else if (record.mode === "offline") {
+    html += `<p class="usage-row">当前为离线规则模式（0 次模型调用；切回「DeepSeek API（默认）」即可全员调用 DeepSeek）</p>`;
+  }
+  html += `</div>`;
+
+  // 2. Subagent Isolated Reports
+  html += `<div class="field"><h3>各国独立 Subagent 回传结论（${reports.length} 份）<span class="by">country_subagent · operator.add</span></h3>`;
+  if (!reports.length) {
+    html += `<p class="empty">尚未收到 Subagent 回传…</p>`;
+  } else {
+    const ordered = [...reports].sort((a, b) => ALL_COUNTRIES.indexOf(a.country) - ALL_COUNTRIES.indexOf(b.country));
+    html += `<div class="sub-cards">` + ordered.map((r) => {
+      const dims = Object.values(r.dimensions || {});
+      const dimHtml = dims.map((d) => `
+        <div><strong>${esc(d.label)}</strong>（命中 ${d.news_count || 0} 条）
+          <ul>${(d.findings || []).map((f) => `<li>${esc(f)}</li>`).join("") || "<li>无</li>"}</ul>
+        </div>
+      `).join("");
+      const cites = (r.citations || []).slice(0, 6).map((c) =>
+        `<li>[${esc(c.dimension_label)} · ${esc(c.pub_date)} · ${esc(c.source)}] ${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.title)}</a>` : esc(c.title)}</li>`
+      ).join("");
+      return `
+        <details class="scard ${r.status === "error" ? "err" : ""}">
+          <summary><span>${esc(r.country)} · ${esc(r.region)}</span><span class="meta">${r.status === "error" ? "异常已隔离" : `${r.news_count}条 · ${r.latency_ms}ms`}</span></summary>
+          <div class="scard-body">
+            <p style="margin:0 0 6px">${esc(r.summary)}</p>
+            ${dimHtml}
+            ${cites ? `<div class="cite-list"><strong>原始新闻出处（部分）：</strong><ul>${cites}</ul></div>` : ""}
+          </div>
+        </details>
+      `;
+    }).join("") + `</div>`;
+  }
+  html += `</div>`;
+
+  // 3. Main Agent Draft
+  html += `<div class="field"><h3>主 Agent 汇总与跨国对比报告<span class="by">aggregator</span></h3>`;
+  if (st.draft) {
+    const rej = review.passed === false ? " rejected" : "";
+    html += `<div class="draft-box${rej}">${renderMarkdown(st.draft)}</div>`;
+  } else {
+    html += `<p class="empty">等待所有国家 Subagent 汇合后由主 Agent 撰写…</p>`;
+  }
+  html += `</div>`;
+
+  // 4. Reviewer
+  html += `<div class="field"><h3>确定性规则审查<span class="by">reviewer · 退回 ${st.loop_count || 0} 次</span></h3>`;
+  if (typeof review.passed === "boolean") {
+    html += `<p style="margin:0"><span class="verdict ${review.passed ? "pass" : "fail"}">${review.passed ? "审查通过" : "审查未通过（触发退回重写）"}</span></p>`;
+    if (review.issues && review.issues.length) {
+      html += `<ul class="issues">${review.issues.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
+    }
+  } else {
+    html += `<p class="empty">等待主 Agent 成稿后核查…</p>`;
+  }
+  html += `</div>`;
+
+  $("#ledger").innerHTML = html;
+}
+
+function playRecord(record) {
+  currentRecord = record;
+  if (timer) { clearInterval(timer); timer = null; }
+  const total = record.updates.length;
+  if (!total) return;
+
+  const show = (idx) => {
+    drawGraph(idx, record);
+    drawTimeline(idx, record);
+    drawLedger(idx, record);
+  };
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    show(total - 1);
+    return;
+  }
+
+  let idx = 0;
+  $("#skip").hidden = false;
+  show(0);
+  timer = setInterval(() => {
+    idx += 1;
+    if (idx >= total) {
+      clearInterval(timer);
+      timer = null;
+      $("#skip").hidden = true;
+      return;
+    }
+    show(idx);
+  }, 320);
+}
+
+async function runNow() {
+  const question = $("#q").value.trim();
+  const mode = document.querySelector('input[name="mode"]:checked').value;
+  const countries = getSelectedCountries();
+  $("#notice").hidden = true;
+  $("#run").disabled = true;
+  $("#skip").hidden = true;
+  $("#status-line").textContent = mode === "live"
+    ? "正在并行派生各国 Subagent 抓取新闻并调用 DeepSeek API（12 国通常耗时 15–40 秒）…"
+    : "正在并行派生各国 Subagent 抓取新闻并运行离线汇总…";
+
+  try {
+    const resp = await fetch("/api/team/run", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ live: mode === "live", question, countries }),
+    });
+    const data = await resp.json();
+    if (!resp.ok) {
+      throw new Error(data.error || `HTTP ${resp.status}`);
+    }
+    $("#status-line").textContent = `完成！共 ${data.updates.length} 步，耗时 ${(data.elapsed_ms / 1000).toFixed(1)} 秒，DeepSeek 调用 ${data.usage.calls} 次。`;
+    playRecord(data);
+  } catch (e) {
+    $("#notice").textContent = `运行失败：${e.message}`;
+    $("#notice").hidden = false;
+    $("#status-line").textContent = "";
+  } finally {
+    $("#run").disabled = false;
+  }
+}
+
+async function boot() {
+  renderCountryCheckboxes(ALL_COUNTRIES);
+  drawGraph(-1, null);
+
+  $("#sel-all").addEventListener("click", () => setSelectedCountries(ALL_COUNTRIES));
+  $("#sel-none").addEventListener("click", () => setSelectedCountries([]));
+  $("#run").addEventListener("click", runNow);
+  $("#skip").addEventListener("click", () => {
+    if (timer) { clearInterval(timer); timer = null; }
+    $("#skip").hidden = true;
+    if (currentRecord) {
+      const last = currentRecord.updates.length - 1;
+      drawGraph(last, currentRecord);
+      drawTimeline(last, currentRecord);
+      drawLedger(last, currentRecord);
+    }
+  });
+
+  try {
+    const resp = await fetch("/api/samples");
+    const data = await resp.json();
+    const pill = $("#llm-pill");
+    if (data.llm && data.llm.configured) {
+      pill.textContent = `DeepSeek API 已就绪 · ${data.llm.model}`;
+      pill.className = "pill ok";
+    } else {
+      pill.textContent = "未检测到 DEEPSEEK_API_KEY（可先设环境变量，或切「离线规则汇总」体验）";
+      pill.className = "pill warn";
+    }
+
+    const chips = $("#chips");
+    chips.innerHTML = (data.samples || []).map((s, idx) => `
+      <button type="button" class="chip ${s.expect === "refuse" ? "refuse" : ""}" data-idx="${idx}">${esc(s.label)}</button>
+    `).join("");
+    chips.addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button.chip");
+      if (!btn) return;
+      const item = data.samples[Number(btn.dataset.idx)];
+      $("#q").value = item.question;
+      setSelectedCountries(item.countries || []);
+    });
+
+    if (data.samples && data.samples.length) {
+      $("#q").value = data.samples[0].question;
+      setSelectedCountries(data.samples[0].countries || ALL_COUNTRIES);
+    }
+  } catch (e) {
+    $("#notice").textContent = `初始化失败：${e.message}`;
+    $("#notice").hidden = false;
+  }
+}
+
+boot();
+</script>
+</body>
+</html>
