@@ -1,0 +1,186 @@
+=== 主代理可派发的子代理 ===
+- station-scout: 核对出发站和到达站的车站代码。只做站名侦察，不查余票。
+  白名单：['load_skill', 'run_skill_cli']
+- ticket-scout: 按 12306-skill 查询指定日期的余票，并返回车次摘要。
+  白名单：['load_skill', 'run_skill_cli']
+
+=== 主代理工具 ===
+- dispatch_subagent: 派发一个子代理去完成独立子任务。子代理有自己的上下文和工具白名单，完成后只把最终结果交回。
+  参数：{'name': '子代理名，例如 station-scout 或 ticket-scout', 'task': '交给子代理的任务文本'}
+
+=== 用户问题 ===
+查询明天北京到上海的火车票，并核对出发站和到达站代码
+
+=== 主代理第 1 步：模型决策（模拟） ===
+思考：主代理不直接查 12306。先派 station-scout 核对站名和电报码。
+类型：action
+调用：dispatch_subagent {'name': 'station-scout', 'task': '核对北京到上海的车站代码'}
+
+----- 子代理 station-scout 开始 -----
+任务：核对北京到上海的车站代码
+深度：1 / 最大 1
+可见工具（白名单）：
+  - load_skill: 按名称加载某个技能的完整 SKILL.md。只有清单匹配后才调用。
+  - run_skill_cli: 按已加载技能正文里的命令格式，执行对应 CLI。
+上下文：只包含本任务，不带主代理历史。
+
+  [子代理 station-scout 第 1 步] 先加载 12306-skill，再按正文搜索车站代码。
+  类型：action
+  调用：load_skill {'name': '12306-skill'}
+  观察：
+{
+  "ok": true,
+  "name": "12306-skill",
+  "description": "12306 火车票查询工具。当用户需要查询火车余票、票价、中转方案或车站信息时使用此技能。支持车票、票价、中转方案查询以及车站代码搜索。",
+  "body": "# 12306 Skill\n\n## 简介\n本技能封装了 12306 官方接口，允许 Agent 通过命令行调用 Python 脚本来获取实时火车票数据。\n\n## 适用场景\n当用户询问以下内容时使用此技能：\n- \"查询从北京到上海的火车票\"\n- \"G1 次列车的票价是多少\"\n- \"怎么从北京中转去厦门\"\n- \"查询某个车站的代码\"\n\n## 调用指南\n本技能通过执行 `python scripts/cli.py` 运行。请根据用户意图选择合适的子命令。\n\n### 1. 查询余票 ...",
+  "path": "F:\\BDHW\\hub-CDtc\\ZhangJiali\\week12\\skills\\12306-skill",
+  "kind": "skill"
+}
+
+  [子代理 station-scout 第 2 步] 搜索出发站 北京 的电报码。
+  类型：action
+  调用：run_skill_cli {'skill_name': '12306-skill', 'args': ['search-stations', '北京']}
+  观察：
+{
+  "ok": true,
+  "command": "python scripts/cli.py search-stations 北京",
+  "output": "Station: 北京北, Code: VAP, Pinyin: beijingbei\nStation: 北京东, Code: BOP, Pinyin: beijingdong\nStation: 北京, Code: BJP, Pinyin: beijing\nStation: 北京南, Code: VNP, Pinyin: beijingnan\nStation: 北京西, Code: BXP, Pinyin: beijingxi\nStation: 北京大兴, Code: IPP, Pinyin: beijingdaxing\nStation: 北京朝阳, Code: IFP, Pinyin: beijingchaoyang\nStation: 北京通州, Code: BUI, Pinyin: beijingtongzhou\nStation: 北京丰台, Code: FTP, Pinyin: beijingfengtai",
+  "stderr": "",
+  "kind": "from_station"
+}
+
+  [子代理 station-scout 第 3 步] 搜索到达站 上海 的电报码。
+  类型：action
+  调用：run_skill_cli {'skill_name': '12306-skill', 'args': ['search-stations', '上海']}
+  观察：
+{
+  "ok": true,
+  "command": "python scripts/cli.py search-stations 上海",
+  "output": "Station: 上海, Code: SHH, Pinyin: shanghai\nStation: 上海南, Code: SNH, Pinyin: shanghainan\nStation: 上海虹桥, Code: AOH, Pinyin: shanghaihongqiao\nStation: 上海西, Code: SXH, Pinyin: shanghaixi\nStation: 上海松江, Code: IMH, Pinyin: shanghaisongjiang",
+  "stderr": "",
+  "kind": "to_station"
+}
+
+  [子代理 station-scout 第 4 步] 两个站名都已核对。
+  类型：finish
+----- 子代理 station-scout 结束 -----
+
+主代理收到的子代理回传：
+{
+  "ok": true,
+  "name": "station-scout",
+  "steps": 4,
+  "answer": "出发站 北京：\nStation: 北京北, Code: VAP, Pinyin: beijingbei\nStation: 北京东, Code: BOP, Pinyin: beijingdong\nStation: 北京, Code: BJP, Pinyin: beijing\nStation: 北京南, Code: VNP, Pinyin: beijingnan\nStation: 北京西, Code: BXP, Pinyin: beijingxi\nStation: 北京大兴, Code: IPP, Pinyin: beijingdaxing\nStation: 北京朝阳, Code: IFP, Pinyin: beijingchaoyang\nStation: 北京通州, Code: BUI, Pinyin: beijingtongzhou\nStation: 北京丰台, Code: FTP, Pinyin: beijingfengtai\n\n到达站 上海：\nStation: 上海, Code: SHH, Pinyin: shanghai\nStation: 上海南, Code: SNH, Pinyin: shanghainan\nStation: 上海虹桥, Code: AOH, Pinyin: shanghaihongqiao\nStation: 上海西, Code: SXH, Pinyin: shanghaixi\nStation: 上海松江, Code: IMH, Pinyin: shanghaisongjiang"
+}
+
+=== 主代理第 2 步：模型决策（模拟） ===
+思考：站名已经核对。再派 ticket-scout 查询余票，主代理自己不跑查票命令。
+类型：action
+调用：dispatch_subagent {'name': 'ticket-scout', 'task': '查询明天北京到上海的火车票，并核对出发站和到达站代码'}
+
+----- 子代理 ticket-scout 开始 -----
+任务：查询明天北京到上海的火车票，并核对出发站和到达站代码
+深度：1 / 最大 1
+可见工具（白名单）：
+  - load_skill: 按名称加载某个技能的完整 SKILL.md。只有清单匹配后才调用。
+  - run_skill_cli: 按已加载技能正文里的命令格式，执行对应 CLI。
+上下文：只包含本任务，不带主代理历史。
+
+  [子代理 ticket-scout 第 1 步] 先加载 12306-skill，再按正文查询余票。
+  类型：action
+  调用：load_skill {'name': '12306-skill'}
+  观察：
+{
+  "ok": true,
+  "name": "12306-skill",
+  "description": "12306 火车票查询工具。当用户需要查询火车余票、票价、中转方案或车站信息时使用此技能。支持车票、票价、中转方案查询以及车站代码搜索。",
+  "body": "# 12306 Skill\n\n## 简介\n本技能封装了 12306 官方接口，允许 Agent 通过命令行调用 Python 脚本来获取实时火车票数据。\n\n## 适用场景\n当用户询问以下内容时使用此技能：\n- \"查询从北京到上海的火车票\"\n- \"G1 次列车的票价是多少\"\n- \"怎么从北京中转去厦门\"\n- \"查询某个车站的代码\"\n\n## 调用指南\n本技能通过执行 `python scripts/cli.py` 运行。请根据用户意图选择合适的子命令。\n\n### 1. 查询余票 ...",
+  "path": "F:\\BDHW\\hub-CDtc\\ZhangJiali\\week12\\skills\\12306-skill",
+  "kind": "skill"
+}
+
+  [子代理 ticket-scout 第 2 步] 日期要写成 YYYY-MM-DD，先取当前日期。
+  类型：action
+  调用：run_skill_cli {'skill_name': '12306-skill', 'args': ['get-current-time']}
+  观察：
+{
+  "ok": true,
+  "command": "python scripts/cli.py get-current-time",
+  "output": "2026-12-31",
+  "stderr": "",
+  "kind": "time"
+}
+
+  [子代理 ticket-scout 第 3 步] 按技能命令查询余票。
+  类型：action
+  调用：run_skill_cli {'skill_name': '12306-skill', 'args': ['query-tickets', '--from', '北京', '--to', '上海', '--date', '2027-01-01']}
+  观察：
+{
+  "ok": true,
+  "command": "python scripts/cli.py query-tickets --from 北京 --to 上海 --date 2027-01-01",
+  "output": "=== 北京 -> 上海 (2027-01-01) ===\n[G4125] 04:50 -> 10:46 (05:56)\n  Seats: business: 15, first_class: 有, second_class: 有\n------------------------------\n[G1001] 06:15 -> 11:57 (05:42)\n  Seats: business: 7, first_class: 无, second_class: 无, no_seat: 无\n------------------------------\n[G1003] 06:36 -> 12:32 (05:56)\n  Seats: business: 15, first_class: 16, second_class: 无, no_seat: 12\n------------------------------\n[G501] 06:42 -> 11:27 (04:45)\n  Seats: business: 15, first_class: 16, second_class: 有, no_seat: 有\n------------------------------\n[G1005] 06:59 -> 12:47 (05:48)\n  Seats: business: 18, first_class: 有, second_class: 有, no_seat: 有\n------------------------------\n[G1007] 07:28 -> 13:33 (06:05)\n  Seats: business: 6, first_class: 有, second_class: 无, no_seat: 有\n------------------------------\n... 其余车次已省略。",
+  "stderr": "",
+  "kind": "tickets"
+}
+
+  [子代理 ticket-scout 第 4 步] 已经拿到余票，整理成摘要回传给主代理。
+  类型：finish
+----- 子代理 ticket-scout 结束 -----
+
+主代理收到的子代理回传：
+{
+  "ok": true,
+  "name": "ticket-scout",
+  "steps": 4,
+  "answer": "=== 北京 -> 上海 (2027-01-01) ===\n[G4125] 04:50 -> 10:46 (05:56)\n  Seats: business: 15, first_class: 有, second_class: 有\n------------------------------\n[G1001] 06:15 -> 11:57 (05:42)\n  Seats: business: 7, first_class: 无, second_class: 无, no_seat: 无\n------------------------------\n[G1003] 06:36 -> 12:32 (05:56)\n  Seats: business: 15, first_class: 16, second_class: 无, no_seat: 12\n------------------------------\n[G501] 06:42 -> 11:27 (04:45)\n  Seats: business: 15, first_class: 16, second_class: 有, no_seat: 有\n------------------------------\n[G1005] 06:59 -> 12:47 (05:48)\n  Seats: business: 18, first_class: 有, second_class: 有, no_seat: 有\n------------------------------\n[G1007] 07:28 -> 13:33 (06:05)\n  Seats: business: 6, first_class: 有, second_class: 无, no_seat: 有\n------------------------------\n... 其余车次已省略。"
+}
+
+=== 主代理第 3 步：模型决策（模拟） ===
+思考：两个子代理都已返回，可以汇总给用户。
+类型：finish
+
+=== 最终回答 ===
+主代理已派发两个子代理完成「查询明天北京到上海的火车票，并核对出发站和到达站代码」。
+
+【车站侦察 station-scout】
+出发站 北京：
+Station: 北京北, Code: VAP, Pinyin: beijingbei
+Station: 北京东, Code: BOP, Pinyin: beijingdong
+Station: 北京, Code: BJP, Pinyin: beijing
+Station: 北京南, Code: VNP, Pinyin: beijingnan
+Station: 北京西, Code: BXP, Pinyin: beijingxi
+Station: 北京大兴, Code: IPP, Pinyin: beijingdaxing
+Station: 北京朝阳, Code: IFP, Pinyin: beijingchaoyang
+Station: 北京通州, Code: BUI, Pinyin: beijingtongzhou
+Station: 北京丰台, Code: FTP, Pinyin: beijingfengtai
+
+到达站 上海：
+Station: 上海, Code: SHH, Pinyin: shanghai
+Station: 上海南, Code: SNH, Pinyin: shanghainan
+Station: 上海虹桥, Code: AOH, Pinyin: shanghaihongqiao
+Station: 上海西, Code: SXH, Pinyin: shanghaixi
+Station: 上海松江, Code: IMH, Pinyin: shanghaisongjiang
+
+【余票查询 ticket-scout】
+=== 北京 -> 上海 (2027-01-01) ===
+[G4125] 04:50 -> 10:46 (05:56)
+  Seats: business: 15, first_class: 有, second_class: 有
+------------------------------
+[G1001] 06:15 -> 11:57 (05:42)
+  Seats: business: 7, first_class: 无, second_class: 无, no_seat: 无
+------------------------------
+[G1003] 06:36 -> 12:32 (05:56)
+  Seats: business: 15, first_class: 16, second_class: 无, no_seat: 12
+------------------------------
+[G501] 06:42 -> 11:27 (04:45)
+  Seats: business: 15, first_class: 16, second_class: 有, no_seat: 有
+------------------------------
+[G1005] 06:59 -> 12:47 (05:48)
+  Seats: business: 18, first_class: 有, second_class: 有, no_seat: 有
+------------------------------
+[G1007] 07:28 -> 13:33 (06:05)
+  Seats: business: 6, first_class: 有, second_class: 无, no_seat: 有
+------------------------------
+... 其余车次已省略。
+
+以上结果由子代理回传，主代理只做汇总。余票以 12306 当时数据为准。
