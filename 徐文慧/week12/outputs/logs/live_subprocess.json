@@ -1,0 +1,400 @@
+{
+ "question": "对比太极股份与海康威视 2024 年的营业收入与研发投入占营业收入比例，各公司各派一个子代理去查。",
+ "mode": "live",
+ "policy": {
+  "max_depth": 1,
+  "max_concurrent": 4,
+  "max_steps": 10,
+  "sub_max_steps": 4,
+  "sub_timeout_s": 60.0,
+  "isolation": "subprocess",
+  "enable_delegation": true
+ },
+ "result": {
+  "question": "对比太极股份与海康威视 2024 年的营业收入与研发投入占营业收入比例，各公司各派一个子代理去查。",
+  "mode": "live",
+  "final_answer": "两个子代理都已回报，结果如下（两个数据均来自 lookup_item，各自附页码）：\n\n## 2024 年对比\n\n| 项目 | 太极股份 | 海康威视 |\n|---|---|---|\n| 营业收入 | 7,836,223,365.82 元（第 7 页） | 92,495,525,118.30 元（第 9 页） |\n| 研发投入占营业收入比例 | 7.53%（第 21 页） | 12.83%（第 94 页） |\n\n**对比要点（差额由 calculate 计算）：**\n- 营业收入：海康威视为 924.96 亿元，太极股份为 78.36 亿元，绝对额相差约 846.59 亿元，海康威视约为太极股份的 11.80 倍。\n- 研发投入占营业收入比例：海康威视 12.83%，太极股份 7.53%，海康威视高出 5.30 个百分点。\n\n**说明**：两项数据由子代理用 lookup_item 按菜单标准名称直接取得，没有出现缺口或使用替代数据。要注意的是，研发投入占营业收入比例取自两份年报各自的「研发投入占营业收入比例」行项目（太极第 21 页、海康第 94 页）；两家公司的口径表述若需逐字核对，可以再检索原文段落。另外，高比例并不等于研发投入金额更高；若需比较金额，我可以再派人查两家的研发投入绝对额。",
+  "steps": [
+   {
+    "step": 1,
+    "tool": "delegate_task",
+    "args": {
+     "max_steps": 6,
+     "output_format": "json",
+     "output_schema": {
+      "required": [
+       "公司",
+       "年份",
+       "营业收入",
+       "研发投入占营业收入比例"
+      ],
+      "properties": {
+       "公司": {
+        "type": "string"
+       },
+       "年份": {
+        "type": "string"
+       },
+       "营业收入": {
+        "type": "string"
+       },
+       "研发投入占营业收入比例": {
+        "type": "string"
+       },
+       "备注": {
+        "type": "string"
+       }
+      }
+     },
+     "role": "researcher",
+     "task": "请查【太极股份】2024 年年报中的两个数据：\n1) 营业收入（金额，含单位，如「元」或「万元」）\n2) 研发投入占营业收入比例（百分比）\n\n做法：用 lookup_item 工具，company 填「太极股份」，year 填「2024」，item 分别用菜单里的标准名称「营业收入」和「研发投入占营业收入比例」。如果 lookup_item 返回查不到，再用 search_report 工具（query 写「研发投入占营业收入比例」，company「太极股份」，year「2024」）找原文表述作为补充依据。\n\n要求：\n- 数字必须来自工具返回，不要自己计算或编造。每个数字都要带页码出处（工具返回里会给出页码）。\n- 如果某个项确实查不到，就在对应字段写「查不到」，并在「备注」里说明原因，不要用别的数据顶替。\n- 最后以 JSON 交回：{\"公司\":\"太极股份\",\"年份\":\"2024\",\"营业收入\":\"…（含页码）\",\"研发投入占营业收入比例\":\"…（含页码）\",\"备注\":\"…\"}",
+     "timeout_s": 120,
+     "tools": [
+      "lookup_item",
+      "search_report"
+     ]
+    },
+    "ok": true,
+    "observation": "已启动子代理 tm-9080a6（角色 researcher，blank 上下文，subprocess，深度 1，计划最多 6 步）。父代理不必等待；完成后会以「新的一轮」把结论送回来，中途可用 check_subagent 查进度。"
+   },
+   {
+    "step": 2,
+    "tool": "delegate_task",
+    "args": {
+     "max_steps": 6,
+     "output_format": "json",
+     "output_schema": {
+      "required": [
+       "公司",
+       "年份",
+       "营业收入",
+       "研发投入占营业收入比例"
+      ],
+      "properties": {
+       "公司": {
+        "type": "string"
+       },
+       "年份": {
+        "type": "string"
+       },
+       "营业收入": {
+        "type": "string"
+       },
+       "研发投入占营业收入比例": {
+        "type": "string"
+       },
+       "备注": {
+        "type": "string"
+       }
+      }
+     },
+     "role": "researcher",
+     "task": "请查【海康威视】2024 年年报中的两个数据：\n1) 营业收入（金额，含单位，如「元」或「万元」）\n2) 研发投入占营业收入比例（百分比）\n\n做法：用 lookup_item 工具，company 填「海康威视」，year 填「2024」，item 分别用菜单里的标准名称「营业收入」和「研发投入占营业收入比例」。如果 lookup_item 返回查不到，再用 search_report 工具（query 写「研发投入占营业收入比例」，company「海康威视」，year「2024」）找原文表述作为补充依据。\n\n要求：\n- 数字必须来自工具返回，不要自己计算或编造。每个数字都要带页码出处（工具返回里会给出页码）。\n- 如果某个项确实查不到，就在对应字段写「查不到」，并在「备注」里说明原因，不要用别的数据顶替。\n- 最后以 JSON 交回：{\"公司\":\"海康威视\",\"年份\":\"2024\",\"营业收入\":\"…（含页码）\",\"研发投入占营业收入比例\":\"…（含页码）\",\"备注\":\"…\"}",
+     "timeout_s": 120,
+     "tools": [
+      "lookup_item",
+      "search_report"
+     ]
+    },
+    "ok": true,
+    "observation": "已启动子代理 tm-059b51（角色 researcher，blank 上下文，subprocess，深度 1，计划最多 6 步）。父代理不必等待；完成后会以「新的一轮」把结论送回来，中途可用 check_subagent 查进度。"
+   },
+   {
+    "step": 3,
+    "tool": "wait_subagent",
+    "args": {
+     "timeout_s": 60
+    },
+    "ok": true,
+    "observation": "[子代理 tm-059b51 已完成 · 角色 researcher · 用了 2 步]\n{\"公司\": \"海康威视\", \"年份\": \"2024\", \"营业收入\": \"92,495,525,118.30 元（第 9 页）\", \"研发投入占营业收入比例\": \"12.83%（第 94 页）\", \"备注\": \"两项数据均通过 lookup_item 获取：营业收入来自第 9 页（文本来源），研发投入占营业收入比例来自第 94 页（表格来源）；未使用 search_report 补充。\"}"
+   },
+   {
+    "step": 4,
+    "tool": "wait_subagent",
+    "args": {
+     "run_id": "tm-9080a6",
+     "timeout_s": 90
+    },
+    "ok": true,
+    "observation": "[子代理 tm-9080a6 已完成 · 角色 researcher · 用了 2 步]\n{\"公司\": \"太极股份\", \"年份\": \"2024\", \"营业收入\": \"7,836,223,365.82 元（第 7 页）\", \"研发投入占营业收入比例\": \"7.53%（第 21 页）\", \"备注\": \"两个数据均由 lookup_item 按菜单标准名称直接返回，无需再用 search_report 补充。营业收入在工具中标注单位为元，页码为第 7 页，来源为 table；研发投入占营业收入比例为 7.53%，页码为第 21 页，来源为 table。\"}"
+   },
+   {
+    "step": 5,
+    "tool": "calculate",
+    "args": {
+     "expression": "(92495525118.30 - 7836223365.82) / 100000000"
+    },
+    "ok": true,
+    "observation": "846.593"
+   },
+   {
+    "step": 6,
+    "tool": "calculate",
+    "args": {
+     "expression": "92495525118.30 / 7836223365.82"
+    },
+    "ok": true,
+    "observation": "11.8036"
+   },
+   {
+    "step": 7,
+    "tool": "calculate",
+    "args": {
+     "expression": "12.83 - 7.53"
+    },
+    "ok": true,
+    "observation": "5.3"
+   }
+  ],
+  "subagents": [
+   {
+    "id": "tm-9080a6",
+    "spec": {
+     "task": "请查【太极股份】2024 年年报中的两个数据：\n1) 营业收入（金额，含单位，如「元」或「万元」）\n2) 研发投入占营业收入比例（百分比）\n\n做法：用 lookup_item 工具，company 填「太极股份」，year 填「2024」，item 分别用菜单里的标准名称「营业收入」和「研发投入占营业收入比例」。如果 lookup_item 返回查不到，再用 search_report 工具（query 写「研发投入占营业收入比例」，company「太极股份」，year「2024」）找原文表述作为补充依据。\n\n要求：\n- 数字必须来自工具返回，不要自己计算或编造。每个数字都要带页码出处（工具返回里会给出页码）。\n- 如果某个项确实查不到，就在对应字段写「查不到」，并在「备注」里说明原因，不要用别的数据顶替。\n- 最后以 JSON 交回：{\"公司\":\"太极股份\",\"年份\":\"2024\",\"营业收入\":\"…（含页码）\",\"研发投入占营业收入比例\":\"…（含页码）\",\"备注\":\"…\"}",
+     "role": "researcher",
+     "context_mode": "blank",
+     "output_format": "json",
+     "output_schema": {
+      "required": [
+       "公司",
+       "年份",
+       "营业收入",
+       "研发投入占营业收入比例"
+      ],
+      "properties": {
+       "公司": {
+        "type": "string"
+       },
+       "年份": {
+        "type": "string"
+       },
+       "营业收入": {
+        "type": "string"
+       },
+       "研发投入占营业收入比例": {
+        "type": "string"
+       },
+       "备注": {
+        "type": "string"
+       }
+      }
+     },
+     "tools": [
+      "lookup_item",
+      "search_report"
+     ],
+     "max_steps": 6,
+     "timeout_s": 120.0
+    },
+    "depth": 1,
+    "parent_id": null,
+    "isolation": "subprocess",
+    "cfg": {
+     "max_depth": 1,
+     "max_concurrent": 4,
+     "sub_max_steps": 4,
+     "sub_timeout_s": 60.0,
+     "isolation": "subprocess",
+     "forbidden_for_sub": [
+      "delegate_task",
+      "check_subagent",
+      "wait_subagent",
+      "ask_user"
+     ],
+     "parent_tools": [
+      "search_report",
+      "lookup_item",
+      "calculate",
+      "query_graph"
+     ],
+     "parent_turns_copied": 0
+    },
+    "status": "done",
+    "started_at": "19:13:06",
+    "finished_at": "19:13:11",
+    "answer": "{\"公司\": \"太极股份\", \"年份\": \"2024\", \"营业收入\": \"7,836,223,365.82 元（第 7 页）\", \"研发投入占营业收入比例\": \"7.53%（第 21 页）\", \"备注\": \"两个数据均由 lookup_item 按菜单标准名称直接返回，无需再用 search_report 补充。营业收入在工具中标注单位为元，页码为第 7 页，来源为 table；研发投入占营业收入比例为 7.53%，页码为第 21 页，来源为 table。\"}",
+    "structured": {
+     "公司": "太极股份",
+     "年份": "2024",
+     "营业收入": "7,836,223,365.82 元（第 7 页）",
+     "研发投入占营业收入比例": "7.53%（第 21 页）",
+     "备注": "两个数据均由 lookup_item 按菜单标准名称直接返回，无需再用 search_report 补充。营业收入在工具中标注单位为元，页码为第 7 页，来源为 table；研发投入占营业收入比例为 7.53%，页码为第 21 页，来源为 table。"
+    },
+    "steps": [
+     {
+      "step": 1,
+      "tool": "lookup_item",
+      "args": {
+       "company": "太极股份",
+       "item": "营业收入",
+       "year": "2024"
+      },
+      "ok": true,
+      "error_type": null,
+      "observation": "太极股份 2024 年 营业收入（元） = 7,836,223,365.82（第 7 页，table）"
+     },
+     {
+      "step": 2,
+      "tool": "lookup_item",
+      "args": {
+       "company": "太极股份",
+       "item": "研发投入占营业收入比例",
+       "year": "2024"
+      },
+      "ok": true,
+      "error_type": null,
+      "observation": "太极股份 2024 年 研发投入占营业收入比例 = 7.53%（第 21 页，table）"
+     }
+    ],
+    "error": "",
+    "usage": {
+     "prompt": 2637,
+     "completion": 263
+    },
+    "notified": true,
+    "schema_retried": 0
+   },
+   {
+    "id": "tm-059b51",
+    "spec": {
+     "task": "请查【海康威视】2024 年年报中的两个数据：\n1) 营业收入（金额，含单位，如「元」或「万元」）\n2) 研发投入占营业收入比例（百分比）\n\n做法：用 lookup_item 工具，company 填「海康威视」，year 填「2024」，item 分别用菜单里的标准名称「营业收入」和「研发投入占营业收入比例」。如果 lookup_item 返回查不到，再用 search_report 工具（query 写「研发投入占营业收入比例」，company「海康威视」，year「2024」）找原文表述作为补充依据。\n\n要求：\n- 数字必须来自工具返回，不要自己计算或编造。每个数字都要带页码出处（工具返回里会给出页码）。\n- 如果某个项确实查不到，就在对应字段写「查不到」，并在「备注」里说明原因，不要用别的数据顶替。\n- 最后以 JSON 交回：{\"公司\":\"海康威视\",\"年份\":\"2024\",\"营业收入\":\"…（含页码）\",\"研发投入占营业收入比例\":\"…（含页码）\",\"备注\":\"…\"}",
+     "role": "researcher",
+     "context_mode": "blank",
+     "output_format": "json",
+     "output_schema": {
+      "required": [
+       "公司",
+       "年份",
+       "营业收入",
+       "研发投入占营业收入比例"
+      ],
+      "properties": {
+       "公司": {
+        "type": "string"
+       },
+       "年份": {
+        "type": "string"
+       },
+       "营业收入": {
+        "type": "string"
+       },
+       "研发投入占营业收入比例": {
+        "type": "string"
+       },
+       "备注": {
+        "type": "string"
+       }
+      }
+     },
+     "tools": [
+      "lookup_item",
+      "search_report"
+     ],
+     "max_steps": 6,
+     "timeout_s": 120.0
+    },
+    "depth": 1,
+    "parent_id": null,
+    "isolation": "subprocess",
+    "cfg": {
+     "max_depth": 1,
+     "max_concurrent": 4,
+     "sub_max_steps": 4,
+     "sub_timeout_s": 60.0,
+     "isolation": "subprocess",
+     "forbidden_for_sub": [
+      "delegate_task",
+      "check_subagent",
+      "wait_subagent",
+      "ask_user"
+     ],
+     "parent_tools": [
+      "search_report",
+      "lookup_item",
+      "calculate",
+      "query_graph"
+     ],
+     "parent_turns_copied": 0
+    },
+    "status": "done",
+    "started_at": "19:13:06",
+    "finished_at": "19:13:10",
+    "answer": "{\"公司\": \"海康威视\", \"年份\": \"2024\", \"营业收入\": \"92,495,525,118.30 元（第 9 页）\", \"研发投入占营业收入比例\": \"12.83%（第 94 页）\", \"备注\": \"两项数据均通过 lookup_item 获取：营业收入来自第 9 页（文本来源），研发投入占营业收入比例来自第 94 页（表格来源）；未使用 search_report 补充。\"}",
+    "structured": {
+     "公司": "海康威视",
+     "年份": "2024",
+     "营业收入": "92,495,525,118.30 元（第 9 页）",
+     "研发投入占营业收入比例": "12.83%（第 94 页）",
+     "备注": "两项数据均通过 lookup_item 获取：营业收入来自第 9 页（文本来源），研发投入占营业收入比例来自第 94 页（表格来源）；未使用 search_report 补充。"
+    },
+    "steps": [
+     {
+      "step": 1,
+      "tool": "lookup_item",
+      "args": {
+       "company": "海康威视",
+       "item": "营业收入",
+       "year": "2024"
+      },
+      "ok": true,
+      "error_type": null,
+      "observation": "海康威视 2024 年 营业收入（元） = 92,495,525,118.30（第 9 页，text）"
+     },
+     {
+      "step": 2,
+      "tool": "lookup_item",
+      "args": {
+       "company": "海康威视",
+       "item": "研发投入占营业收入比例",
+       "year": "2024"
+      },
+      "ok": true,
+      "error_type": null,
+      "observation": "海康威视 2024 年 研发投入占营业收入比例 = 12.83%（第 94 页，table）"
+     }
+    ],
+    "error": "",
+    "usage": {
+     "prompt": 2677,
+     "completion": 243
+    },
+    "notified": true,
+    "schema_retried": 0
+   }
+  ],
+  "spawns": [
+   {
+    "id": "tm-9080a6",
+    "role": "researcher",
+    "context_mode": "blank",
+    "output_format": "json",
+    "tools": [
+     "lookup_item",
+     "search_report"
+    ],
+    "max_steps": 6,
+    "isolation": "subprocess",
+    "depth": 1
+   },
+   {
+    "id": "tm-059b51",
+    "role": "researcher",
+    "context_mode": "blank",
+    "output_format": "json",
+    "tools": [
+     "lookup_item",
+     "search_report"
+    ],
+    "max_steps": 6,
+    "isolation": "subprocess",
+    "depth": 1
+   }
+  ],
+  "notifications": 2,
+  "total_ms": 15757,
+  "usage": {
+   "prompt": 14215,
+   "completion": 1785
+  }
+ }
+}

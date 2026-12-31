@@ -1,0 +1,398 @@
+{
+ "question": "对比太极股份与海康威视 2024 年的营业收入与研发投入占营业收入比例，各公司各派一个子代理去查。",
+ "mode": "live",
+ "policy": {
+  "max_depth": 1,
+  "max_concurrent": 4,
+  "max_steps": 10,
+  "sub_max_steps": 4,
+  "sub_timeout_s": 60.0,
+  "isolation": "thread",
+  "enable_delegation": true
+ },
+ "result": {
+  "question": "对比太极股份与海康威视 2024 年的营业收入与研发投入占营业收入比例，各公司各派一个子代理去查。",
+  "mode": "live",
+  "final_answer": "两个子代理都已返回结果：海康威视由 tm-8c9233 查询，太极股份由 tm-7443a5 查询。结果对比如下：\n\n## 2024 年营业收入与研发投入占营业收入比例对比\n\n| 项目 | 太极股份 | 海康威视 |\n|---|---|---|\n| 2024 年营业收入 | 7,836,223,365.82 元（第 7 页） | 92,495,525,118.30 元（第 9 页） |\n| 研发投入占营业收入比例 | 7.53%（第 21 页） | 12.83%（第 94 页） |\n\n**两点差异**（由工具计算所得）：\n- 营业收入：海康威视约为太极股份的 **11.80 倍**（92,495,525,118.30 ÷ 7,836,223,365.82 = 11.8036）\n- 研发投入强度：海康威视比太极股份高 **5.30 个百分点**（12.83% − 7.53%）\n\n数据说明：以上四个数字都来自 lookup_item 工具的返回值，未做推算或编造。需要注意的是，两家年报的页码标注格式略有差异：太极股份返回纯数字（7、21），海康威视带“第 x 页”前缀，这可能反映两家切片来源的页码写法不同；如需交叉核验，可以再查一次原始出处。\n\n如需进一步拆解（例如研发投入绝对金额、或与 2023 年做同比），可以再派子代理去查。",
+  "steps": [
+   {
+    "step": 1,
+    "tool": "delegate_task",
+    "args": {
+     "output_format": "json",
+     "output_schema": {
+      "properties": {
+       "company": {
+        "type": "string"
+       },
+       "revenue": {
+        "type": "string"
+       },
+       "revenue_page": {
+        "type": "string"
+       },
+       "rd_ratio": {
+        "type": "string"
+       },
+       "rd_ratio_page": {
+        "type": "string"
+       },
+       "note": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "company",
+       "revenue",
+       "revenue_page",
+       "rd_ratio",
+       "rd_ratio_page"
+      ]
+     },
+     "role": "researcher",
+     "task": "请查太极股份 2024 年年报中的两个数字，并把结果按 JSON 交回：\n1) 2024 年「营业收入」（用 lookup_item，company=太极股份，year=2024，item=营业收入），交回数值和页码；\n2) 2024 年「研发投入占营业收入比例」（用 lookup_item，company=太极股份，year=2024，item=研发投入占营业收入比例），交回数值（含百分号）和页码。\n要求：数字必须来自工具返回，不得自行推算或编造；若某项查不到，在该字段写「查不到」并在 note 里说明。交回 JSON 字段：company, revenue, revenue_page, rd_ratio, rd_ratio_page, note。不需要额外分析。",
+     "tools": [
+      "lookup_item",
+      "search_report"
+     ],
+     "timeout_s": 120
+    },
+    "ok": true,
+    "observation": "已启动子代理 tm-7443a5（角色 researcher，blank 上下文，thread，深度 1，计划最多 4 步）。父代理不必等待；完成后会以「新的一轮」把结论送回来，中途可用 check_subagent 查进度。"
+   },
+   {
+    "step": 2,
+    "tool": "delegate_task",
+    "args": {
+     "output_format": "json",
+     "output_schema": {
+      "properties": {
+       "company": {
+        "type": "string"
+       },
+       "revenue": {
+        "type": "string"
+       },
+       "revenue_page": {
+        "type": "string"
+       },
+       "rd_ratio": {
+        "type": "string"
+       },
+       "rd_ratio_page": {
+        "type": "string"
+       },
+       "note": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "company",
+       "revenue",
+       "revenue_page",
+       "rd_ratio",
+       "rd_ratio_page"
+      ]
+     },
+     "role": "researcher",
+     "task": "请查海康威视 2024 年年报中的两个数字，并把结果按 JSON 交回：\n1) 2024 年「营业收入」（用 lookup_item，company=海康威视，year=2024，item=营业收入），交回数值和页码；\n2) 2024 年「研发投入占营业收入比例」（用 lookup_item，company=海康威视，year=2024，item=研发投入占营业收入比例），交回数值（含百分号）和页码。\n要求：数字必须来自工具返回，不得自行推算或编造；若某项查不到，在该字段写「查不到」并在 note 里说明。交回 JSON 字段：company, revenue, revenue_page, rd_ratio, rd_ratio_page, note。不需要额外分析。",
+     "tools": [
+      "lookup_item",
+      "search_report"
+     ],
+     "timeout_s": 120
+    },
+    "ok": true,
+    "observation": "已启动子代理 tm-8c9233（角色 researcher，blank 上下文，thread，深度 1，计划最多 4 步）。父代理不必等待；完成后会以「新的一轮」把结论送回来，中途可用 check_subagent 查进度。"
+   },
+   {
+    "step": 3,
+    "tool": "wait_subagent",
+    "args": {
+     "run_id": "tm-7443a5",
+     "timeout_s": 60
+    },
+    "ok": true,
+    "observation": "[子代理 tm-7443a5 已完成 · 角色 researcher · 用了 2 步]\n{\"company\": \"太极股份\", \"revenue\": \"7,836,223,365.82元\", \"revenue_page\": \"7\", \"rd_ratio\": \"7.53%\", \"rd_ratio_page\": \"21\", \"note\": \"两项均由 lookup_item 直接返回，未推算或编造。\"}"
+   },
+   {
+    "step": 4,
+    "tool": "calculate",
+    "args": {
+     "expression": "92495525118.30 / 7836223365.82"
+    },
+    "ok": true,
+    "observation": "11.8036"
+   },
+   {
+    "step": 5,
+    "tool": "calculate",
+    "args": {
+     "expression": "12.83 - 7.53"
+    },
+    "ok": true,
+    "observation": "5.3"
+   }
+  ],
+  "subagents": [
+   {
+    "id": "tm-7443a5",
+    "spec": {
+     "task": "请查太极股份 2024 年年报中的两个数字，并把结果按 JSON 交回：\n1) 2024 年「营业收入」（用 lookup_item，company=太极股份，year=2024，item=营业收入），交回数值和页码；\n2) 2024 年「研发投入占营业收入比例」（用 lookup_item，company=太极股份，year=2024，item=研发投入占营业收入比例），交回数值（含百分号）和页码。\n要求：数字必须来自工具返回，不得自行推算或编造；若某项查不到，在该字段写「查不到」并在 note 里说明。交回 JSON 字段：company, revenue, revenue_page, rd_ratio, rd_ratio_page, note。不需要额外分析。",
+     "role": "researcher",
+     "context_mode": "blank",
+     "output_format": "json",
+     "output_schema": {
+      "properties": {
+       "company": {
+        "type": "string"
+       },
+       "revenue": {
+        "type": "string"
+       },
+       "revenue_page": {
+        "type": "string"
+       },
+       "rd_ratio": {
+        "type": "string"
+       },
+       "rd_ratio_page": {
+        "type": "string"
+       },
+       "note": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "company",
+       "revenue",
+       "revenue_page",
+       "rd_ratio",
+       "rd_ratio_page"
+      ]
+     },
+     "tools": [
+      "lookup_item",
+      "search_report"
+     ],
+     "max_steps": 4,
+     "timeout_s": 120.0
+    },
+    "depth": 1,
+    "parent_id": null,
+    "isolation": "thread",
+    "cfg": {
+     "max_depth": 1,
+     "max_concurrent": 4,
+     "sub_max_steps": 4,
+     "sub_timeout_s": 60.0,
+     "isolation": "thread",
+     "forbidden_for_sub": [
+      "delegate_task",
+      "check_subagent",
+      "wait_subagent",
+      "ask_user"
+     ],
+     "parent_tools": [
+      "search_report",
+      "lookup_item",
+      "calculate",
+      "query_graph"
+     ],
+     "parent_turns_copied": 0
+    },
+    "status": "done",
+    "started_at": "19:13:44",
+    "finished_at": "19:13:48",
+    "answer": "{\"company\": \"太极股份\", \"revenue\": \"7,836,223,365.82元\", \"revenue_page\": \"7\", \"rd_ratio\": \"7.53%\", \"rd_ratio_page\": \"21\", \"note\": \"两项均由 lookup_item 直接返回，未推算或编造。\"}",
+    "structured": {
+     "company": "太极股份",
+     "revenue": "7,836,223,365.82元",
+     "revenue_page": "7",
+     "rd_ratio": "7.53%",
+     "rd_ratio_page": "21",
+     "note": "两项均由 lookup_item 直接返回，未推算或编造。"
+    },
+    "steps": [
+     {
+      "step": 1,
+      "tool": "lookup_item",
+      "args": {
+       "company": "太极股份",
+       "item": "营业收入",
+       "year": "2024"
+      },
+      "ok": true,
+      "error_type": null,
+      "observation": "太极股份 2024 年 营业收入（元） = 7,836,223,365.82（第 7 页，table）"
+     },
+     {
+      "step": 2,
+      "tool": "lookup_item",
+      "args": {
+       "company": "太极股份",
+       "item": "研发投入占营业收入比例",
+       "year": "2024"
+      },
+      "ok": true,
+      "error_type": null,
+      "observation": "太极股份 2024 年 研发投入占营业收入比例 = 7.53%（第 21 页，table）"
+     }
+    ],
+    "error": "",
+    "usage": {
+     "prompt": 3751,
+     "completion": 272
+    },
+    "notified": true,
+    "schema_retried": 1
+   },
+   {
+    "id": "tm-8c9233",
+    "spec": {
+     "task": "请查海康威视 2024 年年报中的两个数字，并把结果按 JSON 交回：\n1) 2024 年「营业收入」（用 lookup_item，company=海康威视，year=2024，item=营业收入），交回数值和页码；\n2) 2024 年「研发投入占营业收入比例」（用 lookup_item，company=海康威视，year=2024，item=研发投入占营业收入比例），交回数值（含百分号）和页码。\n要求：数字必须来自工具返回，不得自行推算或编造；若某项查不到，在该字段写「查不到」并在 note 里说明。交回 JSON 字段：company, revenue, revenue_page, rd_ratio, rd_ratio_page, note。不需要额外分析。",
+     "role": "researcher",
+     "context_mode": "blank",
+     "output_format": "json",
+     "output_schema": {
+      "properties": {
+       "company": {
+        "type": "string"
+       },
+       "revenue": {
+        "type": "string"
+       },
+       "revenue_page": {
+        "type": "string"
+       },
+       "rd_ratio": {
+        "type": "string"
+       },
+       "rd_ratio_page": {
+        "type": "string"
+       },
+       "note": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "company",
+       "revenue",
+       "revenue_page",
+       "rd_ratio",
+       "rd_ratio_page"
+      ]
+     },
+     "tools": [
+      "lookup_item",
+      "search_report"
+     ],
+     "max_steps": 4,
+     "timeout_s": 120.0
+    },
+    "depth": 1,
+    "parent_id": null,
+    "isolation": "thread",
+    "cfg": {
+     "max_depth": 1,
+     "max_concurrent": 4,
+     "sub_max_steps": 4,
+     "sub_timeout_s": 60.0,
+     "isolation": "thread",
+     "forbidden_for_sub": [
+      "delegate_task",
+      "check_subagent",
+      "wait_subagent",
+      "ask_user"
+     ],
+     "parent_tools": [
+      "search_report",
+      "lookup_item",
+      "calculate",
+      "query_graph"
+     ],
+     "parent_turns_copied": 0
+    },
+    "status": "done",
+    "started_at": "19:13:44",
+    "finished_at": "19:13:47",
+    "answer": "{\"company\": \"海康威视\", \"revenue\": \"92,495,525,118.30\", \"revenue_page\": \"第 9 页\", \"rd_ratio\": \"12.83%\", \"rd_ratio_page\": \"第 94 页\", \"note\": \"两项均已从 lookup_item 工具返回结果中查得：营业收入单位为元（text 来源），研发投入占营业收入比例为 12.83%（table 来源）。\"}",
+    "structured": {
+     "company": "海康威视",
+     "revenue": "92,495,525,118.30",
+     "revenue_page": "第 9 页",
+     "rd_ratio": "12.83%",
+     "rd_ratio_page": "第 94 页",
+     "note": "两项均已从 lookup_item 工具返回结果中查得：营业收入单位为元（text 来源），研发投入占营业收入比例为 12.83%（table 来源）。"
+    },
+    "steps": [
+     {
+      "step": 1,
+      "tool": "lookup_item",
+      "args": {
+       "company": "海康威视",
+       "item": "营业收入",
+       "year": "2024"
+      },
+      "ok": true,
+      "error_type": null,
+      "observation": "海康威视 2024 年 营业收入（元） = 92,495,525,118.30（第 9 页，text）"
+     },
+     {
+      "step": 2,
+      "tool": "lookup_item",
+      "args": {
+       "company": "海康威视",
+       "item": "研发投入占营业收入比例",
+       "year": "2024"
+      },
+      "ok": true,
+      "error_type": null,
+      "observation": "海康威视 2024 年 研发投入占营业收入比例 = 12.83%（第 94 页，table）"
+     }
+    ],
+    "error": "",
+    "usage": {
+     "prompt": 2383,
+     "completion": 236
+    },
+    "notified": true,
+    "schema_retried": 0
+   }
+  ],
+  "spawns": [
+   {
+    "id": "tm-7443a5",
+    "role": "researcher",
+    "context_mode": "blank",
+    "output_format": "json",
+    "tools": [
+     "lookup_item",
+     "search_report"
+    ],
+    "max_steps": 4,
+    "isolation": "thread",
+    "depth": 1
+   },
+   {
+    "id": "tm-8c9233",
+    "role": "researcher",
+    "context_mode": "blank",
+    "output_format": "json",
+    "tools": [
+     "lookup_item",
+     "search_report"
+    ],
+    "max_steps": 4,
+    "isolation": "thread",
+    "depth": 1
+   }
+  ],
+  "notifications": 2,
+  "total_ms": 12614,
+  "usage": {
+   "prompt": 13106,
+   "completion": 1562
+  }
+ }
+}
