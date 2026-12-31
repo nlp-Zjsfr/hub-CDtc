@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent 计算器 · Function Call</title>
+<style>
+  :root{
+    --bg:#F6F8FB; --panel:#FFFFFF; --panel-2:#F1F5F9; --line:#DDE4EC;
+    --text:#1F2A37; --muted:#67788A; --accent:#2E86AB; --accent-2:#1E3A5F;
+    --ok:#217B45; --err:#C0392B;
+    --shadow:0 1px 2px rgba(16,32,52,.04), 0 1px 3px rgba(16,32,52,.06);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+    line-height:1.6;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:32px 20px 64px}
+  h1{font-size:20px; margin:0 0 4px; font-weight:600}
+  .sub{color:var(--muted); font-size:13px; margin-bottom:18px}
+  .ask{display:flex; gap:10px}
+  input#q{
+    flex:1; padding:12px 14px; border-radius:10px; border:1px solid var(--line);
+    background:var(--panel); font-size:14px; font-family:inherit; box-shadow:var(--shadow);
+  }
+  input#q:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(46,134,171,.14)}
+  button.go{
+    padding:0 24px; border-radius:10px; border:none; background:var(--accent-2);
+    color:#fff; font-size:14.5px; font-weight:600; cursor:pointer;
+  }
+  button.go:hover{background:var(--accent)}
+  button.go:disabled{opacity:.5; cursor:not-allowed}
+  .examples{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+  .chip{
+    font-size:12.5px; color:var(--muted); border:1px dashed #C9D4E0;
+    background:rgba(255,255,255,.7); padding:5px 10px; border-radius:14px; cursor:pointer;
+  }
+  .chip:hover{color:var(--text); border-color:var(--accent-2)}
+  .status{margin:20px 0 10px; font-size:13px; color:var(--muted)}
+  .steps{display:flex; flex-direction:column; gap:10px}
+  .step{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    padding:12px 14px; animation:fade .2s ease; box-shadow:var(--shadow);
+  }
+  @keyframes fade{from{opacity:0; transform:translateY(-4px)}to{opacity:1; transform:none}}
+  .step.fail{border-color:rgba(192,57,43,.45); background:#FDF4F3}
+  .step.pending{border-color:var(--accent); background:#F1F8FC}
+  .step-head{display:flex; align-items:center; gap:10px}
+  .idx{
+    width:22px; height:22px; border-radius:50%; background:#EDF2F7; border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--muted);
+  }
+  .tname{font-family:ui-monospace,Consolas,monospace; font-size:13.5px; color:#1B6E8C; font-weight:600}
+  .badge{font-size:11.5px; padding:2px 8px; border-radius:10px; font-weight:600}
+  .b-ok{background:#E8F5EE; color:var(--ok); border:1px solid #BFDCCC}
+  .b-err{background:#FCEAE7; color:var(--err); border:1px solid #E8B9B2}
+  .ms{margin-left:auto; font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums}
+  .args{margin-top:8px; font-family:ui-monospace,Consolas,monospace; font-size:12.5px; color:#516578}
+  .obs{
+    margin-top:8px; padding:9px 11px; background:var(--panel-2); border:1px solid var(--line); border-radius:7px;
+    font-family:ui-monospace,Consolas,monospace; font-size:12.5px; white-space:pre-wrap; color:#33414F;
+  }
+  .dot{
+    display:inline-block; width:7px; height:7px; border-radius:50%;
+    background:var(--accent); margin-right:6px; vertical-align:middle;
+    animation:pulse 1s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:.25; transform:scale(.8)} 50%{opacity:1; transform:scale(1.15)}}
+  .thinking{display:flex; align-items:center; color:var(--muted); font-size:13px; padding:10px 4px}
+  .final{
+    margin-top:18px; background:linear-gradient(180deg,#EBF4FA,var(--panel));
+    border:1px solid #BFDCEA; border-radius:12px; padding:18px 20px; box-shadow:var(--shadow);
+  }
+  .final h3{margin:0 0 10px; font-size:14px; color:#1B6E8C; font-weight:600}
+  .final .body{font-size:14px}
+  .final .body strong{font-weight:700}
+  .err-box{
+    margin-top:16px; padding:12px 14px; border-radius:10px;
+    background:#FDF0EE; border:1px solid #E8B9B2;
+    color:#9C2E22; font-size:13.5px; font-family:ui-monospace,monospace;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Agent 计算器</h1>
+  <div class="sub">Function Call 调用 Python 工具完成加减乘除 · 每一步工具调用全程可见</div>
+
+  <div class="ask">
+    <input id="q" placeholder="输入算式或自然语言，比如：计算 (3+5)*12/4" autofocus>
+    <button class="go" id="go">计算</button>
+  </div>
+  <div class="examples" id="examples">
+    <span class="chip">计算 (3+5)*12/4</span>
+    <span class="chip">1234 乘以 5678 再减去 999</span>
+    <span class="chip">(100-37) 除以 3 等于多少？</span>
+    <span class="chip">1/3 + 1/6 等于多少？</span>
+    <span class="chip">计算 10 除以 0 会怎样？</span>
+  </div>
+
+  <div class="status"><span id="status">待运行</span><span id="stats" style="margin-left:12px"></span></div>
+  <div class="steps" id="steps"></div>
+  <div class="thinking" id="thinking" style="display:none">
+    <span class="dot"></span><span>模型推理中…</span>
+  </div>
+  <div id="final"></div>
+</div>
+
+<script>
+const stepsEl = document.getElementById('steps');
+const finalEl = document.getElementById('final');
+const statusEl = document.getElementById('status');
+const statsEl = document.getElementById('stats');
+const goBtn = document.getElementById('go');
+const qEl = document.getElementById('q');
+const thinkingEl = document.getElementById('thinking');
+
+function showThinking() { thinkingEl.style.display = 'flex'; }
+function hideThinking() { thinkingEl.style.display = 'none'; }
+
+document.getElementById('examples').addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (chip) { qEl.value = chip.textContent; run(); }
+});
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+function renderPending(ev) {
+  const card = el('div', 'step pending');
+  card.id = 'pending-' + ev.step;
+  const head = el('div', 'step-head');
+  head.appendChild(el('span', 'idx', ev.step));
+  head.appendChild(el('span', 'tname', ev.tool));
+  const running = el('span', 'ms');
+  running.appendChild(el('span', 'dot'));
+  running.appendChild(document.createTextNode('执行中…'));
+  head.appendChild(running);
+  card.appendChild(head);
+  card.appendChild(el('div', 'args', JSON.stringify(ev.args || {})));
+  stepsEl.appendChild(card);
+  card.scrollIntoView({block:'nearest', behavior:'smooth'});
+}
+
+function renderStep(s) {
+  const pending = document.getElementById('pending-' + s.step);
+  const card = el('div', 'step' + (s.ok ? '' : ' fail'));
+  const head = el('div', 'step-head');
+  head.appendChild(el('span', 'idx', s.step));
+  head.appendChild(el('span', 'tname', s.tool));
+  head.appendChild(el('span', 'badge ' + (s.ok ? 'b-ok' : 'b-err'), s.ok ? '成功' : '失败'));
+  head.appendChild(el('span', 'ms', s.latency_ms + ' ms'));
+  card.appendChild(head);
+  card.appendChild(el('div', 'args', JSON.stringify(s.args || {})));
+  card.appendChild(el('div', 'obs', s.observation || ''));
+  if (pending) pending.replaceWith(card);
+  else stepsEl.appendChild(card);
+  card.scrollIntoView({block:'nearest', behavior:'smooth'});
+}
+
+function renderFinal(t) {
+  const box = el('div', 'final');
+  box.appendChild(el('h3', null, '最终答案'));
+  const body = el('div', 'body');
+  // 答案很短，只需处理加粗与换行，不引 Markdown 库
+  body.innerHTML = (t.final_answer || '(空)')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .split('\n').map(l => l || '<br>').join('<br>');
+  box.appendChild(body);
+  finalEl.appendChild(box);
+  statsEl.textContent = `${t.step_count} 步 · 失败 ${t.error_count} 次 · ${t.total_ms} ms`
+    + (t.total_tokens && t.total_tokens.prompt ? ` · token ${t.total_tokens.prompt}+${t.total_tokens.completion}` : '');
+}
+
+function handle(ev) {
+  if (ev.type === 'start') {
+    statusEl.textContent = `运行中 · 工具 ${ev.tools.length} 个`;
+    showThinking();
+  } else if (ev.type === 'tool_start') {
+    hideThinking();
+    renderPending(ev);
+  } else if (ev.type === 'step') {
+    renderStep(ev.step);
+    statusEl.textContent = `运行中 · 已完成 ${ev.step.step} 步`;
+    showThinking();  // 一步结束模型要再想一次，避免界面出现「什么都没发生」的空白
+  } else if (ev.type === 'final') {
+    hideThinking();
+    renderFinal(ev.trajectory);
+    statusEl.textContent = '完成';
+  } else if (ev.type === 'error') {
+    hideThinking();
+    finalEl.appendChild(el('div', 'err-box', '运行出错：' + ev.message));
+    statusEl.textContent = '出错';
+  } else if (ev.type === 'end') {
+    hideThinking();
+    goBtn.disabled = false;
+  }
+}
+
+async function run() {
+  const question = qEl.value.trim();
+  if (!question) return;
+  stepsEl.innerHTML = '';
+  finalEl.innerHTML = '';
+  statsEl.textContent = '';
+  statusEl.textContent = '连接中…';
+  goBtn.disabled = true;
+
+  try {
+    const resp = await fetch('/run', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({question, max_steps: 8}),
+    });
+    if (!resp.ok || !resp.body) throw new Error('HTTP ' + resp.status);
+
+    // SSE 解析：按空行切分事件帧，取 data: 开头的那一行
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = '';
+    while (true) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, {stream: true});
+      let idx;
+      while ((idx = buf.indexOf('\n\n')) >= 0) {
+        const chunk = buf.slice(0, idx);
+        buf = buf.slice(idx + 2);
+        const line = chunk.split('\n').find(l => l.startsWith('data: '));
+        if (line) handle(JSON.parse(line.slice(6)));
+      }
+    }
+  } catch (e) {
+    handle({type: 'error', message: e.message});
+  } finally {
+    goBtn.disabled = false;
+  }
+}
+
+goBtn.addEventListener('click', run);
+qEl.addEventListener('keydown', e => { if (e.key === 'Enter') run(); });
+</script>
+</body>
+</html>
